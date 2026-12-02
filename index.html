@@ -646,7 +646,7 @@ window.addEventListener("keydown",e=>{
 /* 3D carousel (fast version: cached measurements, direct transforms).
    CAROUSEL: "inner" = ring seen from inside, "outer" = cylinder seen from outside */
 const CAROUSEL="inner";
-const STEP=CAROUSEL==="outer"?0.9:1.1;      /* curve: radians between cards */
+const STEP=CAROUSEL==="outer"?0.9:1.00;      /* curve: radians between cards */
 const cardsEl=document.querySelector(".cards");
 const slideEls=[...cardsEl.querySelectorAll(".slide")];
 const cardList=slideEls.map(sl=>{
