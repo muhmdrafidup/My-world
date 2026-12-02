@@ -737,7 +737,7 @@ document.addEventListener("touchend",e=>{
 
 /* Music: music.mp3 via Web Audio (works on iPhone)
    28 sec, 10% volume, 30% fade-in + 30% fade-out */
-const MUSIC_LEN=28,MUSIC_VOL=0.00,MUSIC_FADE=MUSIC_LEN*0.3;
+const MUSIC_LEN=28,MUSIC_VOL=0.00.50,MUSIC_FADE=MUSIC_LEN*0.3;
 const musicButton=document.getElementById("musicButton");
 const AC=window.AudioContext||window.webkitAudioContext;
 let ctx=null,buf=null,src=null,gain=null,musicPlaying=false,loadingMusic=false,musicFailed=false;
