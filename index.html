@@ -1,1479 +1,878 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="theme-color" content="#080a10">
-
+<meta name="theme-color" content="#080a12">
 <title>MY WORLD — Rafid</title>
 
 <style>
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root{
-
-  --bg:#080a10;
-
-  --bg2:#101522;
-
-  --text:#f5f7fb;
-
-  --muted:#929bad;
-
-  --blue:#a9d5ff;
-
-  --blue2:#548bdb;
-
-  --glass:rgba(255,255,255,.065);
-
-  --border:rgba(255,255,255,.13);
-
-  --shadow:0 25px 80px rgba(0,0,0,.35);
-
+  color-scheme:dark;
+  --bg:#080a12;
+  --surface:rgba(255,255,255,.065);
+  --surface2:rgba(255,255,255,.105);
+  --glass-border:rgba(255,255,255,.15);
+  --text:#f7f8ff;
+  --muted:#a4a9bc;
+  --accent:#91aaff;
+  --accent2:#c5a1ff;
+  --shadow:0 25px 80px rgba(0,0,0,.28);
+  --nav:rgba(15,17,29,.58);
 }
-
-body.light{
-
-  --bg:#edf2f8;
-
-  --bg2:#e2eaf5;
-
-  --text:#101725;
-
-  --muted:#59677a;
-
-  --blue:#387cc5;
-
-  --blue2:#80b9f5;
-
-  --glass:rgba(255,255,255,.58);
-
-  --border:rgba(30,60,100,.13);
-
-  --shadow:0 25px 80px rgba(50,75,110,.12);
-
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f6fc;
+  --surface:rgba(255,255,255,.55);
+  --surface2:rgba(255,255,255,.78);
+  --glass-border:rgba(80,91,130,.15);
+  --text:#171a2b;
+  --muted:#687087;
+  --accent:#526fe0;
+  --accent2:#9665d5;
+  --shadow:0 25px 70px rgba(70,80,130,.12);
+  --nav:rgba(255,255,255,.66);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-
+html{scroll-behavior:smooth}
 body{
-
-  background:var(--bg);
-
-  color:var(--text);
-
-  font-family:'DM Sans',sans-serif;
-
+  min-height:100vh;
   overflow-x:hidden;
-
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",
+  "Segoe UI",sans-serif;
   transition:background .5s,color .5s;
-
 }
-
+button,a{font:inherit}
+button{color:inherit}
 a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+::selection{background:var(--accent2);color:white}
 
-button{font:inherit;color:inherit}
-
-::selection{background:#8fc5ff;color:#07101c}
-
+/* Ambient background */
 .ambient{
-
-  position:fixed;inset:0;z-index:-3;pointer-events:none;
-
-  background:
-
-  radial-gradient(ellipse at 75% 15%,rgba(53,112,190,.19),transparent 35%),
-
-  radial-gradient(ellipse at 15% 55%,rgba(76,104,180,.10),transparent 40%),
-
-  radial-gradient(ellipse at 75% 85%,rgba(48,100,170,.12),transparent 35%);
-
+  position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
 }
-
-.noise{
-
-  position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.025;
-
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
-
-}
-
-.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#6ca9ff,#d6efff);z-index:1000}
-
-/* NAVIGATION */
-
-.nav-wrap{position:fixed;top:18px;left:0;width:100%;z-index:100}
-
-nav{
-
-  width:min(1100px,calc(100% - 36px));margin:auto;
-
-  display:flex;align-items:center;justify-content:space-between;
-
-  padding:12px 17px 12px 22px;
-
-  border:1px solid var(--border);
-
-  background:var(--glass);
-
-  backdrop-filter:blur(24px) saturate(160%);
-
-  -webkit-backdrop-filter:blur(24px) saturate(160%);
-
-  border-radius:22px;box-shadow:var(--shadow);
-
-}
-
-.logo{font-family:'Space Grotesk';font-size:17px;font-weight:700;letter-spacing:2px}
-
-.logo span{color:var(--blue)}
-
-.nav-links{display:flex;gap:27px;align-items:center}
-
-.nav-links a{font-size:12px;color:var(--muted);transition:.3s}
-
-.nav-links a:hover{color:var(--text)}
-
-.nav-actions{display:flex;align-items:center;gap:9px}
-
-.icon-btn{
-
-  width:37px;height:37px;border-radius:50%;border:1px solid var(--border);
-
-  background:var(--glass);display:grid;place-items:center;cursor:pointer;
-
-  transition:.3s;
-
-}
-
-.icon-btn:hover{transform:translateY(-2px);background:rgba(130,180,255,.15)}
-
-.menu-btn{display:none}
-
-/* COMMON */
-
-.container{width:min(1080px,calc(100% - 42px));margin:auto}
-
-.section{padding:110px 0;position:relative}
-
-.section-head{margin-bottom:42px}
-
-.kicker{
-
-  color:var(--blue);font-size:11px;letter-spacing:3px;
-
-  text-transform:uppercase;font-weight:700;margin-bottom:13px;
-
-}
-
-.section-title{
-
-  font-family:'Space Grotesk';font-size:clamp(32px,5vw,52px);
-
-  letter-spacing:-2px;line-height:1.08;
-
-}
-
-.section-sub{color:var(--muted);font-size:14px;line-height:1.8;margin-top:14px;max-width:550px}
-
-.gradient-text{
-
-  background:linear-gradient(110deg,#fff 5%,#b8d9ff 45%,#6e9edc 85%);
-
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-
-}
-
-body.light .gradient-text{
-
-  background:linear-gradient(110deg,#17263b,#3977b8,#82aee0);
-
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-
-}
-
-.glass{
-
-  background:var(--glass);border:1px solid var(--border);
-
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-
-  box-shadow:var(--shadow);
-
-}
-
-.btn{
-
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-
-  padding:14px 21px;border-radius:100px;font-size:12px;font-weight:700;
-
-  border:1px solid var(--border);transition:.3s;cursor:pointer;
-
-}
-
-.btn-primary{background:linear-gradient(120deg,#d7eaff,#78a9e5);color:#08111f;border:0}
-
-.btn-secondary{background:var(--glass);color:var(--text)}
-
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(93,153,225,.2)}
-
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
-
-.reveal.visible{opacity:1;transform:translateY(0)}
-
-/* HERO */
-
-.hero{min-height:100svh;display:flex;align-items:center;padding:145px 0 80px}
-
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px}
-
-.eyebrow{
-
-  display:inline-flex;align-items:center;gap:9px;padding:9px 13px;
-
-  border:1px solid var(--border);border-radius:100px;
-
-  background:var(--glass);font-size:11px;color:var(--muted);margin-bottom:25px;
-
-}
-
-.dot{width:7px;height:7px;background:#79d8a6;border-radius:50%;box-shadow:0 0 12px #79d8a6}
-
-.hero h1{
-
-  font-family:'Space Grotesk';font-size:clamp(55px,9vw,105px);
-
-  letter-spacing:-7px;line-height:.91;font-weight:700;
-
-}
-
-.hero h1 .line2{display:block;margin-top:10px}
-
-.hero-desc{color:var(--muted);font-size:15px;line-height:1.9;max-width:440px;margin:26px 0 30px}
-
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
-
-.hero-meta{display:flex;gap:28px;margin-top:46px}
-
-.meta-item strong{display:block;font-family:'Space Grotesk';font-size:18px}
-
-.meta-item span{font-size:10px;color:var(--muted);letter-spacing:1px}
-
-/* CSS 3D LIQUID OBJECT */
-
-.visual-stage{
-
-  height:510px;position:relative;display:grid;place-items:center;
-
-  perspective:1000px;isolation:isolate;
-
-}
-
-.stage-glow{
-
-  position:absolute;width:350px;height:350px;border-radius:50%;
-
-  background:radial-gradient(circle,rgba(83,151,239,.22),transparent 70%);
-
-  filter:blur(18px);
-
-}
-
-.orbit{
-
-  position:absolute;width:390px;height:150px;border:1px solid rgba(164,205,255,.25);
-
-  border-radius:50%;transform:rotate(-28deg);
-
-  box-shadow:0 0 20px rgba(90,160,255,.08),inset 0 0 20px rgba(90,160,255,.05);
-
-}
-
-.orbit.two{width:420px;height:190px;transform:rotate(58deg);opacity:.55}
-
 .orb{
-
-  width:245px;height:245px;border-radius:50%;position:relative;
-
-  background:
-
-    radial-gradient(circle at 28% 22%,rgba(255,255,255,.98),transparent 8%),
-
-    radial-gradient(circle at 32% 25%,rgba(255,255,255,.65),transparent 19%),
-
-    radial-gradient(circle at 70% 75%,rgba(28,73,145,.95),transparent 40%),
-
-    radial-gradient(circle at 30% 25%,#d7f0ff 0%,#7cb9ed 18%,#376cae 43%,#101b35 76%,#050a15 100%);
-
-  box-shadow:
-
-    inset -22px -28px 45px rgba(0,0,0,.55),
-
-    inset 12px 12px 28px rgba(255,255,255,.45),
-
-    0 30px 75px rgba(24,90,165,.35),
-
-    0 0 80px rgba(103,173,255,.15);
-
-  transform-style:preserve-3d;
-
-  animation:float 7s ease-in-out infinite;
-
+  position:absolute;border-radius:50%;filter:blur(85px);
+  opacity:.25;animation:float 16s ease-in-out infinite alternate;
+}
+.orb.one{
+  width:390px;height:390px;top:-130px;left:-120px;
+  background:#526cff;
+}
+.orb.two{
+  width:420px;height:420px;right:-170px;top:25%;
+  background:#9a59ed;animation-delay:-5s;
+}
+.orb.three{
+  width:320px;height:320px;bottom:-160px;left:35%;
+  background:#287cbb;animation-delay:-9s;
+}
+[data-theme="light"] .orb{opacity:.16;filter:blur(100px)}
+@keyframes float{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(45px,35px,0) scale(1.16)}
 }
 
-.orb:before{
-
-  content:"";position:absolute;inset:8px;border-radius:50%;
-
-  border:1px solid rgba(255,255,255,.45);
-
-  background:linear-gradient(135deg,rgba(255,255,255,.3),transparent 32%,rgba(255,255,255,.05) 60%,transparent);
-
-  box-shadow:inset 4px 4px 20px rgba(255,255,255,.2);
-
+/* Fine grain */
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
 }
 
-.orb:after{
-
-  content:"";position:absolute;width:80px;height:30px;top:32px;left:42px;
-
-  background:rgba(255,255,255,.48);filter:blur(15px);border-radius:50%;transform:rotate(-35deg);
-
+/* Liquid glass */
+.glass{
+  background:var(--surface);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(28px) saturate(170%);
+  backdrop-filter:blur(28px) saturate(170%);
+}
+.glass:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(135deg,
+    rgba(255,255,255,.13),transparent 35%,
+    transparent 70%,rgba(255,255,255,.035));
+  opacity:.7;
+}
+[data-theme="light"] .glass:after{
+  background:linear-gradient(135deg,
+    rgba(255,255,255,.72),transparent 40%,
+    transparent 75%,rgba(110,130,190,.06));
 }
 
-.orb-core{
+/* Header */
+.header{
+  position:fixed;z-index:50;top:16px;left:50%;
+  transform:translateX(-50%);
+  width:min(1120px,calc(100% - 32px));
+  height:62px;border-radius:22px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 19px;
+  background:var(--nav);
+  border:1px solid var(--glass-border);
+  box-shadow:0 12px 40px rgba(0,0,0,.1);
+  -webkit-backdrop-filter:blur(32px) saturate(180%);
+  backdrop-filter:blur(32px) saturate(180%);
+}
+.brand{
+  font-size:13px;font-weight:800;letter-spacing:3px;
+}
+.header-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:39px;height:39px;border-radius:14px;
+  border:1px solid var(--glass-border);
+  background:var(--surface);
+  display:grid;place-items:center;
+  cursor:pointer;transition:.3s;
+}
+.icon-btn:hover{transform:translateY(-2px);background:var(--surface2)}
+.icon-btn svg{width:18px;height:18px}
 
-  position:absolute;inset:28%;border-radius:50%;
-
-  background:radial-gradient(circle at 30% 25%,#f4fbff,#7cb5ec 20%,#27548f 55%,#0a1428 100%);
-
-  box-shadow:inset -10px -12px 25px rgba(0,0,0,.5),0 0 35px rgba(125,188,255,.4);
-
-  transform:translateZ(35px);
-
+/* Home */
+main{width:min(1120px,calc(100% - 36px));margin:auto}
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:130px 0 70px;position:relative;
+}
+.eyebrow{
+  color:var(--accent);font-size:11px;letter-spacing:4px;
+  font-weight:700;text-transform:uppercase;margin-bottom:25px;
+}
+.hero h1{
+  font-size:clamp(62px,12vw,138px);
+  line-height:.88;letter-spacing:-.085em;font-weight:800;
+  background:linear-gradient(120deg,var(--text) 12%,var(--accent) 58%,var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 12px 35px rgba(105,120,255,.12));
+}
+.hero-sub{
+  margin-top:28px;color:var(--muted);
+  font-size:clamp(14px,2vw,17px);letter-spacing:.5px;
+}
+.hero-line{
+  width:54px;height:1px;margin:35px auto 0;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.scroll-hint{
+  position:absolute;bottom:35px;left:50%;transform:translateX(-50%);
+  color:var(--muted);font-size:10px;letter-spacing:3px;
+  display:flex;align-items:center;gap:10px;
+}
+.scroll-hint span{
+  display:block;width:25px;height:1px;background:var(--accent);
 }
 
-.orb-label{
-
-  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
-
-  padding:10px 17px;border-radius:100px;white-space:nowrap;
-
-  font-size:10px;letter-spacing:3px;color:var(--text);
-
-  background:var(--glass);border:1px solid var(--border);
-
-  backdrop-filter:blur(15px);
-
+/* Home section */
+.section-heading{margin:30px 0 25px}
+.section-heading small{
+  color:var(--accent);font-size:10px;letter-spacing:3px;font-weight:700;
 }
-
-.float-card{
-
-  position:absolute;padding:13px 16px;border-radius:17px;
-
-  font-size:11px;background:var(--glass);border:1px solid var(--border);
-
-  backdrop-filter:blur(20px);box-shadow:var(--shadow);
-
+.section-heading h2{
+  margin-top:9px;font-size:clamp(28px,5vw,42px);
+  letter-spacing:-1.8px;
 }
+.section-heading p{color:var(--muted);margin-top:8px;font-size:14px}
 
-.float-card strong{display:block;font-size:13px;margin-bottom:3px}
-
-.float-card small{color:var(--muted)}
-
-.card-a{top:90px;left:0;animation:float 6s ease-in-out infinite}
-
-.card-b{bottom:105px;right:0;animation:float 7s ease-in-out infinite reverse}
-
-.spark{position:absolute;color:#c6e4ff;text-shadow:0 0 15px #74baff;font-size:19px}
-
-.spark.s1{top:100px;right:70px}.spark.s2{bottom:100px;left:55px;font-size:12px}
-
-@keyframes float{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-15px) rotateX(4deg)}}
-
-/* ABOUT */
-
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-
-.about-card{padding:30px;border-radius:25px;min-height:220px}
-
-.about-card h3{font-family:'Space Grotesk';font-size:21px;margin-bottom:14px}
-
-.about-card p{font-size:13px;color:var(--muted);line-height:1.9}
-
-.about-symbol{
-
-  width:45px;height:45px;border-radius:15px;display:grid;place-items:center;
-
-  color:var(--blue);font-size:20px;margin-bottom:25px;
-
-  background:linear-gradient(135deg,rgba(128,183,255,.2),rgba(128,183,255,.03));
-
-  border:1px solid var(--border);
-
+/* Swipe cards */
+.cards{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;padding:5px 2px 80px;
 }
-
-/* JOURNEY */
-
-.timeline{position:relative;max-width:760px}
-
-.timeline:before{
-
-  content:"";position:absolute;left:10px;top:8px;bottom:8px;width:1px;
-
-  background:linear-gradient(var(--blue),transparent);
-
+.world-card{
+  min-height:260px;position:relative;overflow:hidden;
+  border-radius:27px;padding:23px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  cursor:pointer;text-align:left;color:var(--text);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s;
+  isolation:isolate;
 }
-
-.timeline-item{position:relative;padding:0 0 35px 42px}
-
-.timeline-item:before{
-
-  content:"";position:absolute;left:4px;top:6px;width:13px;height:13px;
-
-  border-radius:50%;background:var(--blue);box-shadow:0 0 18px rgba(120,180,255,.7);
-
+.world-card:hover{transform:translateY(-7px) scale(1.012)}
+.world-card:active{transform:scale(.975)}
+.card-glow{
+  position:absolute;width:180px;height:180px;border-radius:50%;
+  filter:blur(60px);opacity:.23;z-index:-1;right:-65px;top:-60px;
+  background:var(--card-color);
 }
-
-.timeline-item .year{font-size:10px;letter-spacing:2px;color:var(--blue);margin-bottom:8px}
-
-.timeline-item h3{font-family:'Space Grotesk';font-size:19px;margin-bottom:8px}
-
-.timeline-item p{font-size:13px;line-height:1.8;color:var(--muted)}
-
-/* SKILLS */
-
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-
-.skill{
-
-  padding:22px;border-radius:20px;min-height:130px;
-
-  transition:.35s;
-
+.card-number{font-size:11px;color:var(--muted);letter-spacing:2px}
+.card-icon{
+  width:49px;height:49px;border-radius:17px;
+  display:grid;place-items:center;
+  color:var(--card-color);
+  background:color-mix(in srgb,var(--card-color) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--card-color) 25%,transparent);
 }
-
-.skill:hover{transform:translateY(-6px);border-color:rgba(150,200,255,.4)}
-
-.skill .number{font-size:10px;color:var(--blue);letter-spacing:2px}
-
-.skill h3{font-family:'Space Grotesk';font-size:17px;margin:16px 0 7px}
-
-.skill p{font-size:11px;color:var(--muted);line-height:1.6}
-
-/* GALLERY */
-
-.gallery{
-
-  display:grid;grid-template-columns:1.2fr .8fr;gap:15px;
-
+.card-icon svg{width:23px;height:23px}
+.card-bottom h3{font-size:22px;letter-spacing:-.7px}
+.card-bottom p{font-size:12px;color:var(--muted);margin-top:7px}
+.card-arrow{
+  position:absolute;right:22px;bottom:24px;color:var(--muted);
+  font-size:19px;transition:transform .3s;
 }
+.world-card:hover .card-arrow{transform:translate(4px,-4px)}
 
-.gallery-card{
-
-  min-height:220px;border-radius:24px;position:relative;overflow:hidden;
-
-  display:flex;align-items:flex-end;padding:25px;
-
-  background:linear-gradient(145deg,rgba(119,174,238,.2),rgba(255,255,255,.025));
-
+/* Detail pages */
+.page{
+  display:none;min-height:100svh;
+  padding:115px 0 70px;animation:pageIn .55s cubic-bezier(.2,.8,.2,1);
 }
-
-.gallery-card:first-child{min-height:360px;grid-row:span 2}
-
-.gallery-card:before{
-
-  content:"";position:absolute;width:220px;height:220px;border-radius:50%;
-
-  right:-35px;top:-65px;
-
-  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6),rgba(116,176,243,.2) 25%,rgba(55,94,157,.08) 60%,transparent 70%);
-
-  filter:blur(2px);
-
+.page.active{display:block}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 }
-
-.gallery-card:nth-child(2):before{background:radial-gradient(circle,#d9eaff,rgba(77,130,198,.15) 40%,transparent 70%)}
-
-.gallery-card:nth-child(3):before{background:radial-gradient(circle,#a8c9ee,rgba(77,130,198,.15) 40%,transparent 70%)}
-
-.gallery-card h3{position:relative;font-family:'Space Grotesk';font-size:20px}
-
-.gallery-card p{position:relative;color:var(--muted);font-size:11px;margin-top:6px}
-
-/* GOALS */
-
-.goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-
-.goal{padding:25px;border-radius:22px}
-
-.goal .symbol{font-size:25px;margin-bottom:22px}
-
-.goal h3{font-family:'Space Grotesk';font-size:18px;margin-bottom:9px}
-
-.goal p{font-size:12px;line-height:1.8;color:var(--muted)}
-
-/* CONTACT */
-
-.contact-card{
-
-  padding:55px 35px;text-align:center;border-radius:30px;position:relative;overflow:hidden;
-
+.page-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin-bottom:35px;
 }
-
-.contact-card:before{
-
-  content:"";position:absolute;width:300px;height:300px;left:50%;top:-220px;
-
-  transform:translateX(-50%);background:#6faeff;filter:blur(100px);opacity:.2;
-
+.back-btn,.nav-btn{
+  border:1px solid var(--glass-border);background:var(--surface);
+  border-radius:15px;padding:11px 15px;cursor:pointer;
+  color:var(--text);font-size:12px;
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  transition:.25s;
 }
-
-.contact-card h2{position:relative;font-family:'Space Grotesk';font-size:clamp(32px,6vw,58px);letter-spacing:-2px}
-
-.contact-card p{position:relative;color:var(--muted);font-size:13px;margin:16px auto 25px;line-height:1.8}
-
-.contact-buttons{position:relative;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-
-.social-row{display:flex;justify-content:center;gap:12px;margin-top:25px}
-
-.social-row a{
-
-  width:42px;height:42px;border-radius:50%;border:1px solid var(--border);
-
-  display:grid;place-items:center;background:var(--glass);font-size:13px;
-
-  transition:.3s;
-
+.back-btn:hover,.nav-btn:hover{background:var(--surface2);transform:translateY(-2px)}
+.page-count{font-size:11px;color:var(--muted);letter-spacing:2px}
+.page h2{
+  font-size:clamp(43px,8vw,82px);letter-spacing:-.065em;
+  line-height:1.02;margin-bottom:18px;
 }
+.page-lead{
+  color:var(--muted);font-size:16px;line-height:1.8;
+  max-width:650px;margin-bottom:35px;
+}
+.content-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
+}
+.content-card{
+  position:relative;border-radius:24px;padding:25px;
+  min-height:150px;overflow:hidden;
+}
+.content-card h3{font-size:19px;margin-bottom:10px}
+.content-card p{font-size:14px;line-height:1.8;color:var(--muted)}
+.content-card small{
+  color:var(--accent);font-size:10px;letter-spacing:2px;
+  display:block;margin-bottom:14px;
+}
+.full-card{grid-column:1/-1}
+.profile-layout{
+  display:grid;grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  gap:25px;align-items:stretch;
+}
+.profile-frame{
+  min-height:350px;border-radius:27px;overflow:hidden;
+  background:linear-gradient(145deg,#11131b,#292c3a);
+  border:9px solid #08090d;box-shadow:var(--shadow);
+}
+.profile-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-note{
+  font-size:11px;color:var(--muted);margin-top:12px;text-align:center;
+}
+.tag-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.tag{
+  border:1px solid var(--glass-border);background:var(--surface);
+  padding:9px 13px;border-radius:30px;font-size:12px;color:var(--muted);
+}
+.project-link{
+  display:inline-flex;margin-top:18px;color:var(--accent);
+  font-size:13px;font-weight:650;
+}
+.contact-link{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--glass-border);background:var(--surface);
+  padding:14px 17px;border-radius:16px;margin:6px 7px 6px 0;
+  font-size:13px;transition:.25s;
+}
+.contact-link:hover{background:var(--surface2);transform:translateY(-3px)}
+.page-navigation{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:45px;padding-top:20px;border-top:1px solid var(--glass-border);
+}
+.page-navigation button{min-width:105px}
 
-.social-row a:hover{transform:translateY(-4px);color:var(--blue)}
-
-/* FOOTER */
-
-footer{padding:35px 0 45px;text-align:center;color:var(--muted);font-size:11px}
-
+/* Footer */
+footer{
+  padding:35px 0 45px;text-align:center;
+  color:var(--muted);font-size:11px;letter-spacing:1px;
+  border-top:1px solid var(--glass-border);
+}
 footer strong{color:var(--text)}
 
-.footer-clock{margin-top:9px;font-size:10px;letter-spacing:1px}
-
-/* MUSIC */
-
-.music-widget{
-
-  position:fixed;bottom:20px;right:20px;z-index:90;
-
-  display:flex;align-items:center;gap:10px;padding:10px 14px;
-
-  border-radius:100px;background:var(--glass);border:1px solid var(--border);
-
-  backdrop-filter:blur(20px);box-shadow:var(--shadow);
-
+/* Music icon only */
+.music-button{
+  position:fixed;z-index:60;right:22px;bottom:23px;
+  width:53px;height:53px;border-radius:19px;
+  display:grid;place-items:center;cursor:pointer;
+  color:var(--text);background:var(--nav);
+  border:1px solid var(--glass-border);
+  box-shadow:0 12px 35px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  backdrop-filter:blur(30px) saturate(180%);
+  transition:transform .3s,background .3s;
+}
+.music-button:hover{transform:translateY(-4px) scale(1.04)}
+.music-button svg{width:21px;height:21px}
+.music-button.playing:before{
+  content:"";position:absolute;inset:-5px;border-radius:23px;
+  border:1px solid var(--accent);opacity:.55;
+  animation:pulse 2s ease-out infinite;
+}
+.music-button.playing svg{color:var(--accent)}
+@keyframes pulse{
+  0%{transform:scale(.94);opacity:.6}
+  100%{transform:scale(1.25);opacity:0}
 }
 
-.music-btn{
-
-  width:34px;height:34px;border-radius:50%;border:0;
-
-  background:linear-gradient(135deg,#d7eaff,#72a9e7);color:#07111f;
-
-  display:grid;place-items:center;cursor:pointer;font-size:13px;
-
+/* Transition overlay */
+.transition-cover{
+  position:fixed;inset:0;z-index:100;pointer-events:none;
+  opacity:0;background:var(--bg);
+}
+.transition-cover.go{animation:cover .45s ease}
+@keyframes cover{
+  0%{opacity:0}
+  45%{opacity:.8}
+  100%{opacity:0}
 }
 
-.music-info strong{font-size:10px;display:block}
-
-.music-info span{font-size:9px;color:var(--muted)}
-
-.music-bars{display:flex;gap:2px;align-items:center;height:15px}
-
-.music-bars i{width:2px;height:5px;background:var(--blue);border-radius:5px}
-
-.music-widget.playing .music-bars i{animation:bars .7s infinite alternate}
-
-.music-bars i:nth-child(2){animation-delay:.2s}
-
-.music-bars i:nth-child(3){animation-delay:.4s}
-
-.music-bars i:nth-child(4){animation-delay:.1s}
-
-@keyframes bars{to{height:15px}}
-
-#yt-player{position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none}
-
-.top-btn{
-
-  position:fixed;bottom:28px;left:20px;width:40px;height:40px;border-radius:50%;
-
-  border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(15px);
-
-  display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;
-
-  transition:.3s;z-index:80;
-
+@media(max-width:800px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .world-card{min-height:220px}
+  .profile-layout{grid-template-columns:1fr}
+  .profile-frame{min-height:330px;max-height:430px}
 }
-
-.top-btn.show{opacity:1;pointer-events:auto}
-
-/* RESPONSIVE */
-
-@media(max-width:760px){
-
-  .nav-wrap{top:10px}
-
-  nav{width:calc(100% - 22px);padding:10px 12px 10px 17px}
-
-  .nav-links{
-
-    display:none;position:absolute;top:65px;left:0;width:100%;
-
-    padding:20px;border-radius:20px;background:var(--bg2);
-
-    border:1px solid var(--border);flex-direction:column;gap:20px;
-
-    box-shadow:var(--shadow);
-
-  }
-
-  .nav-links.open{display:flex}
-
-  .nav-links a{font-size:14px}
-
-  .menu-btn{display:grid}
-
-  .hero{padding:125px 0 50px;min-height:auto}
-
-  .hero-grid{grid-template-columns:1fr;gap:5px}
-
-  .hero h1{font-size:clamp(58px,15vw,85px);letter-spacing:-5px}
-
-  .hero-desc{font-size:14px}
-
-  .hero-meta{margin-top:32px}
-
-  .visual-stage{height:390px;margin-top:10px}
-
-  .orb{width:205px;height:205px}
-
-  .orbit{width:310px;height:120px}
-
-  .orbit.two{width:330px;height:150px}
-
-  .card-a{top:55px;left:0}
-
-  .card-b{bottom:65px;right:0}
-
-  .section{padding:78px 0}
-
-  .about-grid{grid-template-columns:1fr}
-
-  .skills-grid{grid-template-columns:repeat(2,1fr)}
-
-  .gallery{grid-template-columns:1fr}
-
-  .gallery-card:first-child{grid-row:auto;min-height:260px}
-
-  .gallery-card{min-height:190px}
-
-  .goal-grid{grid-template-columns:1fr}
-
-  .contact-card{padding:42px 20px}
-
-  .music-widget{bottom:13px;right:12px}
-
-  .top-btn{bottom:19px;left:12px}
-
+@media(max-width:520px){
+  .header{top:10px;height:56px;border-radius:19px}
+  main{width:calc(100% - 30px)}
+  .hero{padding-top:115px}
+  .hero h1{font-size:clamp(57px,16vw,88px)}
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    gap:13px;padding:5px 1px 65px;margin-right:-15px;
+    scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .world-card{flex:0 0 76%;min-height:225px;scroll-snap-align:start}
+  .content-grid{grid-template-columns:1fr}
+  .full-card{grid-column:auto}
+  .page{padding-top:95px}
+  .page h2{font-size:51px}
+  .page-lead{font-size:14px}
+  .content-card{padding:21px}
+  .music-button{right:16px;bottom:17px;width:49px;height:49px}
 }
-
-@media(max-width:390px){
-
-  .hero h1{font-size:55px}
-
-  .visual-stage{transform:scale(.9);margin:-10px -20px}
-
-  .hero-meta{gap:18px}
-
-  .skills-grid{grid-template-columns:1fr 1fr}
-
-}
-
 @media(prefers-reduced-motion:reduce){
-
-  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-
-  .reveal{opacity:1;transform:none}
-
+  *,*:before,*:after{
+    scroll-behavior:auto!important;animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important;
+  }
 }
-
 </style>
-
 </head>
 
 <body>
+<div class="ambient">
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+</div>
 
-<div class="ambient"></div>
-
-<div class="noise"></div>
-
-<div class="progress" id="progress"></div>
-
-<header class="nav-wrap">
-
-<nav>
-
-  <a class="logo" href="#home">MY<span>.</span>WORLD</a>
-
-  <div class="nav-links" id="navLinks">
-
-    <a href="#home">Home</a>
-
-    <a href="#about">About</a>
-
-    <a href="#journey">Journey</a>
-
-    <a href="#skills">Skills</a>
-
-    <a href="#gallery">Space</a>
-
-    <a href="#contact">Contact</a>
-
+<header class="header">
+  <a class="brand" href="#" onclick="goHome();return false;">MW.</a>
+  <div class="header-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/>
+        <circle cx="12" cy="12" r="4"/>
+      </svg>
+    </button>
   </div>
-
-  <div class="nav-actions">
-
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
-
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-
-  </div>
-
-</nav>
-
 </header>
 
+<div class="transition-cover" id="transitionCover"></div>
+
 <main>
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+      <div class="eyebrow">A little universe of mine</div>
+      <h1>MY<br>WORLD.</h1>
+      <p class="hero-sub">My life. My thoughts. My little universe.</p>
+      <div class="hero-line"></div>
+      <div class="scroll-hint"><span></span> EXPLORE MY WORLD <span></span></div>
+    </div>
 
-<section class="hero" id="home">
+    <div class="section-heading">
+      <small>DISCOVER</small>
+      <h2>Explore my world.</h2>
+      <p>A few pieces of who I am.</p>
+    </div>
 
-<div class="container hero-grid">
+    <div class="cards">
+      <button class="world-card glass" onclick="openPage('about')"
+        style="--card-color:#91aaff">
+        <div class="card-glow"></div>
+        <div class="card-number">01 / ABOUT</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/>
+          </svg>
+        </div>
+        <div class="card-bottom"><h3>About Me</h3><p>The person behind the world.</p></div>
+        <span class="card-arrow">↗</span>
+      </button>
 
-  <div class="hero-content">
+      <button class="world-card glass" onclick="openPage('memories')"
+        style="--card-color:#c49aff">
+        <div class="card-glow"></div>
+        <div class="card-number">02 / MEMORIES</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>
+          </svg>
+        </div>
+        <div class="card-bottom"><h3>Memories</h3><p>Moments worth keeping.</p></div>
+        <span class="card-arrow">↗</span>
+      </button>
 
-    <div class="eyebrow"><span class="dot"></span> A LITTLE SPACE OF MY OWN</div>
+      <button class="world-card glass" onclick="openPage('projects')"
+        style="--card-color:#78c9df">
+        <div class="card-glow"></div>
+        <div class="card-number">03 / CREATIONS</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 5h16v14H4z"/><path d="m8 15 3-3 2 2 3-4 3 5"/>
+          </svg>
+        </div>
+        <div class="card-bottom"><h3>My Projects</h3><p>Ideas turned into creations.</p></div>
+        <span class="card-arrow">↗</span>
+      </button>
 
-    <h1><span class="gradient-text">MY</span><span class="line2">WORLD<span class="gradient-text">.</span></span></h1>
+      <button class="world-card glass" onclick="openPage('interests')"
+        style="--card-color:#e4ad83">
+        <div class="card-glow"></div>
+        <div class="card-number">04 / BEYOND</div>
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/>
+          </svg>
+        </div>
+        <div class="card-bottom"><h3>My Interests</h3><p>Things that make me, me.</p></div>
+        <span class="card-arrow">↗</span>
+      </button>
+    </div>
+  </section>
 
-    <p class="hero-desc">
+  <!-- ABOUT -->
+  <section class="page" id="about">
+    <div class="page-top">
+      <button class="back-btn" onclick="goHome()">← Back to home</button>
+      <span class="page-count">01 — 05</span>
+    </div>
+    <div class="profile-layout">
+      <div>
+        <div class="profile-frame">
+          <!-- Add your portrait as profile.jpg in the same folder -->
+          <img src="profile.jpg" alt="Rafid's portrait"
+            onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#111827,#39415d)'">
+        </div>
+        <p class="profile-note">A little glimpse of me.</p>
+      </div>
+      <div>
+        <div class="eyebrow">THE PERSON BEHIND IT</div>
+        <h2>Hey, I'm<br>Rafid.</h2>
+        <p class="page-lead">
+          A creative mind from Kerala, India. I enjoy exploring ideas,
+          learning new things and turning imagination into something real.
+          This is my own little corner of the internet.
+        </p>
+        <div class="content-card glass">
+          <small>A LITTLE ABOUT ME</small>
+          <h3>Creative by nature.</h3>
+          <p>I'm interested in design, visuals, technology and the small
+          details that make an experience feel special.</p>
+          <div class="tag-list">
+            <span class="tag">Graphic Design</span>
+            <span class="tag">Creativity</span>
+            <span class="tag">Photography</span>
+            <span class="tag">Learning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      Hey, I'm Rafid. Welcome to my little corner of the internet.
-
-      A space for my thoughts, creativity, ambitions and everything
-
-      that makes my world, mine.
-
+  <!-- MEMORIES -->
+  <section class="page" id="memories">
+    <div class="page-top">
+      <button class="back-btn" onclick="goHome()">← Back to home</button>
+      <span class="page-count">02 — 05</span>
+    </div>
+    <div class="eyebrow">LITTLE MOMENTS</div>
+    <h2>Memories<br>that stay.</h2>
+    <p class="page-lead">
+      Some moments pass. Some become a part of us.
+      This space is for the moments I want to remember.
     </p>
-
-    <div class="hero-buttons">
-
-      <a class="btn btn-primary" href="#about">Explore my world <span>↗</span></a>
-
-      <a class="btn btn-secondary" href="#contact">Get in touch</a>
-
+    <div class="content-grid">
+      <div class="content-card glass">
+        <small>THE JOURNEY</small><h3>Every chapter matters.</h3>
+        <p>Every experience adds something to the story. The good days,
+        the lessons and the unexpected moments.</p>
+      </div>
+      <div class="content-card glass">
+        <small>THE LITTLE THINGS</small><h3>Simple moments.</h3>
+        <p>Sometimes the smallest memories become the ones we treasure most.</p>
+      </div>
+      <div class="content-card glass full-card">
+        <small>PHOTO COLLECTION</small>
+        <h3>More moments coming soon.</h3>
+        <p>This space can become a personal photo gallery as you add your
+        favourite pictures to the website.</p>
+      </div>
     </div>
+  </section>
 
-    <div class="hero-meta">
-
-      <div class="meta-item"><strong>01</strong><span>MY STORY</span></div>
-
-      <div class="meta-item"><strong>∞</strong><span>POSSIBILITIES</span></div>
-
-      <div class="meta-item"><strong>NOW</strong><span>THE JOURNEY</span></div>
-
+  <!-- PROJECTS -->
+  <section class="page" id="projects">
+    <div class="page-top">
+      <button class="back-btn" onclick="goHome()">← Back to home</button>
+      <span class="page-count">03 — 05</span>
     </div>
-
-  </div>
-
-  <div class="visual-stage" id="visualStage">
-
-    <div class="stage-glow"></div>
-
-    <div class="orbit"></div>
-
-    <div class="orbit two"></div>
-
-    <div class="orb"><div class="orb-core"></div></div>
-
-    <div class="orb-label">A WORLD OF MY OWN</div>
-
-    <div class="float-card card-a"><strong>✦ Creative mind</strong><small>Always exploring</small></div>
-
-    <div class="float-card card-b"><strong>↗ Keep growing</strong><small>One step at a time</small></div>
-
-    <span class="spark s1">✧</span>
-
-    <span class="spark s2">✦</span>
-
-  </div>
-
-</div>
-
-</section>
-
-<section class="section" id="about">
-
-<div class="container">
-
-  <div class="section-head reveal">
-
-    <div class="kicker">01 / A LITTLE ABOUT ME</div>
-
-    <h2 class="section-title">More than just <span class="gradient-text">a name.</span></h2>
-
-    <p class="section-sub">A little introduction to the person behind this little digital universe.</p>
-
-  </div>
-
-  <div class="about-grid">
-
-    <article class="about-card glass reveal">
-
-      <div class="about-symbol">✦</div>
-
-      <h3>Who I am</h3>
-
-      <p>I'm Rafid. A curious mind with a creative side, always interested in discovering new things, learning and finding my own way forward.</p>
-
-    </article>
-
-    <article class="about-card glass reveal">
-
-      <div class="about-symbol">◈</div>
-
-      <h3>What I love</h3>
-
-      <p>Design, technology, creativity, music and the little details that make ordinary things feel extraordinary.</p>
-
-    </article>
-
-    <article class="about-card glass reveal">
-
-      <div class="about-symbol">⌘</div>
-
-      <h3>My mindset</h3>
-
-      <p>Stay curious. Keep learning. Make mistakes, improve and never stop building something better.</p>
-
-    </article>
-
-    <article class="about-card glass reveal">
-
-      <div class="about-symbol">∞</div>
-
-      <h3>My philosophy</h3>
-
-      <p>There is always something new to experience. The journey matters just as much as the destination.</p>
-
-    </article>
-
-  </div>
-
-</div>
-
-</section>
-
-<section class="section" id="journey">
-
-<div class="container">
-
-  <div class="section-head reveal">
-
-    <div class="kicker">02 / THE JOURNEY</div>
-
-    <h2 class="section-title">Still <span class="gradient-text">becoming.</span></h2>
-
-    <p class="section-sub">Every chapter brings a new lesson. This is a journey that is still being written.</p>
-
-  </div>
-
-  <div class="timeline">
-
-    <div class="timeline-item reveal">
-
-      <div class="year">THE BEGINNING</div>
-
-      <h3>Curiosity starts everything</h3>
-
-      <p>Discovering interests, exploring ideas and learning what makes me excited about the world.</p>
-
+    <div class="eyebrow">MADE WITH CURIOSITY</div>
+    <h2>Ideas into<br>reality.</h2>
+    <p class="page-lead">
+      Design is more than making things look good.
+      It's about creating something that feels right.
+    </p>
+    <div class="content-grid">
+      <div class="content-card glass">
+        <small>01 / DESIGN</small><h3>Graphic Design</h3>
+        <p>Visual identities, branding, layouts and creative compositions.</p>
+      </div>
+      <div class="content-card glass">
+        <small>02 / VISUALS</small><h3>Photo & Video</h3>
+        <p>Capturing moments and bringing stories to life through visuals.</p>
+      </div>
+      <div class="content-card glass full-card">
+        <small>MY PORTFOLIO</small>
+        <h3>Explore my work.</h3>
+        <p>Selected creative work and design projects.</p>
+        <a class="project-link" href="https://www.behance.net/gallery/234529001/PORTFOLIO"
+          target="_blank" rel="noopener">View my Behance portfolio ↗</a>
+      </div>
     </div>
+  </section>
 
-    <div class="timeline-item reveal">
-
-      <div class="year">LEARNING PHASE</div>
-
-      <h3>Building creative skills</h3>
-
-      <p>Exploring graphic design, visual storytelling and the possibilities of digital creativity.</p>
-
+  <!-- INTERESTS -->
+  <section class="page" id="interests">
+    <div class="page-top">
+      <button class="back-btn" onclick="goHome()">← Back to home</button>
+      <span class="page-count">04 — 05</span>
     </div>
-
-    <div class="timeline-item reveal">
-
-      <div class="year">RIGHT NOW</div>
-
-      <h3>Growing every day</h3>
-
-      <p>Learning new things, improving my skills and turning ideas into something real.</p>
-
+    <div class="eyebrow">THINGS I ENJOY</div>
+    <h2>Beyond the<br>ordinary.</h2>
+    <p class="page-lead">
+      A collection of interests, curiosities and things that keep me inspired.
+    </p>
+    <div class="content-grid">
+      <div class="content-card glass">
+        <small>01</small><h3>Technology</h3>
+        <p>New ideas, gadgets, digital experiences and what's next.</p>
+      </div>
+      <div class="content-card glass">
+        <small>02</small><h3>Gaming</h3>
+        <p>Strategy, competition and enjoying the game.</p>
+      </div>
+      <div class="content-card glass">
+        <small>03</small><h3>Music</h3>
+        <p>Tracks that create a mood and make a moment memorable.</p>
+      </div>
+      <div class="content-card glass">
+        <small>04</small><h3>Exploring</h3>
+        <p>Learning, discovering and finding inspiration in everyday life.</p>
+      </div>
     </div>
+  </section>
 
-    <div class="timeline-item reveal">
-
-      <div class="year">WHAT'S NEXT</div>
-
-      <h3>The best is still ahead</h3>
-
-      <p>More experiences, bigger goals, new opportunities and a future worth working for.</p>
-
+  <!-- CONTACT -->
+  <section class="page" id="contact">
+    <div class="page-top">
+      <button class="back-btn" onclick="goHome()">← Back to home</button>
+      <span class="page-count">05 — 05</span>
     </div>
-
-  </div>
-
-</div>
-
-</section>
-
-<section class="section" id="skills">
-
-<div class="container">
-
-  <div class="section-head reveal">
-
-    <div class="kicker">03 / MY INTERESTS</div>
-
-    <h2 class="section-title">Things that <span class="gradient-text">inspire me.</span></h2>
-
-    <p class="section-sub">A collection of interests that keep my curiosity alive.</p>
-
-  </div>
-
-  <div class="skills-grid">
-
-    <article class="skill glass reveal"><span class="number">01 / DESIGN</span><h3>Graphic Design</h3><p>Visual identity, layouts and creative expression.</p></article>
-
-    <article class="skill glass reveal"><span class="number">02 / DIGITAL</span><h3>Technology</h3><p>Exploring digital experiences and new ideas.</p></article>
-
-    <article class="skill glass reveal"><span class="number">03 / CREATIVE</span><h3>Creativity</h3><p>Turning imagination into something meaningful.</p></article>
-
-    <article class="skill glass reveal"><span class="number">04 / SOUND</span><h3>Music</h3><p>Finding inspiration in sound and atmosphere.</p></article>
-
-    <article class="skill glass reveal"><span class="number">05 / DISCOVERY</span><h3>Learning</h3><p>Building knowledge, one experience at a time.</p></article>
-
-    <article class="skill glass reveal"><span class="number">06 / PLAY</span><h3>Gaming</h3><p>Strategy, competition and having fun.</p></article>
-
-  </div>
-
-</div>
-
-</section>
-
-<section class="section" id="gallery">
-
-<div class="container">
-
-  <div class="section-head reveal">
-
-    <div class="kicker">04 / MY SPACE</div>
-
-    <h2 class="section-title">A few different <span class="gradient-text">dimensions.</span></h2>
-
-    <p class="section-sub">A visual space made of ideas, imagination and the things I enjoy.</p>
-
-  </div>
-
-  <div class="gallery">
-
-    <article class="gallery-card glass reveal"><div><h3>Beyond the ordinary.</h3><p>Explore. Imagine. Create.</p></div></article>
-
-    <article class="gallery-card glass reveal"><div><h3>Quiet moments.</h3><p>Peace in the little things.</p></div></article>
-
-    <article class="gallery-card glass reveal"><div><h3>Future visions.</h3><p>Dreams worth chasing.</p></div></article>
-
-  </div>
-
-</div>
-
-</section>
-
-<section class="section" id="goals">
-
-<div class="container">
-
-  <div class="section-head reveal">
-
-    <div class="kicker">05 / LOOKING AHEAD</div>
-
-    <h2 class="section-title">A future in <span class="gradient-text">progress.</span></h2>
-
-    <p class="section-sub">Not everything needs to happen today. Just keep moving forward.</p>
-
-  </div>
-
-  <div class="goal-grid">
-
-    <article class="goal glass reveal"><div class="symbol">◈</div><h3>Keep improving</h3><p>Develop my skills, gain experience and become better at what I do.</p></article>
-
-    <article class="goal glass reveal"><div class="symbol">✧</div><h3>Create something</h3><p>Turn creative ideas into projects that I can be proud of.</p></article>
-
-    <article class="goal glass reveal"><div class="symbol">↗</div><h3>Build my future</h3><p>Work towards independence, meaningful experiences and bigger possibilities.</p></article>
-
-  </div>
-
-</div>
-
-</section>
-
-<section class="section" id="contact">
-
-<div class="container">
-
-  <div class="contact-card glass reveal">
-
-    <div class="kicker">06 / SAY HELLO</div>
-
-    <h2>Let's connect<span class="gradient-text">.</span></h2>
-
-    <p>Every good connection starts somewhere.<br>Feel free to say hello.</p>
-
-    <div class="contact-buttons">
-
-      <a class="btn btn-primary" href="https://wa.me/919544513786" target="_blank" rel="noopener">WhatsApp ↗</a>
-
-      <a class="btn btn-secondary" href="https://www.instagram.com/rafid_up/" target="_blank" rel="noopener">Instagram ↗</a>
-
-      <button class="btn btn-secondary" id="shareBtn">Share my world ↗</button>
-
+    <div class="eyebrow">LET'S CONNECT</div>
+    <h2>Say hello.</h2>
+    <p class="page-lead">
+      Have something in mind? Want to connect or just say hi?
+      My digital door is open.
+    </p>
+    <div class="content-card glass">
+      <small>FIND ME AROUND THE INTERNET</small>
+      <h3>Let's stay connected.</h3>
+      <div style="margin-top:17px">
+        <a class="contact-link" href="https://www.instagram.com/rafid_up/"
+          target="_blank" rel="noopener">Instagram ↗</a>
+        <a class="contact-link" href="https://wa.me/919544513786"
+          target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a class="contact-link" href="mailto:muhmdrafidup@gmail.com">Email ↗</a>
+        <a class="contact-link" href="https://www.behance.net/gallery/234529001/PORTFOLIO"
+          target="_blank" rel="noopener">Behance ↗</a>
+      </div>
     </div>
+  </section>
 
-    <div class="social-row">
-
-      <a href="https://www.instagram.com/rafid_up/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
-
-      <a href="https://wa.me/919544513786" target="_blank" rel="noopener" aria-label="WhatsApp">wa</a>
-
-    </div>
-
+  <div class="page-navigation" id="pageNavigation" style="display:none">
+    <button class="nav-btn" onclick="changePage(-1)">← Previous</button>
+    <button class="nav-btn" onclick="changePage(1)">Next →</button>
   </div>
 
-</div>
-
-</section>
-
+  <footer id="footer">
+    <strong>MY WORLD.</strong><br><br>
+    Made of little things that make me, me.<br><br>
+    © <span id="year"></span> Rafid
+  </footer>
 </main>
 
-<footer>
+<!-- Music icon only: no player panel or track title -->
+<button class="music-button" id="musicButton" aria-label="Play music"
+  title="Music">
+  <svg id="musicIcon" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.7"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l12-2v13"/>
+    <circle cx="6" cy="18" r="3"/>
+    <circle cx="18" cy="16" r="3"/>
+  </svg>
+</button>
 
-  <div class="container">
-
-    Made with curiosity & care · <strong>MY WORLD</strong>
-
-    <div class="footer-clock" id="clock">Loading local time...</div>
-
-    <p style="margin-top:12px">© <span id="year"></span> Rafid. All rights reserved.</p>
-
-  </div>
-
-</footer>
-
-<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
-
-<div class="music-widget" id="musicWidget">
-
-  <button class="music-btn" id="musicBtn" aria-label="Play music">▶</button>
-
-  <div class="music-info"><strong>MY WORLD SOUND</strong><span id="musicStatus">Tap to play · 15%</span></div>
-
-  <div class="music-bars"><i></i><i></i><i></i><i></i></div>
-
+<!-- Hidden YouTube player -->
+<div id="youtubePlayer"
+  style="position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none">
 </div>
 
-<div id="yt-player"></div>
-
 <script>
+/* Theme */
+const root=document.documentElement;
+const themeBtn=document.getElementById("themeBtn");
+const themeIcon=document.getElementById("themeIcon");
 
-/* NAVIGATION */
+function setTheme(theme){
+  root.dataset.theme=theme;
+  localStorage.setItem("mw-theme",theme);
+  document.querySelector('meta[name="theme-color"]').content=
+    theme==="light"?"#f4f6fc":"#080a12";
 
-const menuBtn=document.getElementById('menuBtn');
-
-const navLinks=document.getElementById('navLinks');
-
-menuBtn.addEventListener('click',()=>{
-
-  navLinks.classList.toggle('open');
-
-  menuBtn.textContent=navLinks.classList.contains('open')?'✕':'☰';
-
+  themeIcon.innerHTML=theme==="light"
+    ?'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>'
+    :'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>';
+}
+setTheme(localStorage.getItem("mw-theme")||"dark");
+themeBtn.addEventListener("click",()=>{
+  setTheme(root.dataset.theme==="dark"?"light":"dark");
 });
 
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+/* Pages and navigation */
+const pageIds=["about","memories","projects","interests","contact"];
+let currentPage=-1;
+let isAnimating=false;
 
-  navLinks.classList.remove('open');
+function showPage(index,addHistory=true){
+  index=Math.max(-1,Math.min(pageIds.length-1,index));
+  if(isAnimating||index===currentPage)return;
+  isAnimating=true;
 
-  menuBtn.textContent='☰';
+  const cover=document.getElementById("transitionCover");
+  cover.classList.remove("go");
+  void cover.offsetWidth;
+  cover.classList.add("go");
 
-}));
+  setTimeout(()=>{
+    document.getElementById("home").style.display=index===-1?"block":"none";
+    pageIds.forEach((id,i)=>{
+      document.getElementById(id).classList.toggle("active",i===index);
+    });
 
-/* THEME */
+    currentPage=index;
+    document.getElementById("pageNavigation").style.display=
+      index===-1?"none":"flex";
+    document.getElementById("footer").style.display=
+      index===-1?"block":"none";
 
-const themeBtn=document.getElementById('themeBtn');
+    if(index!==-1){
+      const count=document.querySelector("#"+pageIds[index]+" .page-count");
+      if(count)count.textContent=String(index+1).padStart(2,"0")+" — 05";
+    }
 
-themeBtn.addEventListener('click',()=>{
-
-  document.body.classList.toggle('light');
-
-  const light=document.body.classList.contains('light');
-
-  themeBtn.textContent=light?'☾':'☼';
-
-  document.querySelector('meta[name="theme-color"]').content=light?'#edf2f8':'#080a10';
-
+    window.scrollTo({top:0,behavior:"instant"});
+    if(addHistory){
+      if(index===-1)history.pushState({page:"home"},"","#home");
+      else history.pushState({page:pageIds[index]},"","#"+pageIds[index]);
+    }
+    setTimeout(()=>{isAnimating=false},120);
+  },170);
+}
+function openPage(id){
+  const index=pageIds.indexOf(id);
+  if(index!==-1)showPage(index);
+}
+function goHome(){showPage(-1)}
+function changePage(direction){
+  if(currentPage===-1)return;
+  showPage(currentPage+direction);
+}
+window.addEventListener("popstate",()=>{
+  const hash=location.hash.replace("#","");
+  if(pageIds.includes(hash))showPage(pageIds.indexOf(hash),false);
+  else showPage(-1,false);
+});
+window.addEventListener("keydown",e=>{
+  if(currentPage===-1)return;
+  if(e.key==="ArrowRight")changePage(1);
+  if(e.key==="ArrowLeft")changePage(-1);
+  if(e.key==="Escape")goHome();
 });
 
-/* SCROLL EFFECTS */
-
-const progress=document.getElementById('progress');
-
-const topBtn=document.getElementById('topBtn');
-
-window.addEventListener('scroll',()=>{
-
-  const max=document.documentElement.scrollHeight-window.innerHeight;
-
-  progress.style.width=(max>0?window.scrollY/max*100:0)+'%';
-
-  topBtn.classList.toggle('show',window.scrollY>500);
-
+/* Horizontal swipe on detail pages.
+   Vertical scrolling is left untouched. */
+let touchStartX=0,touchStartY=0;
+document.addEventListener("touchstart",e=>{
+  if(currentPage===-1)return;
+  const t=e.touches[0];
+  touchStartX=t.clientX;touchStartY=t.clientY;
+},{passive:true});
+document.addEventListener("touchend",e=>{
+  if(currentPage===-1)return;
+  const t=e.changedTouches[0];
+  const dx=t.clientX-touchStartX;
+  const dy=t.clientY-touchStartY;
+  if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.35){
+    if(dx<0)changePage(1);
+    else changePage(-1);
+  }
 },{passive:true});
 
-topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-
-/* REVEAL */
-
-const observer=new IntersectionObserver(entries=>{
-
-  entries.forEach(entry=>{
-
-    if(entry.isIntersecting){
-
-      entry.target.classList.add('visible');
-
-      observer.unobserve(entry.target);
-
-    }
-
-  });
-
-},{threshold:.12});
-
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-/* LIVE CLOCK */
-
-function updateClock(){
-
-  const now=new Date();
-
-  document.getElementById('clock').textContent=
-
-    now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
-
-    +' · '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-
-}
-
-updateClock();
-
-setInterval(updateClock,1000);
-
-document.getElementById('year').textContent=new Date().getFullYear();
-
-/* SHARE */
-
-document.getElementById('shareBtn').addEventListener('click',async()=>{
-
-  const data={title:'MY WORLD | Rafid',text:'Explore my little corner of the internet.',url:location.href};
-
-  try{
-
-    if(navigator.share) await navigator.share(data);
-
-    else if(navigator.clipboard?.writeText){
-
-      await navigator.clipboard.writeText(location.href);
-
-      alert('Website link copied!');
-
-    }else{
-
-      prompt('Copy your website link:',location.href);
-
-    }
-
-  }catch(e){}
-
-});
-
-/* SUBTLE 3D POINTER EFFECT */
-
-const stage=document.getElementById('visualStage');
-
-if(window.matchMedia('(hover:hover) and (pointer:fine)').matches &&
-
-   !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-
-  stage.addEventListener('pointermove',e=>{
-
-    const r=stage.getBoundingClientRect();
-
-    const x=(e.clientX-r.left)/r.width-.5;
-
-    const y=(e.clientY-r.top)/r.height-.5;
-
-    const orb=stage.querySelector('.orb');
-
-    orb.style.transform=`translateY(-8px) rotateX(${-y*15}deg) rotateY(${x*18}deg)`;
-
-  });
-
-  stage.addEventListener('pointerleave',()=>{
-
-    stage.querySelector('.orb').style.transform='';
-
-  });
-
-}
-
-/* YOUTUBE BACKGROUND MUSIC
-
-   Track: Soul of Hail Mary
-
-   Start: 00:00 | Stop: 00:26 | Volume: 15%
-
-   iPhone/Safari may block autoplay with sound.
-
-*/
-
-const VIDEO_ID='TQdbqgCwuXI';
-
-const MAX_SECONDS=26;
-
-const MAX_VOLUME=15;
-
-const musicBtn=document.getElementById('musicBtn');
-
-const musicStatus=document.getElementById('musicStatus');
-
-const musicWidget=document.getElementById('musicWidget');
-
-let player=null;
-
-let playerReady=false;
-
+/* Music: YouTube track, 00:00 to 00:26, 15% volume.
+   Fade-in: 0–5.2 sec. Fade-out: 20.8–26 sec. */
+let ytPlayer=null;
+let ytReady=false;
+let musicPlaying=false;
+let musicStartedAt=0;
+let musicTimer=null;
 let fadeTimer=null;
+const musicButton=document.getElementById("musicButton");
 
-let playStartedAt=0;
-
-let autoplayAttempted=false;
-
-function setMusicUI(playing){
-
-  musicWidget.classList.toggle('playing',playing);
-
-  musicBtn.textContent=playing?'Ⅱ':'▶';
-
-  musicStatus.textContent=playing?'Now playing · 15%':'Tap to play · 15%';
-
+function loadYouTubeAPI(){
+  if(window.YT&&window.YT.Player){createPlayer();return;}
+  if(document.getElementById("yt-api"))return;
+  const tag=document.createElement("script");
+  tag.id="yt-api";
+  tag.src="https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
 }
+window.onYouTubeIframeAPIReady=function(){createPlayer()};
 
-function stopFade(){
-
-  if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null;}
-
-}
-
-function startFade(){
-
-  stopFade();
-
-  playStartedAt=Date.now();
-
-  fadeTimer=setInterval(()=>{
-
-    if(!player || !playerReady)return;
-
-    const elapsed=(Date.now()-playStartedAt)/1000;
-
-    if(elapsed>=MAX_SECONDS){
-
-      stopFade();
-
-      player.setVolume(0);
-
-      player.pauseVideo();
-
-      setMusicUI(false);
-
-      return;
-
+function createPlayer(){
+  if(ytPlayer)return;
+  ytPlayer=new YT.Player("youtubePlayer",{
+    width:"1",height:"1",
+    videoId:"TQdbqgCwuXI",
+    playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,
+      rel:0,iv_load_policy:3},
+    events:{
+      onReady:()=>{
+        ytReady=true;
+        ytPlayer.setVolume(0);
+      },
+      onStateChange:e=>{
+        if(e.data===YT.PlayerState.ENDED)stopMusic();
+      }
     }
+  });
+}
+loadYouTubeAPI();
 
-    const fadeIn=Math.min(elapsed/5.2,1);
+function setMusicVolume(volume){
+  if(ytPlayer&&ytReady){
+    ytPlayer.setVolume(Math.max(0,Math.min(100,volume)));
+  }
+}
+function stopMusic(){
+  clearInterval(musicTimer);
+  clearInterval(fadeTimer);
+  musicPlaying=false;
+  musicButton.classList.remove("playing");
+  musicButton.setAttribute("aria-label","Play music");
+  if(ytPlayer&&ytReady){
+    try{ytPlayer.pauseVideo();ytPlayer.seekTo(0,true);setMusicVolume(0)}catch(e){}
+  }
+}
+function startMusic(){
+  if(!ytReady||!ytPlayer){
+    loadYouTubeAPI();
+    return;
+  }
+  clearInterval(musicTimer);
+  clearInterval(fadeTimer);
 
-    const fadeOut=Math.min((MAX_SECONDS-elapsed)/5.2,1);
+  musicPlaying=true;
+  musicButton.classList.add("playing");
+  musicButton.setAttribute("aria-label","Pause music");
 
-    const volume=Math.max(0,Math.min(MAX_VOLUME,Math.round(MAX_VOLUME*fadeIn*fadeOut)));
+  ytPlayer.seekTo(0,true);
+  ytPlayer.setVolume(0);
+  ytPlayer.playVideo();
+  musicStartedAt=Date.now();
 
-    player.setVolume(volume);
-
+  /* Smooth fade-in to 15% over 5.2 seconds */
+  fadeTimer=setInterval(()=>{
+    if(!musicPlaying)return;
+    const elapsed=(Date.now()-musicStartedAt)/1000;
+    if(elapsed<=5.2){
+      setMusicVolume((elapsed/5.2)*15);
+    }else{
+      setMusicVolume(15);
+      clearInterval(fadeTimer);
+    }
   },100);
 
+  /* Fade-out during final 5.2 seconds, stop at 26 sec */
+  musicTimer=setInterval(()=>{
+    if(!musicPlaying)return;
+    const elapsed=(Date.now()-musicStartedAt)/1000;
+
+    if(elapsed>=20.8){
+      setMusicVolume(Math.max(0,15*(26-elapsed)/5.2));
+    }
+    if(elapsed>=26){
+      stopMusic();
+    }
+  },80);
 }
-
-function startMusic(){
-
-  if(!playerReady || !player){
-
-    musicStatus.textContent='Loading music...';
-
+musicButton.addEventListener("click",()=>{
+  if(musicPlaying){stopMusic();return;}
+  if(!ytReady){
+    loadYouTubeAPI();
+    musicButton.style.opacity=".55";
+    setTimeout(()=>musicButton.style.opacity="1",500);
     return;
-
   }
-
-  stopFade();
-
-  player.setVolume(0);
-
-  player.seekTo(0,true);
-
-  player.playVideo();
-
-  startFade();
-
-}
-
-musicBtn.addEventListener('click',()=>{
-
-  if(!playerReady){
-
-    musicStatus.textContent='Loading music...';
-
-    return;
-
-  }
-
-  if(player.getPlayerState()===1){
-
-    stopFade();
-
-    player.pauseVideo();
-
-    player.setVolume(0);
-
-    setMusicUI(false);
-
-  }else{
-
-    startMusic();
-
-  }
-
+  startMusic();
 });
 
-function onYouTubeIframeAPIReady(){
-
-  player=new YT.Player('yt-player',{
-
-    width:'1',height:'1',videoId:VIDEO_ID,
-
-    playerVars:{
-
-      autoplay:0,controls:0,disablekb:1,playsinline:1,
-
-      rel:0,fs:0,iv_load_policy:3
-
-    },
-
-    events:{
-
-      onReady:event=>{
-
-        playerReady=true;
-
-        event.target.setVolume(0);
-
-        if(!autoplayAttempted){
-
-          autoplayAttempted=true;
-
-          startMusic();
-
-        }
-
-      },
-
-      onStateChange:event=>{
-
-        if(event.data===YT.PlayerState.PLAYING){
-
-          setMusicUI(true);
-
-        }
-
-        if(event.data===YT.PlayerState.PAUSED ||
-
-           event.data===YT.PlayerState.ENDED){
-
-          stopFade();
-
-          setMusicUI(false);
-
-        }
-
-      },
-
-      onError:()=>{
-
-        musicStatus.textContent='Music unavailable · Tap to retry';
-
-        setMusicUI(false);
-
-      }
-
-    }
-
-  });
-
-}
-
-const ytScript=document.createElement('script');
-
-ytScript.src='https://www.youtube.com/iframe_api';
-
-document.head.appendChild(ytScript);
-
+/* Footer year */
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
-
 </body>
-
 </html>
