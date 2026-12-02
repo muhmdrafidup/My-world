@@ -1,94 +1,875 @@
 
-MY WORLD.
-About
-Skills
-Journey
-Gallery
-Goals
-Contact
-☼
-A PERSONAL SPACE · EST. 2026
-MY WORLD.
-A little space on the internet to share who I am, what I create, where I've been, and where I want to go.
-Explore my world
-↘
-Let's connect
---:--:-- · Loading date…
-￼
-RAFID
-PERSONAL SPACE · 01
-01 / INTRODUCTION
-A little about me.
-Every person has a story. This is where mine begins.
-Curious by nature.
-Creative by choice.
-Always becoming.
-Hey, I'm Rafid. Welcome to my corner of the internet. I'm interested in design, technology, creativity and the little things that make life interesting. This space is a work in progress — a place to document my journey, share what I make and keep my goals in sight.
-02 / WHAT I DO
-Skills & interests.
-A collection of things I enjoy learning, practising and creating.
-01 — DESIGN
-Graphic Design
-Visual ideas, layouts and creative communication.
-02 — BRAND
-Branding
-Identity systems, logos and visual direction.
-03 — TOOLS
-Adobe Illustrator
-One of my main tools for bringing ideas to life.
-04 — CREATIVE
-Photoshop
-Image editing, composition and visual polish.
-05 — MOTION
-Video & Motion
-Exploring video editing and motion design.
-06 — CURIOSITY
-Technology
-Always curious about devices, apps and new ideas.
-03 / THE PROCESS
-My journey.
-Not a finished story. Just a few chapters along the way.
-CHAPTER 01
-Learning the basics
-Building a foundation, discovering what I enjoy and staying open to new skills.
-CHAPTER 02
-Creating & exploring
-Practising design, experimenting with ideas and turning inspiration into projects.
-CHAPTER 03
-What's next
-Growing with every experience and taking the next step with purpose.
-04 / MOMENTS
-Photo gallery.
-A few snapshots from my world. More memories coming soon.
-￼
 
+<!DOCTYPE html>
 
+<html lang="en">
 
+<head>
 
-05 / LOOKING FORWARD
-Goals & dreams.
-Big dreams, small steps. One day at a time.
-01
-Keep creating
-Improve my creative skills and build work I'm proud to share.
-02
-Keep learning
-Stay curious, learn consistently and welcome new challenges.
-03
-Build something meaningful
-Turn ideas into real projects and create a future with purpose.
-06 / CURRENTLY ON REPEAT
-A little soundtrack.
-Music is optional here — you choose when to listen.
-Soul of Hail Mary
-Jakes Bejoy · From Hail Mary
-Open music player
-↗
-07 / SAY HELLO
-Let's connect.
-Find me on Instagram or share this little corner of the internet.
-Instagram ↗WhatsApp ↗Share website ↗Copy link
-THANKS FOR STOPPING BY.
-© RAFID. Made with intention.
-Back to top ↑
-↑
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#080808">
+
+<title>MY WORLD | RAFID</title>
+
+<style>
+
+:root {
+
+  --bg:#080808;
+
+  --surface:#151515;
+
+  --text:#f5f5f5;
+
+  --muted:#999;
+
+  --line:rgba(255,255,255,.1);
+
+  --accent:#fff;
+
+}
+
+body.light {
+
+  --bg:#f5f5f5;
+
+  --surface:#fff;
+
+  --text:#111;
+
+  --muted:#666;
+
+  --line:rgba(0,0,0,.1);
+
+  --accent:#111;
+
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+
+  background:var(--bg);
+
+  color:var(--text);
+
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",
+
+  "Segoe UI",sans-serif;
+
+  overflow-x:hidden;
+
+  transition:background .4s,color .4s;
+
+}
+
+a{color:inherit;text-decoration:none}
+
+button{font:inherit}
+
+.container{width:min(1100px,90%);margin:auto}
+
+header{
+
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);
+
+  width:min(950px,92%);z-index:100;
+
+  background:rgba(30,30,30,.7);
+
+  border:1px solid var(--line);
+
+  backdrop-filter:blur(22px);
+
+  -webkit-backdrop-filter:blur(22px);
+
+  border-radius:50px;padding:13px 20px;
+
+  display:flex;align-items:center;justify-content:space-between;
+
+}
+
+.logo{font-weight:800;letter-spacing:2px}
+
+nav{display:flex;gap:20px;font-size:12px;color:var(--muted)}
+
+nav a:hover{color:var(--text)}
+
+.theme{
+
+  background:var(--surface);color:var(--text);
+
+  border:1px solid var(--line);border-radius:50%;
+
+  width:35px;height:35px;cursor:pointer;
+
+}
+
+.hero{
+
+  min-height:100vh;display:flex;align-items:center;
+
+  justify-content:center;text-align:center;padding:120px 20px 70px;
+
+  position:relative;
+
+}
+
+.hero:before{
+
+  content:"";position:absolute;width:400px;height:400px;
+
+  background:radial-gradient(circle,rgba(255,255,255,.09),transparent 70%);
+
+  filter:blur(35px);z-index:-1;
+
+}
+
+.profile-wrap{
+
+  width:170px;height:170px;margin:0 auto 28px;
+
+  padding:8px;background:#000;border:1px solid #333;
+
+  border-radius:50%;box-shadow:0 0 45px rgba(255,255,255,.12);
+
+}
+
+.profile{
+
+  width:100%;height:100%;border-radius:50%;
+
+  object-fit:cover;background:#111;
+
+  border:3px solid #171717;
+
+}
+
+.eyebrow{color:var(--muted);letter-spacing:4px;font-size:11px}
+
+h1{
+
+  font-size:clamp(48px,10vw,90px);
+
+  letter-spacing:-5px;margin:14px 0;
+
+}
+
+.hero p{color:var(--muted);font-size:15px;line-height:1.8}
+
+.clock{margin-top:25px;font-size:13px;color:var(--muted)}
+
+.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+
+.btn{
+
+  padding:13px 22px;border-radius:30px;
+
+  border:1px solid var(--line);background:var(--surface);
+
+  color:var(--text);font-size:13px;cursor:pointer;
+
+  transition:.3s;
+
+}
+
+.btn.primary{background:var(--text);color:var(--bg)}
+
+.btn:hover{transform:translateY(-3px)}
+
+section{padding:95px 0}
+
+.section-label{
+
+  color:var(--muted);font-size:11px;
+
+  letter-spacing:4px;text-transform:uppercase;margin-bottom:12px;
+
+}
+
+.section-title{font-size:clamp(32px,6vw,52px);letter-spacing:-2px;margin-bottom:35px}
+
+.about-text{max-width:700px;color:var(--muted);line-height:2;font-size:16px}
+
+.grid{
+
+  display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+
+}
+
+.card{
+
+  background:var(--surface);border:1px solid var(--line);
+
+  border-radius:24px;padding:28px;min-height:160px;
+
+  transition:transform .25s,background .3s;
+
+  transform-style:preserve-3d;
+
+}
+
+.card h3{font-size:20px;margin-bottom:12px}
+
+.card p{color:var(--muted);font-size:14px;line-height:1.8}
+
+.card:hover{border-color:rgba(255,255,255,.3)}
+
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+
+.skill{
+
+  padding:12px 17px;border:1px solid var(--line);
+
+  background:var(--surface);border-radius:30px;
+
+  font-size:13px;color:var(--muted);
+
+}
+
+.timeline{border-left:1px solid var(--line);padding-left:25px}
+
+.timeline-item{position:relative;padding:0 0 35px}
+
+.timeline-item:before{
+
+  content:"";position:absolute;left:-31px;top:5px;
+
+  width:11px;height:11px;background:var(--text);border-radius:50%;
+
+}
+
+.timeline-item p{color:var(--muted);line-height:1.8;margin-top:8px}
+
+.gallery{
+
+  display:flex;gap:15px;overflow-x:auto;
+
+  scroll-snap-type:x mandatory;padding:5px 0 18px;
+
+}
+
+.gallery img{
+
+  width:75%;max-width:330px;height:300px;object-fit:cover;
+
+  border-radius:22px;scroll-snap-align:center;
+
+  background:#171717;border:1px solid var(--line);
+
+}
+
+.contact-card{
+
+  text-align:center;padding:45px 25px;
+
+  background:var(--surface);border:1px solid var(--line);
+
+  border-radius:28px;
+
+}
+
+.contact-card p{color:var(--muted);margin:12px 0 25px}
+
+.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+footer{text-align:center;padding:35px 10px;color:var(--muted);font-size:12px}
+
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+.music-panel{
+
+  position:fixed;bottom:18px;right:18px;z-index:90;
+
+  background:rgba(30,30,30,.85);backdrop-filter:blur(18px);
+
+  border:1px solid var(--line);border-radius:30px;
+
+  padding:10px 15px;display:flex;gap:10px;align-items:center;
+
+  font-size:12px;
+
+}
+
+.music-panel button{
+
+  border:0;background:var(--text);color:var(--bg);
+
+  border-radius:20px;padding:8px 13px;cursor:pointer;
+
+}
+
+#player{position:fixed;left:-9999px;width:1px;height:1px}
+
+@media(max-width:650px){
+
+  nav{display:none}
+
+  .grid{grid-template-columns:1fr}
+
+  section{padding:75px 0}
+
+  h1{letter-spacing:-3px}
+
+  .profile-wrap{width:145px;height:145px}
+
+  .music-panel{bottom:12px;right:12px}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+
+  .reveal{opacity:1;transform:none}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">MY WORLD.</div>
+
+  <nav>
+
+    <a href="#about">About</a>
+
+    <a href="#skills">Skills</a>
+
+    <a href="#journey">Journey</a>
+
+    <a href="#gallery">Gallery</a>
+
+    <a href="#contact">Contact</a>
+
+  </nav>
+
+  <button class="theme" id="themeBtn" aria-label="Toggle theme">☼</button>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+  <div>
+
+    <div class="profile-wrap">
+
+      <img class="profile" src="profile.jpg" alt="Rafid profile photo"
+
+      onerror="this.style.display='none';this.parentElement.style.background='radial-gradient(circle,#333,#000)'">
+
+    </div>
+
+    <div class="eyebrow">WELCOME TO MY PERSONAL SPACE</div>
+
+    <h1>RAFID.</h1>
+
+    <p>Creating my own universe.<br>My world. My story. My journey.</p>
+
+    <div class="clock" id="clock">Loading local time...</div>
+
+    <div class="hero-actions">
+
+      <a class="btn primary" href="#about">Discover My World</a>
+
+      <a class="btn" href="https://www.instagram.com/rafid_up/" target="_blank" rel="noopener">Instagram ↗</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="about">
+
+  <div class="container reveal">
+
+    <div class="section-label">01 / ABOUT ME</div>
+
+    <h2 class="section-title">A little about me.</h2>
+
+    <p class="about-text">
+
+      I'm Rafid. A creative person who enjoys design, technology,
+
+      gaming and exploring new ideas. I believe every day is
+
+      an opportunity to learn something new and build something meaningful.
+
+      This is my little corner of the internet — a place to share
+
+      my interests, experiences and dreams.
+
+    </p>
+
+  </div>
+
+</section>
+
+<section id="skills">
+
+  <div class="container reveal">
+
+    <div class="section-label">02 / WHAT I DO</div>
+
+    <h2 class="section-title">Skills & interests.</h2>
+
+    <div class="skills">
+
+      <span class="skill">Graphic Design</span>
+
+      <span class="skill">Adobe Illustrator</span>
+
+      <span class="skill">Adobe Photoshop</span>
+
+      <span class="skill">Branding</span>
+
+      <span class="skill">Logo Design</span>
+
+      <span class="skill">Social Media Design</span>
+
+      <span class="skill">Video Editing</span>
+
+      <span class="skill">Technology</span>
+
+      <span class="skill">Gaming</span>
+
+      <span class="skill">Creative Thinking</span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="journey">
+
+  <div class="container reveal">
+
+    <div class="section-label">03 / MY STORY</div>
+
+    <h2 class="section-title">The journey.</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+
+        <h3>The beginning</h3>
+
+        <p>Every journey starts with curiosity and a willingness to explore.</p>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <h3>Learning & creating</h3>
+
+        <p>Discovering graphic design, creativity and new technologies.</p>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <h3>Building my future</h3>
+
+        <p>Working towards new skills, new experiences and bigger dreams.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="gallery">
+
+  <div class="container reveal">
+
+    <div class="section-label">04 / MOMENTS</div>
+
+    <h2 class="section-title">My gallery.</h2>
+
+    <div class="gallery">
+
+      <img src="gallery1.jpg" alt="Gallery photo one">
+
+      <img src="gallery2.jpg" alt="Gallery photo two">
+
+      <img src="gallery3.jpg" alt="Gallery photo three">
+
+    </div>
+
+    <p style="color:var(--muted);font-size:12px;margin-top:8px">
+
+      Swipe to explore · Replace sample images with your own photos.
+
+    </p>
+
+  </div>
+
+</section>
+
+<section id="goals">
+
+  <div class="container reveal">
+
+    <div class="section-label">05 / THE FUTURE</div>
+
+    <h2 class="section-title">Goals & dreams.</h2>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Keep learning.</h3>
+
+        <p>Improve my skills and stay curious about the world.</p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Create something meaningful.</h3>
+
+        <p>Turn ideas into real projects and experiences.</p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Explore the world.</h3>
+
+        <p>Discover new places, people and opportunities.</p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Build my future.</h3>
+
+        <p>Keep moving forward, one step at a time.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="contact">
+
+  <div class="container reveal">
+
+    <div class="contact-card">
+
+      <div class="section-label">06 / LET'S CONNECT</div>
+
+      <h2 class="section-title">Stay connected.</h2>
+
+      <p>Find me on social media or send me a message.</p>
+
+      <div class="socials">
+
+        <a class="btn primary" href="https://www.instagram.com/rafid_up/" target="_blank" rel="noopener">Instagram ↗</a>
+
+        <a class="btn" href="https://wa.me/919544513786" target="_blank" rel="noopener">WhatsApp ↗</a>
+
+        <button class="btn" id="shareBtn">Share Website ↗</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <p>Made with care by RAFID.</p>
+
+  <p style="margin-top:8px">© <span id="year"></span> MY WORLD. All rights reserved.</p>
+
+</footer>
+
+<div class="music-panel">
+
+  <span>♪ Soul of Hail Mary</span>
+
+  <button id="musicBtn">Play</button>
+
+</div>
+
+<div id="player"></div>
+
+<script>
+
+/* LIVE CLOCK */
+
+function updateClock(){
+
+  const now=new Date();
+
+  document.getElementById("clock").textContent=
+
+    now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})
+
+    +"  ·  "+now.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* THEME */
+
+const themeBtn=document.getElementById("themeBtn");
+
+if(localStorage.getItem("myworld-theme")==="light"){
+
+  document.body.classList.add("light");
+
+}
+
+themeBtn.addEventListener("click",()=>{
+
+  document.body.classList.toggle("light");
+
+  localStorage.setItem("myworld-theme",
+
+    document.body.classList.contains("light")?"light":"dark");
+
+});
+
+/* SCROLL REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+
+      entry.target.classList.add("visible");
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* SUBTLE 3D CARD MOVEMENT */
+
+document.querySelectorAll(".card").forEach(card=>{
+
+  card.addEventListener("pointermove",e=>{
+
+    if(e.pointerType==="touch")return;
+
+    const r=card.getBoundingClientRect();
+
+    const x=(e.clientX-r.left)/r.width-.5;
+
+    const y=(e.clientY-r.top)/r.height-.5;
+
+    card.style.transform=`perspective(700px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateY(-3px)`;
+
+  });
+
+  card.addEventListener("pointerleave",()=>{
+
+    card.style.transform="";
+
+  });
+
+});
+
+/* SHARE WEBSITE */
+
+document.getElementById("shareBtn").addEventListener("click",async()=>{
+
+  const data={title:"MY WORLD | RAFID",text:"Explore my personal website.",url:location.href};
+
+  try{
+
+    if(navigator.share)await navigator.share(data);
+
+    else if(navigator.clipboard){
+
+      await navigator.clipboard.writeText(location.href);
+
+      alert("Website link copied!");
+
+    }else{
+
+      prompt("Copy website link:",location.href);
+
+    }
+
+  }catch(e){}
+
+});
+
+/* YOUTUBE MUSIC PLAYER
+
+   Track starts at 0 seconds, stops at 16 seconds.
+
+   Volume is set to 15%.
+
+   Browser autoplay restrictions may require a user tap.
+
+*/
+
+let ytPlayer;
+
+let musicStarted=false;
+
+let stopTimer;
+
+function onYouTubeIframeAPIReady(){
+
+  ytPlayer=new YT.Player("player",{
+
+    height:"1",
+
+    width:"1",
+
+    videoId:"TQdbqgCwuXI",
+
+    playerVars:{
+
+      autoplay:1,
+
+      controls:0,
+
+      start:0,
+
+      playsinline:1,
+
+      rel:0
+
+    },
+
+    events:{
+
+      onReady:function(event){
+
+        event.target.setVolume(15);
+
+        startMusic();
+
+      },
+
+      onStateChange:function(event){
+
+        if(event.data===YT.PlayerState.PLAYING){
+
+          document.getElementById("musicBtn").textContent="Pause";
+
+        }else{
+
+          document.getElementById("musicBtn").textContent="Play";
+
+        }
+
+      }
+
+    }
+
+  });
+
+}
+
+function startMusic(){
+
+  if(!ytPlayer||typeof ytPlayer.playVideo!=="function")return;
+
+  clearTimeout(stopTimer);
+
+  ytPlayer.setVolume(15);
+
+  ytPlayer.seekTo(0,true);
+
+  ytPlayer.playVideo();
+
+  musicStarted=true;
+
+  stopTimer=setTimeout(()=>{
+
+    if(ytPlayer)ytPlayer.pauseVideo();
+
+    document.getElementById("musicBtn").textContent="Play";
+
+  },16000);
+
+}
+
+document.getElementById("musicBtn").addEventListener("click",()=>{
+
+  if(!ytPlayer)return;
+
+  if(ytPlayer.getPlayerState()===YT.PlayerState.PLAYING){
+
+    ytPlayer.pauseVideo();
+
+    clearTimeout(stopTimer);
+
+  }else{
+
+    startMusic();
+
+  }
+
+});
+
+/* Load YouTube API */
+
+const tag=document.createElement("script");
+
+tag.src="https://www.youtube.com/iframe_api";
+
+document.head.appendChild(tag);
+
+/* Try autoplay when page opens.
+
+   If blocked, visitor can tap Play. */
+
+window.addEventListener("load",()=>{
+
+  setTimeout(()=>{
+
+    if(ytPlayer&&!musicStarted)startMusic();
+
+  },1200);
+
+});
+
+</script>
+
+</body>
+
+</html>
