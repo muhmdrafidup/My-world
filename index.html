@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -323,12 +324,12 @@ footer strong{color:var(--text)}
   .cards::-webkit-scrollbar{display:none}
   .world-card{
     width:100%;height:100%;min-height:290px;
-    will-change:transform;backface-visibility:hidden;
-    transition:scale .4s var(--spring);
+    will-change:transform,filter;backface-visibility:hidden;
+    transition:transform .5s var(--spring),scale .4s var(--spring),filter .18s linear;
     -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
   }
   .slide{display:block;flex:0 0 62vw;scroll-snap-align:center;scroll-snap-stop:always}
-  .world-card:active{scale:.97;filter:none}
+  .world-card:active{scale:.97}
   .content-grid{grid-template-columns:1fr}
   .full-card{grid-column:auto}
   .page h2{font-size:52px}
@@ -553,7 +554,6 @@ footer strong{color:var(--text)}
 </button>
 <div class="toast" id="toast"></div>
 
-
 <script>
 /* Theme */
 const root=document.documentElement;
@@ -662,7 +662,11 @@ function tilt(){
   tiltTick=false;
   if(!carouselOn){
     cardList.forEach(c=>{
-      c.el.style.transform="";c.el.style.opacity="";c.el.style.visibility="";c.shade.style.opacity="0";
+      c.el.style.transform="";
+      c.el.style.opacity="";
+      c.el.style.visibility="";
+      c.el.style.filter="";
+      c.shade.style.opacity="0";
     });
     return;
   }
@@ -674,6 +678,11 @@ function tilt(){
     const ad=Math.abs(d);
     const a=Math.min(ad,1);
     const far=Math.max(0,Math.min((ad-1)/0.5,1));
+
+    /* Smooth blur: centered card = 0px, side cards = up to 3px */
+    const blur=Math.min(3,ad*3);
+    c.el.style.filter="blur("+blur.toFixed(2)+"px)";
+
     const R=pitch/STEP,th=d*STEP;
     const tx=R*Math.sin(th)-d*pitch;
     let tz,ry;
