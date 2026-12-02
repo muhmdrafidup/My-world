@@ -272,8 +272,13 @@ footer{padding:35px 0 calc(var(--sab) + 45px);text-align:center;color:var(--mute
 footer strong{color:var(--text)}
 
 /* Music button */
+
+/* Music button */
 .music-button{
-  position:fixed;z-index:60;right:calc(env(safe-area-inset-right,0px) + 16px);bottom:calc(var(--sab) + 16px);
+  position:fixed;z-index:60;
+  right:calc(env(safe-area-inset-right,0px) + 16px);
+  top:calc(var(--sat) + 78px);
+  bottom:auto;
   width:56px;height:56px;border-radius:50%;
   display:grid;place-items:center;cursor:pointer;
   color:var(--text);background:var(--nav);
@@ -281,6 +286,7 @@ footer strong{color:var(--text)}
   -webkit-backdrop-filter:blur(24px) saturate(180%);
   backdrop-filter:blur(24px) saturate(180%);
   transition:transform .45s var(--spring),opacity .3s;
+  
 }
 .music-button:active{transform:scale(.88)}
 .music-button svg{width:22px;height:22px}
