@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#080a12">
-<meta name="description" content="MY WORLD — Rafid's personal corner of the internet. Design, creativity and ideas.">
-<meta property="og:title" content="MY WORLD — Rafid">
+<meta name="description" content="solace — Rafid's quiet corner of the internet. Design, creativity and ideas.">
+<meta property="og:title" content="solace — Rafid">
 <meta property="og:description" content="My life. My thoughts. My little universe.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8C%3C/text%3E%3C/svg%3E">
-<title>MY WORLD — Rafid</title>
+<title>solace — Rafid</title>
 
 <script>
 /* Apply saved theme before first paint (no flash) */
@@ -126,7 +126,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   -webkit-backdrop-filter:blur(40px) saturate(200%) brightness(1.06);
   backdrop-filter:blur(40px) saturate(200%) brightness(1.06);
 }
-.brand{font-size:14px;font-weight:800;letter-spacing:3px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.04em}
 .icon-btn{
   width:42px;height:42px;border-radius:50%;
   background:var(--surface);
@@ -145,12 +145,14 @@ main{width:min(1120px,calc(100% - 32px));margin:auto}
   padding:calc(var(--sat) + 120px) 0 80px;position:relative;
 }
 .eyebrow{
-  color:var(--accent);font-size:12px;letter-spacing:3.5px;
-  font-weight:700;text-transform:uppercase;margin-bottom:22px;
+  color:var(--accent);font-size:13px;letter-spacing:.4px;
+  font-weight:600;margin-bottom:22px;
 }
+.page .eyebrow,.profile-layout .eyebrow{text-transform:none;letter-spacing:.4px;font-size:13px}
+.dot{color:var(--accent2);-webkit-text-fill-color:var(--accent2)}
 .hero h1{
-  font-size:clamp(64px,13vw,140px);
-  line-height:.9;letter-spacing:-.06em;font-weight:800;
+  font-size:clamp(76px,22vw,190px);
+  line-height:.95;letter-spacing:-.065em;font-weight:600;
   background:linear-gradient(120deg,var(--text) 12%,var(--accent) 58%,var(--accent2));
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
@@ -158,7 +160,7 @@ main{width:min(1120px,calc(100% - 32px));margin:auto}
 .hero-line{width:54px;height:3px;border-radius:3px;margin:32px auto 0;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.8}
 .scroll-hint{
   position:absolute;bottom:calc(var(--sab) + 30px);left:50%;transform:translateX(-50%);
-  color:var(--muted);font-size:11px;letter-spacing:2.5px;font-weight:600;
+  color:var(--muted);font-size:12px;letter-spacing:.5px;font-weight:500;
   display:flex;align-items:center;gap:10px;white-space:nowrap;
 }
 .scroll-hint span{display:block;width:22px;height:1.5px;border-radius:2px;background:var(--accent)}
@@ -294,7 +296,7 @@ footer strong{color:var(--text)}
 @media(max-width:520px){
   main{width:calc(100% - 28px)}
   .header{height:54px;padding-left:20px}
-  .hero h1{font-size:clamp(60px,17vw,90px)}
+  .hero h1{font-size:clamp(76px,24vw,120px)}
   .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:5px 14px 65px;margin:0 -14px;scrollbar-width:none;scroll-padding:0 14px}
   .cards::-webkit-scrollbar{display:none}
   .world-card{flex:0 0 78%;min-height:240px;scroll-snap-align:start}
@@ -314,7 +316,7 @@ footer strong{color:var(--text)}
 <div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
 
 <header class="header" id="header">
-  <a class="brand" href="#home" onclick="goHome();return false;">MW.</a>
+  <a class="brand" href="#home" onclick="goHome();return false;">s<span class="dot">.</span></a>
   <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
     <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
   </button>
@@ -326,11 +328,11 @@ footer strong{color:var(--text)}
   <!-- HOME -->
   <section id="home">
     <div class="hero">
-      <div class="eyebrow">A little universe of mine</div>
-      <h1>MY<br>WORLD.</h1>
+      <div class="eyebrow">A quiet corner of the internet</div>
+      <h1>solace<span class="dot">.</span></h1>
       <p class="hero-sub">My life. My thoughts. My little universe.</p>
       <div class="hero-line"></div>
-      <div class="scroll-hint"><span></span> EXPLORE MY WORLD <span></span></div>
+      <div class="scroll-hint"><span></span> scroll to explore <span></span></div>
     </div>
 
     <div class="section-heading">
@@ -389,7 +391,7 @@ footer strong{color:var(--text)}
         <p class="profile-note">A little glimpse of me.</p>
       </div>
       <div>
-        <div class="eyebrow">THE PERSON BEHIND IT</div>
+        <div class="eyebrow">The person behind it</div>
         <h2>Hey, I'm<br>Rafid.</h2>
         <p class="page-lead">
           A creative mind from Kerala, India. I enjoy exploring ideas,
@@ -418,7 +420,7 @@ footer strong{color:var(--text)}
       <button class="back-btn" onclick="goHome()">‹ Home</button>
       <span class="page-count">02 — 05</span>
     </div>
-    <div class="eyebrow">LITTLE MOMENTS</div>
+    <div class="eyebrow">Little moments</div>
     <h2>Memories<br>that stay.</h2>
     <p class="page-lead">Some moments pass. Some become a part of us. This space is for the moments I want to remember.</p>
     <div class="content-grid">
@@ -444,7 +446,7 @@ footer strong{color:var(--text)}
       <button class="back-btn" onclick="goHome()">‹ Home</button>
       <span class="page-count">03 — 05</span>
     </div>
-    <div class="eyebrow">MADE WITH CURIOSITY</div>
+    <div class="eyebrow">Made with curiosity</div>
     <h2>Ideas into<br>reality.</h2>
     <p class="page-lead">Design is more than making things look good. It's about creating something that feels right.</p>
     <div class="content-grid">
@@ -471,7 +473,7 @@ footer strong{color:var(--text)}
       <button class="back-btn" onclick="goHome()">‹ Home</button>
       <span class="page-count">04 — 05</span>
     </div>
-    <div class="eyebrow">THINGS I ENJOY</div>
+    <div class="eyebrow">Things I enjoy</div>
     <h2>Beyond the<br>ordinary.</h2>
     <p class="page-lead">A collection of interests, curiosities and things that keep me inspired.</p>
     <div class="content-grid">
@@ -488,7 +490,7 @@ footer strong{color:var(--text)}
       <button class="back-btn" onclick="goHome()">‹ Home</button>
       <span class="page-count">05 — 05</span>
     </div>
-    <div class="eyebrow">LET'S CONNECT</div>
+    <div class="eyebrow">Let's connect</div>
     <h2>Say hello.</h2>
     <p class="page-lead">Have something in mind? Want to connect or just say hi? My digital door is open.</p>
     <div class="content-card glass">
@@ -509,7 +511,7 @@ footer strong{color:var(--text)}
   </div>
 
   <footer id="footer">
-    <strong>MY WORLD.</strong><br><br>
+    <strong>solace.</strong><br><br>
     Made of little things that make me, me.<br><br>
     © <span id="year"></span> Rafid
   </footer>
@@ -522,7 +524,6 @@ footer strong{color:var(--text)}
 </button>
 <div class="toast" id="toast"></div>
 
-<div id="youtubePlayer" style="position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none"></div>
 
 <script>
 /* Theme */
@@ -622,73 +623,61 @@ document.addEventListener("touchend",e=>{
   }
 },{passive:true});
 
-/* Music: YouTube track 0:00–0:26, 15% volume, fade in/out */
-let ytPlayer=null,ytReady=false,musicPlaying=false,musicStartedAt=0,musicTimer=null,fadeTimer=null;
+/* Music: music.mp3 via Web Audio (works on iPhone)
+   28 sec, 15% volume, 30% fade-in + 30% fade-out */
+const MUSIC_LEN=28,MUSIC_VOL=0.15,MUSIC_FADE=MUSIC_LEN*0.3;
 const musicButton=document.getElementById("musicButton");
+const AC=window.AudioContext||window.webkitAudioContext;
+let ctx=null,buf=null,src=null,gain=null,musicPlaying=false,loadingMusic=false,musicFailed=false;
 
-function loadYouTubeAPI(){
-  if(window.YT&&window.YT.Player){createPlayer();return}
-  if(document.getElementById("yt-api"))return;
-  const tag=document.createElement("script");
-  tag.id="yt-api";tag.src="https://www.youtube.com/iframe_api";
-  document.head.appendChild(tag);
+async function loadMusic(){
+  if(buf||loadingMusic||!AC)return;
+  loadingMusic=true;
+  try{
+    ctx=ctx||new AC();
+    const r=await fetch("music.mp3");
+    if(!r.ok)throw new Error("missing");
+    const data=await r.arrayBuffer();
+    buf=await new Promise((ok,no)=>ctx.decodeAudioData(data,ok,no));
+    musicFailed=false;
+  }catch(e){musicFailed=true}
+  loadingMusic=false;
 }
-window.onYouTubeIframeAPIReady=function(){createPlayer()};
+loadMusic();
 
-function createPlayer(){
-  if(ytPlayer)return;
-  ytPlayer=new YT.Player("youtubePlayer",{
-    width:"1",height:"1",videoId:"TQdbqgCwuXI",
-    playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3},
-    events:{
-      onReady:()=>{ytReady=true;ytPlayer.setVolume(0)},
-      onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)stopMusic()}
-    }
-  });
-}
-loadYouTubeAPI();
-
-function setMusicVolume(v){
-  if(ytPlayer&&ytReady)ytPlayer.setVolume(Math.max(0,Math.min(100,v)));
-}
 function stopMusic(){
-  clearInterval(musicTimer);clearInterval(fadeTimer);
   musicPlaying=false;
   musicButton.classList.remove("playing");
   musicButton.setAttribute("aria-label","Play music");
-  if(ytPlayer&&ytReady){
-    try{ytPlayer.pauseVideo();ytPlayer.seekTo(0,true);setMusicVolume(0)}catch(e){}
-  }
+  if(src){src.onended=null;try{src.stop()}catch(e){}try{src.disconnect()}catch(e){}src=null}
+  if(gain){try{gain.disconnect()}catch(e){}gain=null}
 }
 function startMusic(){
-  clearInterval(musicTimer);clearInterval(fadeTimer);
+  const now=ctx.currentTime;
+  gain=ctx.createGain();
+  gain.gain.setValueAtTime(0,now);
+  gain.gain.linearRampToValueAtTime(MUSIC_VOL,now+MUSIC_FADE);
+  gain.gain.setValueAtTime(MUSIC_VOL,now+MUSIC_LEN-MUSIC_FADE);
+  gain.gain.linearRampToValueAtTime(0,now+MUSIC_LEN);
+  src=ctx.createBufferSource();
+  src.buffer=buf;
+  src.connect(gain);gain.connect(ctx.destination);
+  src.onended=stopMusic;
+  src.start(now);
+  src.stop(now+MUSIC_LEN);
   musicPlaying=true;
   musicButton.classList.add("playing");
   musicButton.setAttribute("aria-label","Pause music");
-  ytPlayer.seekTo(0,true);
-  ytPlayer.setVolume(0);
-  ytPlayer.playVideo();
-  musicStartedAt=Date.now();
-
-  fadeTimer=setInterval(()=>{
-    if(!musicPlaying)return;
-    const t=(Date.now()-musicStartedAt)/1000;
-    if(t<=5.2)setMusicVolume((t/5.2)*15);
-    else{setMusicVolume(15);clearInterval(fadeTimer)}
-  },100);
-
-  musicTimer=setInterval(()=>{
-    if(!musicPlaying)return;
-    const t=(Date.now()-musicStartedAt)/1000;
-    if(t>=20.8)setMusicVolume(Math.max(0,15*(26-t)/5.2));
-    if(t>=26)stopMusic();
-  },80);
 }
 musicButton.addEventListener("click",()=>{
   if(musicPlaying){stopMusic();return}
-  if(!ytReady){
-    loadYouTubeAPI();
-    toast("Loading music… tap again");
+  if(!AC){toast("Music not supported here");return}
+  ctx=ctx||new AC();
+  ctx.resume();
+  if(!buf){
+    if(musicFailed){musicFailed=false;toast("music.mp3 not found")}
+    else toast("Loading music… tap again");
+    loadMusic();
     return;
   }
   startMusic();
