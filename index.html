@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#080a12">
-<meta name="description" content="solace — Rafid's quiet corner of the internet. Design, creativity and ideas.">
-<meta property="og:title" content="solace — Rafid">
-<meta property="og:description" content="My life. My thoughts. My little universe.">
+<meta name="description" content="Rafid — Beyond the profile. More than just a portfolio.">
+<meta property="og:title" content="Rafid — Beyond the Profile">
+<meta property="og:description" content="More than just a portfolio.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8C%3C/text%3E%3C/svg%3E">
-<title>solace — Rafid</title>
+<title>Rafid — Beyond the Profile</title>
 
 <script>
 /* Apply saved theme before first paint (no flash) */
@@ -30,6 +30,7 @@ catch(e){document.documentElement.dataset.theme="dark"}
   --accent2:#c5a1ff;
   --shadow:0 20px 60px rgba(0,0,0,.3);
   --nav:rgba(20,22,36,.5);
+  --nav-strong:rgba(20,22,36,.74);
   --hi:rgba(255,255,255,.38);
   --lo:rgba(255,255,255,.07);
   --spring:cubic-bezier(.34,1.56,.64,1);
@@ -52,6 +53,7 @@ catch(e){document.documentElement.dataset.theme="dark"}
   --accent2:#8e5cd6;
   --shadow:0 18px 50px rgba(70,80,130,.13);
   --nav:rgba(255,255,255,.62);
+  --nav-strong:rgba(255,255,255,.82);
   --hi:rgba(255,255,255,.95);
   --lo:rgba(90,100,150,.12);
 }
@@ -118,14 +120,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   padding:0 10px 0 24px;
   background:var(--nav);
   box-shadow:0 10px 36px rgba(0,0,0,.12),inset 1.5px 1.5px 0 var(--hi),inset -1px -1px 0 var(--lo);
-  -webkit-backdrop-filter:blur(24px) saturate(180%) brightness(1.06);
-  backdrop-filter:blur(24px) saturate(180%) brightness(1.06);
-  transition:background .4s,-webkit-backdrop-filter .4s,backdrop-filter .4s;
+  -webkit-backdrop-filter:blur(26px) saturate(180%);
+  backdrop-filter:blur(26px) saturate(180%);
+  transition:background .4s;
 }
-.header.scrolled{
-  -webkit-backdrop-filter:blur(40px) saturate(200%) brightness(1.06);
-  backdrop-filter:blur(40px) saturate(200%) brightness(1.06);
-}
+.header.scrolled{background:var(--nav-strong)}
 .brand{font-size:22px;font-weight:700;letter-spacing:-.04em}
 .icon-btn{
   width:42px;height:42px;border-radius:50%;
@@ -173,6 +172,8 @@ main{width:min(1120px,calc(100% - 32px));margin:auto}
 /* Cards */
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:5px 2px 80px}
 .slide{display:contents}
+.shade{position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;pointer-events:none;z-index:3}
+body.scrolling .orb{animation-play-state:paused}
 .world-card{
   min-height:270px;overflow:hidden;
   border-radius:var(--r-xl);padding:22px;
@@ -206,19 +207,19 @@ main{width:min(1120px,calc(100% - 32px));margin:auto}
 /* Pages */
 .page{display:none;min-height:100svh;padding:calc(var(--sat) + 100px) 0 70px}
 .page.active{display:block}
-/* Liquid slide: old page tilts in 3D, zooms out and melts away;
-   new page slides in at normal size, tilt settles flat */
-.leaving{animation:liqOut .32s cubic-bezier(.45,0,.9,.5) forwards;pointer-events:none;transform-origin:50% 35%}
-.entering{animation:liqIn .75s var(--ease) both;transform-origin:50% 35%}
+/* Liquid slide: old page tilts in 3D, zooms out and melts away (blur);
+   new page slides in at normal size, blur clears, tilt settles flat.
+   Backdrop blur of the cards is paused only while the page is moving. */
+.leaving{animation:liqOut .32s cubic-bezier(.45,0,.9,.5) forwards;pointer-events:none;transform-origin:50% 35%;will-change:transform,opacity,filter}
+.entering{animation:liqIn .75s var(--ease) both;transform-origin:50% 35%;will-change:transform,opacity,filter}
+.leaving *,.entering *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @keyframes liqOut{
-  to{opacity:0;filter:blur(16px);
-     transform:perspective(1100px) translateX(calc(var(--dir,1)*-90px)) rotateY(calc(var(--dir,1)*-16deg)) scale(.8)}
+  from{opacity:1;filter:blur(0px);transform:perspective(1100px) translateX(0) rotateY(0deg) scale(1)}
+  to{opacity:0;filter:blur(16px);transform:perspective(1100px) translateX(calc(var(--dir,1)*-90px)) rotateY(calc(var(--dir,1)*-16deg)) scale(.8)}
 }
 @keyframes liqIn{
-  0%{opacity:0;filter:blur(16px);
-     transform:perspective(1100px) translateX(calc(var(--dir,1)*110px)) rotateY(calc(var(--dir,1)*10deg)) scale(1)}
-  55%{filter:blur(2px)}
-  100%{opacity:1;filter:blur(0);transform:perspective(1100px) none}
+  from{opacity:0;filter:blur(16px);transform:perspective(1100px) translateX(calc(var(--dir,1)*110px)) rotateY(calc(var(--dir,1)*10deg)) scale(1)}
+  to{opacity:1;filter:blur(0px);transform:perspective(1100px) translateX(0) rotateY(0deg) scale(1)}
 }
 .page-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:34px}
 .back-btn,.nav-btn{
@@ -276,8 +277,8 @@ footer strong{color:var(--text)}
   display:grid;place-items:center;cursor:pointer;
   color:var(--text);background:var(--nav);
   box-shadow:0 12px 34px rgba(0,0,0,.2),inset 1.5px 1.5px 0 var(--hi),inset -1px -1px 0 var(--lo);
-  -webkit-backdrop-filter:blur(24px) saturate(180%) brightness(1.08);
-  backdrop-filter:blur(24px) saturate(180%) brightness(1.08);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  backdrop-filter:blur(24px) saturate(180%);
   transition:transform .45s var(--spring),opacity .3s;
 }
 .music-button:active{transform:scale(.88)}
@@ -314,21 +315,20 @@ footer strong{color:var(--text)}
   .cards{
     display:flex;overflow-x:auto;gap:12px;
     width:100vw;margin-left:calc(50% - 50vw);
-    padding:5px 11vw 65px;
+    padding:34px 19vw 84px;margin-top:-29px;
     scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
     scrollbar-width:none;
-    position:relative;perspective:1100px;perspective-origin:50% 50%;
+    position:relative;perspective:900px;perspective-origin:50% 45%;
   }
   .cards::-webkit-scrollbar{display:none}
   .world-card{
-    width:100%;height:100%;min-height:240px;
-    transform:translate3d(var(--tx,0px),0,var(--tz,0px)) rotateY(var(--ry,0deg)) scale(var(--p,1));
-    opacity:var(--o,1);will-change:transform,opacity;
-    transition:filter .3s;
+    width:100%;height:100%;min-height:290px;
+    will-change:transform;backface-visibility:hidden;
+    transition:scale .4s var(--spring);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
   }
-  .slide{display:block;flex:0 0 78vw;scroll-snap-align:center;scroll-snap-stop:always}
-  .world-card:active{--p:.97;filter:brightness(1.12);
-    transform:translate3d(var(--tx,0px),0,var(--tz,0px)) rotateY(var(--ry,0deg)) scale(var(--p,1))}
+  .slide{display:block;flex:0 0 62vw;scroll-snap-align:center;scroll-snap-stop:always}
+  .world-card:active{scale:.97;filter:none}
   .content-grid{grid-template-columns:1fr}
   .full-card{grid-column:auto}
   .page h2{font-size:52px}
@@ -345,7 +345,7 @@ footer strong{color:var(--text)}
 <div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
 
 <header class="header" id="header">
-  <a class="brand" href="#home" onclick="goHome();return false;">s<span class="dot">.</span></a>
+  <a class="brand" href="#home" onclick="goHome();return false;">R<span class="dot">.</span></a>
   <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
     <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
   </button>
@@ -357,7 +357,7 @@ footer strong{color:var(--text)}
   <!-- HOME -->
   <section id="home">
     <div class="hero">
-      <div class="eyebrow">solace — Rafid</div>
+      <div class="eyebrow">Welcome</div>
       <h1>BEYOND THE<br>PROFILE<span class="dot">.</span></h1>
       <p class="hero-sub">MORE THAN JUST A PORTFOLIO</p>
       <div class="hero-line"></div>
@@ -540,7 +540,7 @@ footer strong{color:var(--text)}
   </div>
 
   <footer id="footer">
-    <strong>solace.</strong><br><br>
+    <strong>BEYOND THE PROFILE.</strong><br><br>
     Made of little things that make me, me.<br><br>
     © <span id="year"></span> Rafid
   </footer>
@@ -594,6 +594,7 @@ function showPage(index,addHistory=true){
   index=Math.max(-1,Math.min(pageIds.length-1,index));
   if(isAnimating||index===currentPage)return;
   isAnimating=true;
+  markScrolling();
 
   const dir=index>currentPage?1:-1;
   const out=sectionEl(currentPage),inn=sectionEl(index);
@@ -603,7 +604,7 @@ function showPage(index,addHistory=true){
   setTimeout(()=>{
     out.classList.remove("leaving");
     document.getElementById("home").style.display=index===-1?"block":"none";
-    if(index===-1)queueTilt();
+    if(index===-1)requestAnimationFrame(refreshCarousel);
     pageIds.forEach((id,i)=>document.getElementById(id).classList.toggle("active",i===index));
     currentPage=index;
 
@@ -638,46 +639,68 @@ window.addEventListener("keydown",e=>{
   if(e.key==="Escape")goHome();
 });
 
-/* 3D carousel. Change CAROUSEL to "outer" (cylinder seen from outside)
-   or "inner" (ring seen from inside) */
-const CAROUSEL="outer";
+/* 3D carousel (fast version: cached measurements, direct transforms).
+   CAROUSEL: "inner" = ring seen from inside, "outer" = cylinder seen from outside */
+const CAROUSEL="inner";
+const STEP=CAROUSEL==="outer"?0.9:1.1;      /* curve: radians between cards */
 const cardsEl=document.querySelector(".cards");
 const slideEls=[...cardsEl.querySelectorAll(".slide")];
-let tiltTick=false;
+const cardList=slideEls.map(sl=>{
+  const el=sl.firstElementChild;
+  const shade=document.createElement("span");
+  shade.className="shade";el.appendChild(shade);
+  return {sl,el,shade,mid:0,w:0};
+});
+let cw=0,carouselOn=false,tiltTick=false;
+
+function measure(){
+  cw=cardsEl.clientWidth;
+  carouselOn=cardsEl.scrollWidth>cw+2;
+  cardList.forEach(c=>{c.w=c.sl.offsetWidth;c.mid=c.sl.offsetLeft+c.w/2});
+}
 function tilt(){
   tiltTick=false;
-  if(cardsEl.scrollWidth<=cardsEl.clientWidth+2){
-    slideEls.forEach(sl=>["--tx","--tz","--ry","--o"].forEach(v=>sl.firstElementChild.style.removeProperty(v)));
+  if(!carouselOn){
+    cardList.forEach(c=>{
+      c.el.style.transform="";c.el.style.opacity="";c.el.style.visibility="";c.shade.style.opacity="0";
+    });
     return;
   }
-  const mid=cardsEl.scrollLeft+cardsEl.clientWidth/2;
-  const STEP=0.62;                       /* radians between cards on the ring */
-  slideEls.forEach(sl=>{
-    const c=sl.firstElementChild;
-    const w=sl.offsetWidth;if(!w)return;
-    const pitch=w+12;
-    const d=Math.max(-2,Math.min(2,(sl.offsetLeft+w/2-mid)/pitch));
-    const a=Math.min(Math.abs(d),1);
-    let tx=0,tz=0,ry=0;
-    if(CAROUSEL==="outer"){
-      const R=pitch/STEP,th=d*STEP;
-      tx=R*Math.sin(th)-d*pitch;         /* slide along the arc */
-      tz=-R*(1-Math.cos(th));            /* curve away from you */
-      ry=th*180/Math.PI;                 /* outer edge turns away */
-    }else{
-      ry=-d*28;tz=-a*60;
-    }
-    c.style.setProperty("--tx",tx.toFixed(1)+"px");
-    c.style.setProperty("--tz",tz.toFixed(1)+"px");
-    c.style.setProperty("--ry",ry.toFixed(1)+"deg");
-    c.style.setProperty("--o",(1-a*0.45).toFixed(3));
+  const mid=cardsEl.scrollLeft+cw/2;
+  cardList.forEach(c=>{
+    if(!c.w)return;
+    const pitch=c.w+12;
+    const d=Math.max(-2,Math.min(2,(c.mid-mid)/pitch));
+    const ad=Math.abs(d);
+    const a=Math.min(ad,1);
+    const far=Math.max(0,Math.min((ad-1)/0.5,1));
+    const R=pitch/STEP,th=d*STEP;
+    const tx=R*Math.sin(th)-d*pitch;
+    let tz,ry;
+    if(CAROUSEL==="outer"){tz=-R*(1-Math.cos(th));ry=th*57.2958}
+    else{tz=R*(1-Math.cos(th))*0.9;ry=-th*57.2958}
+    c.el.style.transform="translate3d("+tx.toFixed(1)+"px,0,"+tz.toFixed(1)+"px) rotateY("+ry.toFixed(1)+"deg)";
+    c.el.style.opacity=(1-a*0.25-far*0.75).toFixed(3);
+    c.el.style.visibility=ad>1.5?"hidden":"visible";
+    c.shade.style.opacity=(a*0.4).toFixed(3);
   });
 }
 function queueTilt(){if(!tiltTick){tiltTick=true;requestAnimationFrame(tilt)}}
+function refreshCarousel(){measure();tilt()}
 cardsEl.addEventListener("scroll",queueTilt,{passive:true});
-window.addEventListener("resize",queueTilt);
-window.addEventListener("load",queueTilt);
-queueTilt();
+window.addEventListener("resize",()=>requestAnimationFrame(refreshCarousel));
+window.addEventListener("load",refreshCarousel);
+refreshCarousel();
+
+/* Pause the ambient background while scrolling (smoother on iPhone) */
+let scrollIdle;
+function markScrolling(){
+  document.body.classList.add("scrolling");
+  clearTimeout(scrollIdle);
+  scrollIdle=setTimeout(()=>document.body.classList.remove("scrolling"),160);
+}
+window.addEventListener("scroll",markScrolling,{passive:true});
+cardsEl.addEventListener("scroll",markScrolling,{passive:true});
 
 /* Open directly from link, e.g. /#about */
 (function(){
