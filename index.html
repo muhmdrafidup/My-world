@@ -2,400 +2,322 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#080a12">
+<meta name="description" content="MY WORLD — Rafid's personal corner of the internet. Design, creativity and ideas.">
+<meta property="og:title" content="MY WORLD — Rafid">
+<meta property="og:description" content="My life. My thoughts. My little universe.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8C%3C/text%3E%3C/svg%3E">
 <title>MY WORLD — Rafid</title>
+
+<script>
+/* Apply saved theme before first paint (no flash) */
+try{document.documentElement.dataset.theme=localStorage.getItem("mw-theme")||"dark"}
+catch(e){document.documentElement.dataset.theme="dark"}
+</script>
 
 <style>
 :root{
   color-scheme:dark;
   --bg:#080a12;
-  --surface:rgba(255,255,255,.065);
-  --surface2:rgba(255,255,255,.105);
-  --glass-border:rgba(255,255,255,.15);
+  --surface:rgba(255,255,255,.07);
+  --surface2:rgba(255,255,255,.12);
+  --glass-border:rgba(255,255,255,.14);
   --text:#f7f8ff;
   --muted:#a4a9bc;
   --accent:#91aaff;
   --accent2:#c5a1ff;
-  --shadow:0 25px 80px rgba(0,0,0,.28);
-  --nav:rgba(15,17,29,.58);
+  --shadow:0 20px 60px rgba(0,0,0,.3);
+  --nav:rgba(20,22,36,.5);
+  --hi:rgba(255,255,255,.38);
+  --lo:rgba(255,255,255,.07);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --r-xl:36px;
+  --r-lg:30px;
+  --r-md:22px;
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
 }
 [data-theme="light"]{
   color-scheme:light;
-  --bg:#f4f6fc;
+  --bg:#f2f4fb;
   --surface:rgba(255,255,255,.55);
-  --surface2:rgba(255,255,255,.78);
-  --glass-border:rgba(80,91,130,.15);
-  --text:#171a2b;
-  --muted:#687087;
-  --accent:#526fe0;
-  --accent2:#9665d5;
-  --shadow:0 25px 70px rgba(70,80,130,.12);
-  --nav:rgba(255,255,255,.66);
+  --surface2:rgba(255,255,255,.8);
+  --glass-border:rgba(80,91,130,.14);
+  --text:#14172a;
+  --muted:#656c84;
+  --accent:#4a68e0;
+  --accent2:#8e5cd6;
+  --shadow:0 18px 50px rgba(70,80,130,.13);
+  --nav:rgba(255,255,255,.62);
+  --hi:rgba(255,255,255,.95);
+  --lo:rgba(90,100,150,.12);
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  min-height:100vh;
-  overflow-x:hidden;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",
-  "Segoe UI",sans-serif;
+  min-height:100vh;overflow-x:hidden;
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
+  -webkit-font-smoothing:antialiased;
   transition:background .5s,color .5s;
 }
 button,a{font:inherit}
-button{color:inherit}
+button{color:inherit;border:0;background:none}
 a{color:inherit;text-decoration:none}
-button:focus-visible,a:focus-visible{
-  outline:2px solid var(--accent);
-  outline-offset:4px;
-}
-::selection{background:var(--accent2);color:white}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent2);color:#fff}
 
-/* Ambient background */
-.ambient{
-  position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
-}
-.orb{
-  position:absolute;border-radius:50%;filter:blur(85px);
-  opacity:.25;animation:float 16s ease-in-out infinite alternate;
-}
-.orb.one{
-  width:390px;height:390px;top:-130px;left:-120px;
-  background:#526cff;
-}
-.orb.two{
-  width:420px;height:420px;right:-170px;top:25%;
-  background:#9a59ed;animation-delay:-5s;
-}
-.orb.three{
-  width:320px;height:320px;bottom:-160px;left:35%;
-  background:#287cbb;animation-delay:-9s;
-}
-[data-theme="light"] .orb{opacity:.16;filter:blur(100px)}
-@keyframes float{
-  from{transform:translate3d(0,0,0) scale(1)}
-  to{transform:translate3d(45px,35px,0) scale(1.16)}
-}
+/* Ambient background (gradients only, light on GPU) */
+.ambient{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;opacity:.4;animation:float 18s ease-in-out infinite alternate;will-change:transform}
+.orb.one{width:480px;height:480px;top:-170px;left:-160px;background:radial-gradient(circle,#526cff,transparent 68%)}
+.orb.two{width:520px;height:520px;right:-220px;top:22%;background:radial-gradient(circle,#9a59ed,transparent 68%);animation-delay:-6s}
+.orb.three{width:430px;height:430px;bottom:-200px;left:30%;background:radial-gradient(circle,#2f86c8,transparent 68%);animation-delay:-10s}
+[data-theme="light"] .orb{opacity:.28}
+@keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(40px,30px,0) scale(1.12)}}
 
-/* Fine grain */
-body:before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  opacity:.035;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-}
-
-/* Liquid glass */
+/* Liquid Glass */
 .glass{
-  background:var(--surface);
-  border:1px solid var(--glass-border);
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12);
-  -webkit-backdrop-filter:blur(28px) saturate(170%);
-  backdrop-filter:blur(28px) saturate(170%);
+  position:relative;
+  background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 60%);
+  background-color:var(--surface);
+  box-shadow:
+    var(--shadow),
+    inset 1.5px 1.5px 0 var(--hi),
+    inset -1px -1px 0 var(--lo),
+    inset 0 0 22px rgba(255,255,255,.04);
+  -webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.08);
+  backdrop-filter:blur(22px) saturate(180%) brightness(1.08);
 }
+/* gradient rim light */
+.glass:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,var(--hi),transparent 38%,transparent 62%,var(--lo));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:.9;
+}
+/* soft sheen */
 .glass:after{
-  content:"";position:absolute;inset:0;border-radius:inherit;
-  pointer-events:none;
-  background:linear-gradient(135deg,
-    rgba(255,255,255,.13),transparent 35%,
-    transparent 70%,rgba(255,255,255,.035));
-  opacity:.7;
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 35%);
+  opacity:.6;
 }
-[data-theme="light"] .glass:after{
-  background:linear-gradient(135deg,
-    rgba(255,255,255,.72),transparent 40%,
-    transparent 75%,rgba(110,130,190,.06));
-}
+[data-theme="light"] .glass:after{background:linear-gradient(135deg,rgba(255,255,255,.7),transparent 40%)}
 
-/* Header */
+/* Header (capsule) */
 .header{
-  position:fixed;z-index:50;top:16px;left:50%;
+  position:fixed;z-index:50;top:calc(var(--sat) + 10px);left:50%;
   transform:translateX(-50%);
-  width:min(1120px,calc(100% - 32px));
-  height:62px;border-radius:22px;
+  width:min(1120px,calc(100% - 28px));height:58px;border-radius:999px;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 19px;
+  padding:0 10px 0 24px;
   background:var(--nav);
-  border:1px solid var(--glass-border);
-  box-shadow:0 12px 40px rgba(0,0,0,.1);
-  -webkit-backdrop-filter:blur(32px) saturate(180%);
-  backdrop-filter:blur(32px) saturate(180%);
+  box-shadow:0 10px 36px rgba(0,0,0,.12),inset 1.5px 1.5px 0 var(--hi),inset -1px -1px 0 var(--lo);
+  -webkit-backdrop-filter:blur(24px) saturate(180%) brightness(1.06);
+  backdrop-filter:blur(24px) saturate(180%) brightness(1.06);
+  transition:background .4s,-webkit-backdrop-filter .4s,backdrop-filter .4s;
 }
-.brand{
-  font-size:13px;font-weight:800;letter-spacing:3px;
+.header.scrolled{
+  -webkit-backdrop-filter:blur(40px) saturate(200%) brightness(1.06);
+  backdrop-filter:blur(40px) saturate(200%) brightness(1.06);
 }
-.header-actions{display:flex;align-items:center;gap:10px}
+.brand{font-size:14px;font-weight:800;letter-spacing:3px}
 .icon-btn{
-  width:39px;height:39px;border-radius:14px;
-  border:1px solid var(--glass-border);
+  width:42px;height:42px;border-radius:50%;
   background:var(--surface);
-  display:grid;place-items:center;
-  cursor:pointer;transition:.3s;
+  box-shadow:inset 1px 1px 0 var(--hi),inset -1px -1px 0 var(--lo);
+  display:grid;place-items:center;cursor:pointer;
+  transition:transform .45s var(--spring),background .3s;
 }
-.icon-btn:hover{transform:translateY(-2px);background:var(--surface2)}
-.icon-btn svg{width:18px;height:18px}
+.icon-btn:active{transform:scale(.88)}
+.icon-btn svg{width:19px;height:19px}
 
 /* Home */
-main{width:min(1120px,calc(100% - 36px));margin:auto}
+main{width:min(1120px,calc(100% - 32px));margin:auto}
 .hero{
   min-height:100svh;display:flex;flex-direction:column;
   justify-content:center;align-items:center;text-align:center;
-  padding:130px 0 70px;position:relative;
+  padding:calc(var(--sat) + 120px) 0 80px;position:relative;
 }
 .eyebrow{
-  color:var(--accent);font-size:11px;letter-spacing:4px;
-  font-weight:700;text-transform:uppercase;margin-bottom:25px;
+  color:var(--accent);font-size:12px;letter-spacing:3.5px;
+  font-weight:700;text-transform:uppercase;margin-bottom:22px;
 }
 .hero h1{
-  font-size:clamp(62px,12vw,138px);
-  line-height:.88;letter-spacing:-.085em;font-weight:800;
+  font-size:clamp(64px,13vw,140px);
+  line-height:.9;letter-spacing:-.06em;font-weight:800;
   background:linear-gradient(120deg,var(--text) 12%,var(--accent) 58%,var(--accent2));
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 12px 35px rgba(105,120,255,.12));
 }
-.hero-sub{
-  margin-top:28px;color:var(--muted);
-  font-size:clamp(14px,2vw,17px);letter-spacing:.5px;
-}
-.hero-line{
-  width:54px;height:1px;margin:35px auto 0;
-  background:linear-gradient(90deg,transparent,var(--accent),transparent);
-}
+.hero-sub{margin-top:26px;color:var(--muted);font-size:clamp(15px,2vw,18px);letter-spacing:.1px}
+.hero-line{width:54px;height:3px;border-radius:3px;margin:32px auto 0;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.8}
 .scroll-hint{
-  position:absolute;bottom:35px;left:50%;transform:translateX(-50%);
-  color:var(--muted);font-size:10px;letter-spacing:3px;
-  display:flex;align-items:center;gap:10px;
+  position:absolute;bottom:calc(var(--sab) + 30px);left:50%;transform:translateX(-50%);
+  color:var(--muted);font-size:11px;letter-spacing:2.5px;font-weight:600;
+  display:flex;align-items:center;gap:10px;white-space:nowrap;
 }
-.scroll-hint span{
-  display:block;width:25px;height:1px;background:var(--accent);
-}
+.scroll-hint span{display:block;width:22px;height:1.5px;border-radius:2px;background:var(--accent)}
 
-/* Home section */
-.section-heading{margin:30px 0 25px}
-.section-heading small{
-  color:var(--accent);font-size:10px;letter-spacing:3px;font-weight:700;
-}
-.section-heading h2{
-  margin-top:9px;font-size:clamp(28px,5vw,42px);
-  letter-spacing:-1.8px;
-}
-.section-heading p{color:var(--muted);margin-top:8px;font-size:14px}
+.section-heading{margin:30px 0 24px}
+.section-heading small{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:700}
+.section-heading h2{margin-top:8px;font-size:clamp(30px,5vw,44px);letter-spacing:-.04em;font-weight:700}
+.section-heading p{color:var(--muted);margin-top:8px;font-size:15px}
 
-/* Swipe cards */
-.cards{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;padding:5px 2px 80px;
-}
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:5px 2px 80px}
 .world-card{
-  min-height:260px;position:relative;overflow:hidden;
-  border-radius:27px;padding:23px;
+  min-height:270px;overflow:hidden;
+  border-radius:var(--r-xl);padding:22px;
   display:flex;flex-direction:column;justify-content:space-between;
   cursor:pointer;text-align:left;color:var(--text);
-  transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s;
+  transition:transform .5s var(--spring),filter .3s;
   isolation:isolate;
+  background-image:linear-gradient(150deg,color-mix(in srgb,var(--card-color) 14%,transparent),transparent 65%);
 }
-.world-card:hover{transform:translateY(-7px) scale(1.012)}
-.world-card:active{transform:scale(.975)}
+.world-card:active{transform:scale(.96);filter:brightness(1.12)}
+@media(hover:hover){.world-card:hover{transform:translateY(-6px) scale(1.015)}}
 .card-glow{
-  position:absolute;width:180px;height:180px;border-radius:50%;
-  filter:blur(60px);opacity:.23;z-index:-1;right:-65px;top:-60px;
-  background:var(--card-color);
+  position:absolute;width:200px;height:200px;border-radius:50%;
+  z-index:-1;right:-70px;top:-70px;opacity:.35;
+  background:radial-gradient(circle,var(--card-color),transparent 70%);
 }
-.card-number{font-size:11px;color:var(--muted);letter-spacing:2px}
+.card-number{display:block;font-size:11px;color:var(--muted);letter-spacing:2px;font-weight:600}
 .card-icon{
-  width:49px;height:49px;border-radius:17px;
-  display:grid;place-items:center;
+  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
   color:var(--card-color);
-  background:color-mix(in srgb,var(--card-color) 13%,transparent);
-  border:1px solid color-mix(in srgb,var(--card-color) 25%,transparent);
+  background:color-mix(in srgb,var(--card-color) 16%,transparent);
+  box-shadow:inset 1px 1px 0 var(--hi),inset -1px -1px 0 var(--lo);
 }
-.card-icon svg{width:23px;height:23px}
-.card-bottom h3{font-size:22px;letter-spacing:-.7px}
-.card-bottom p{font-size:12px;color:var(--muted);margin-top:7px}
-.card-arrow{
-  position:absolute;right:22px;bottom:24px;color:var(--muted);
-  font-size:19px;transition:transform .3s;
-}
-.world-card:hover .card-arrow{transform:translate(4px,-4px)}
+.card-icon svg{width:24px;height:24px}
+.card-bottom{display:block}
+.card-bottom h3{display:block;font-size:23px;letter-spacing:-.04em;font-weight:700}
+.card-bottom p{display:block;font-size:13px;color:var(--muted);margin-top:6px;padding-right:26px}
+.card-arrow{position:absolute;right:20px;bottom:22px;color:var(--muted);font-size:20px;transition:transform .4s var(--spring)}
+@media(hover:hover){.world-card:hover .card-arrow{transform:translate(4px,-4px)}}
 
-/* Detail pages */
-.page{
-  display:none;min-height:100svh;
-  padding:115px 0 70px;animation:pageIn .55s cubic-bezier(.2,.8,.2,1);
-}
-.page.active{display:block}
-@keyframes pageIn{
-  from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}
-  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-}
-.page-top{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;margin-bottom:35px;
-}
+/* Pages */
+.page{display:none;min-height:100svh;padding:calc(var(--sat) + 100px) 0 70px}
+.page.active{display:block;animation:pageIn .5s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:none}}
+.page-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:34px}
 .back-btn,.nav-btn{
-  border:1px solid var(--glass-border);background:var(--surface);
-  border-radius:15px;padding:11px 15px;cursor:pointer;
-  color:var(--text);font-size:12px;
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
-  transition:.25s;
+  border-radius:999px;padding:12px 18px;cursor:pointer;
+  background:var(--surface);color:var(--text);font-size:14px;font-weight:600;
+  box-shadow:inset 1.5px 1.5px 0 var(--hi),inset -1px -1px 0 var(--lo);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  transition:transform .45s var(--spring),background .25s;
 }
-.back-btn:hover,.nav-btn:hover{background:var(--surface2);transform:translateY(-2px)}
-.page-count{font-size:11px;color:var(--muted);letter-spacing:2px}
-.page h2{
-  font-size:clamp(43px,8vw,82px);letter-spacing:-.065em;
-  line-height:1.02;margin-bottom:18px;
-}
-.page-lead{
-  color:var(--muted);font-size:16px;line-height:1.8;
-  max-width:650px;margin-bottom:35px;
-}
-.content-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
-}
-.content-card{
-  position:relative;border-radius:24px;padding:25px;
-  min-height:150px;overflow:hidden;
-}
-.content-card h3{font-size:19px;margin-bottom:10px}
-.content-card p{font-size:14px;line-height:1.8;color:var(--muted)}
-.content-card small{
-  color:var(--accent);font-size:10px;letter-spacing:2px;
-  display:block;margin-bottom:14px;
-}
+.back-btn:active,.nav-btn:active{transform:scale(.93);background:var(--surface2)}
+.page-count{font-size:12px;color:var(--muted);letter-spacing:2px;font-weight:600}
+.page h2{font-size:clamp(44px,8vw,82px);letter-spacing:-.055em;line-height:1.02;margin-bottom:18px;font-weight:800}
+.page-lead{color:var(--muted);font-size:17px;line-height:1.65;max-width:650px;margin-bottom:34px}
+.content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.content-card{border-radius:var(--r-lg);padding:26px;min-height:150px;overflow:hidden}
+.content-card h3{font-size:21px;margin-bottom:10px;letter-spacing:-.03em;font-weight:700}
+.content-card p{font-size:15px;line-height:1.65;color:var(--muted)}
+.content-card small{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:700;display:block;margin-bottom:14px}
 .full-card{grid-column:1/-1}
-.profile-layout{
-  display:grid;grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
-  gap:25px;align-items:stretch;
-}
+
+/* About photo: no black border, iOS-style rounded photo */
+.profile-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px;align-items:center}
 .profile-frame{
-  min-height:350px;border-radius:27px;overflow:hidden;
-  background:linear-gradient(145deg,#11131b,#292c3a);
-  border:9px solid #08090d;box-shadow:var(--shadow);
+  aspect-ratio:4/5;border-radius:var(--r-xl);overflow:hidden;
+  background:linear-gradient(145deg,#2a3358,#6a4fa8);
+  box-shadow:0 24px 60px rgba(0,0,0,.32);
 }
 .profile-frame img{width:100%;height:100%;object-fit:cover;display:block}
-.profile-note{
-  font-size:11px;color:var(--muted);margin-top:12px;text-align:center;
-}
-.tag-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.profile-note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .tag{
-  border:1px solid var(--glass-border);background:var(--surface);
-  padding:9px 13px;border-radius:30px;font-size:12px;color:var(--muted);
+  background:var(--surface);padding:9px 15px;border-radius:999px;
+  font-size:13px;font-weight:500;color:var(--muted);
+  box-shadow:inset 1px 1px 0 var(--hi),inset -1px -1px 0 var(--lo);
 }
-.project-link{
-  display:inline-flex;margin-top:18px;color:var(--accent);
-  font-size:13px;font-weight:650;
-}
+.project-link{display:inline-flex;margin-top:18px;color:var(--accent);font-size:15px;font-weight:600}
 .contact-link{
   display:inline-flex;align-items:center;gap:10px;
-  border:1px solid var(--glass-border);background:var(--surface);
-  padding:14px 17px;border-radius:16px;margin:6px 7px 6px 0;
-  font-size:13px;transition:.25s;
+  background:var(--surface);padding:14px 20px;border-radius:999px;margin:6px 6px 6px 0;
+  font-size:14px;font-weight:600;
+  box-shadow:inset 1.5px 1.5px 0 var(--hi),inset -1px -1px 0 var(--lo);
+  transition:transform .45s var(--spring),background .25s;
 }
-.contact-link:hover{background:var(--surface2);transform:translateY(-3px)}
-.page-navigation{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-top:45px;padding-top:20px;border-top:1px solid var(--glass-border);
-}
-.page-navigation button{min-width:105px}
+.contact-link:active{transform:scale(.94);background:var(--surface2)}
+.page-navigation{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:20px;border-top:1px solid var(--glass-border)}
+.page-navigation button{min-width:108px}
 
-/* Footer */
-footer{
-  padding:35px 0 45px;text-align:center;
-  color:var(--muted);font-size:11px;letter-spacing:1px;
-  border-top:1px solid var(--glass-border);
-}
+footer{padding:35px 0 calc(var(--sab) + 45px);text-align:center;color:var(--muted);font-size:12px;letter-spacing:.5px;border-top:1px solid var(--glass-border)}
 footer strong{color:var(--text)}
 
-/* Music icon only */
+/* Music button */
 .music-button{
-  position:fixed;z-index:60;right:22px;bottom:23px;
-  width:53px;height:53px;border-radius:19px;
+  position:fixed;z-index:60;right:calc(env(safe-area-inset-right,0px) + 16px);bottom:calc(var(--sab) + 16px);
+  width:56px;height:56px;border-radius:50%;
   display:grid;place-items:center;cursor:pointer;
   color:var(--text);background:var(--nav);
-  border:1px solid var(--glass-border);
-  box-shadow:0 12px 35px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.3);
-  -webkit-backdrop-filter:blur(30px) saturate(180%);
-  backdrop-filter:blur(30px) saturate(180%);
-  transition:transform .3s,background .3s;
+  box-shadow:0 12px 34px rgba(0,0,0,.2),inset 1.5px 1.5px 0 var(--hi),inset -1px -1px 0 var(--lo);
+  -webkit-backdrop-filter:blur(24px) saturate(180%) brightness(1.08);
+  backdrop-filter:blur(24px) saturate(180%) brightness(1.08);
+  transition:transform .45s var(--spring),opacity .3s;
 }
-.music-button:hover{transform:translateY(-4px) scale(1.04)}
-.music-button svg{width:21px;height:21px}
-.music-button.playing:before{
-  content:"";position:absolute;inset:-5px;border-radius:23px;
-  border:1px solid var(--accent);opacity:.55;
-  animation:pulse 2s ease-out infinite;
-}
+.music-button:active{transform:scale(.88)}
+.music-button svg{width:22px;height:22px}
+.music-button.playing:before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--accent);opacity:.55;animation:pulse 2s ease-out infinite}
 .music-button.playing svg{color:var(--accent)}
-@keyframes pulse{
-  0%{transform:scale(.94);opacity:.6}
-  100%{transform:scale(1.25);opacity:0}
-}
+@keyframes pulse{0%{transform:scale(.94);opacity:.6}100%{transform:scale(1.28);opacity:0}}
 
-/* Transition overlay */
-.transition-cover{
-  position:fixed;inset:0;z-index:100;pointer-events:none;
-  opacity:0;background:var(--bg);
+/* Toast */
+.toast{
+  position:fixed;z-index:70;left:50%;bottom:calc(var(--sab) + 84px);
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;
+  background:var(--nav);box-shadow:inset 1px 1px 0 var(--hi),0 10px 30px rgba(0,0,0,.2);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  transition:.4s var(--spring);white-space:nowrap;
 }
-.transition-cover.go{animation:cover .45s ease}
-@keyframes cover{
-  0%{opacity:0}
-  45%{opacity:.8}
-  100%{opacity:0}
-}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.transition-cover{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0;background:var(--bg)}
+.transition-cover.go{animation:cover .4s ease}
+@keyframes cover{0%{opacity:0}45%{opacity:.8}100%{opacity:0}}
 
 @media(max-width:800px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .world-card{min-height:220px}
+  .world-card{min-height:230px}
   .profile-layout{grid-template-columns:1fr}
-  .profile-frame{min-height:330px;max-height:430px}
+  .profile-frame{aspect-ratio:4/4.6;max-height:480px;width:100%}
 }
 @media(max-width:520px){
-  .header{top:10px;height:56px;border-radius:19px}
-  main{width:calc(100% - 30px)}
-  .hero{padding-top:115px}
-  .hero h1{font-size:clamp(57px,16vw,88px)}
-  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
-    gap:13px;padding:5px 1px 65px;margin-right:-15px;
-    scrollbar-width:none}
+  main{width:calc(100% - 28px)}
+  .header{height:54px;padding-left:20px}
+  .hero h1{font-size:clamp(60px,17vw,90px)}
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:5px 14px 65px;margin:0 -14px;scrollbar-width:none;scroll-padding:0 14px}
   .cards::-webkit-scrollbar{display:none}
-  .world-card{flex:0 0 76%;min-height:225px;scroll-snap-align:start}
+  .world-card{flex:0 0 78%;min-height:240px;scroll-snap-align:start}
   .content-grid{grid-template-columns:1fr}
   .full-card{grid-column:auto}
-  .page{padding-top:95px}
-  .page h2{font-size:51px}
-  .page-lead{font-size:14px}
-  .content-card{padding:21px}
-  .music-button{right:16px;bottom:17px;width:49px;height:49px}
+  .page h2{font-size:52px}
+  .page-lead{font-size:16px}
+  .content-card{padding:22px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{
-    scroll-behavior:auto!important;animation-duration:.01ms!important;
-    animation-iteration-count:1!important;transition-duration:.01ms!important;
-  }
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
-<div class="ambient">
-  <div class="orb one"></div>
-  <div class="orb two"></div>
-  <div class="orb three"></div>
-</div>
+<div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
 
-<header class="header">
-  <a class="brand" href="#" onclick="goHome();return false;">MW.</a>
-  <div class="header-actions">
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
-      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/>
-        <circle cx="12" cy="12" r="4"/>
-      </svg>
-    </button>
-  </div>
+<header class="header" id="header">
+  <a class="brand" href="#home" onclick="goHome();return false;">MW.</a>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
+  </button>
 </header>
 
 <div class="transition-cover" id="transitionCover"></div>
@@ -418,56 +340,35 @@ footer strong{color:var(--text)}
     </div>
 
     <div class="cards">
-      <button class="world-card glass" onclick="openPage('about')"
-        style="--card-color:#91aaff">
-        <div class="card-glow"></div>
-        <div class="card-number">01 / ABOUT</div>
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/>
-          </svg>
-        </div>
-        <div class="card-bottom"><h3>About Me</h3><p>The person behind the world.</p></div>
+      <button class="world-card glass" onclick="openPage('about')" style="--card-color:#91aaff">
+        <span class="card-glow"></span>
+        <span class="card-number">01 / ABOUT</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/></svg></span>
+        <span class="card-bottom"><h3>About Me</h3><p>The person behind the world.</p></span>
         <span class="card-arrow">↗</span>
       </button>
 
-      <button class="world-card glass" onclick="openPage('memories')"
-        style="--card-color:#c49aff">
-        <div class="card-glow"></div>
-        <div class="card-number">02 / MEMORIES</div>
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <rect x="3" y="4" width="18" height="16" rx="3"/>
-            <circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>
-          </svg>
-        </div>
-        <div class="card-bottom"><h3>Memories</h3><p>Moments worth keeping.</p></div>
+      <button class="world-card glass" onclick="openPage('memories')" style="--card-color:#c49aff">
+        <span class="card-glow"></span>
+        <span class="card-number">02 / MEMORIES</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span>
+        <span class="card-bottom"><h3>Memories</h3><p>Moments worth keeping.</p></span>
         <span class="card-arrow">↗</span>
       </button>
 
-      <button class="world-card glass" onclick="openPage('projects')"
-        style="--card-color:#78c9df">
-        <div class="card-glow"></div>
-        <div class="card-number">03 / CREATIONS</div>
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M4 5h16v14H4z"/><path d="m8 15 3-3 2 2 3-4 3 5"/>
-          </svg>
-        </div>
-        <div class="card-bottom"><h3>My Projects</h3><p>Ideas turned into creations.</p></div>
+      <button class="world-card glass" onclick="openPage('projects')" style="--card-color:#78c9df">
+        <span class="card-glow"></span>
+        <span class="card-number">03 / CREATIONS</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m8 15 3-3 2 2 3-4 3 5"/></svg></span>
+        <span class="card-bottom"><h3>My Projects</h3><p>Ideas turned into creations.</p></span>
         <span class="card-arrow">↗</span>
       </button>
 
-      <button class="world-card glass" onclick="openPage('interests')"
-        style="--card-color:#e4ad83">
-        <div class="card-glow"></div>
-        <div class="card-number">04 / BEYOND</div>
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/>
-          </svg>
-        </div>
-        <div class="card-bottom"><h3>My Interests</h3><p>Things that make me, me.</p></div>
+      <button class="world-card glass" onclick="openPage('interests')" style="--card-color:#e4ad83">
+        <span class="card-glow"></span>
+        <span class="card-number">04 / BEYOND</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg></span>
+        <span class="card-bottom"><h3>My Interests</h3><p>Things that make me, me.</p></span>
         <span class="card-arrow">↗</span>
       </button>
     </div>
@@ -476,15 +377,14 @@ footer strong{color:var(--text)}
   <!-- ABOUT -->
   <section class="page" id="about">
     <div class="page-top">
-      <button class="back-btn" onclick="goHome()">← Back to home</button>
+      <button class="back-btn" onclick="goHome()">‹ Home</button>
       <span class="page-count">01 — 05</span>
     </div>
     <div class="profile-layout">
       <div>
         <div class="profile-frame">
-          <!-- Add your portrait as profile.jpg in the same folder -->
-          <img src="profile.jpg" alt="Rafid's portrait"
-            onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#111827,#39415d)'">
+          <!-- Upload your best photo as profile.jpg (all small letters) in the same folder -->
+          <img src="profile.jpg" alt="Rafid's portrait" onerror="this.style.display='none'">
         </div>
         <p class="profile-note">A little glimpse of me.</p>
       </div>
@@ -515,20 +415,16 @@ footer strong{color:var(--text)}
   <!-- MEMORIES -->
   <section class="page" id="memories">
     <div class="page-top">
-      <button class="back-btn" onclick="goHome()">← Back to home</button>
+      <button class="back-btn" onclick="goHome()">‹ Home</button>
       <span class="page-count">02 — 05</span>
     </div>
     <div class="eyebrow">LITTLE MOMENTS</div>
     <h2>Memories<br>that stay.</h2>
-    <p class="page-lead">
-      Some moments pass. Some become a part of us.
-      This space is for the moments I want to remember.
-    </p>
+    <p class="page-lead">Some moments pass. Some become a part of us. This space is for the moments I want to remember.</p>
     <div class="content-grid">
       <div class="content-card glass">
         <small>THE JOURNEY</small><h3>Every chapter matters.</h3>
-        <p>Every experience adds something to the story. The good days,
-        the lessons and the unexpected moments.</p>
+        <p>Every experience adds something to the story. The good days, the lessons and the unexpected moments.</p>
       </div>
       <div class="content-card glass">
         <small>THE LITTLE THINGS</small><h3>Simple moments.</h3>
@@ -537,8 +433,7 @@ footer strong{color:var(--text)}
       <div class="content-card glass full-card">
         <small>PHOTO COLLECTION</small>
         <h3>More moments coming soon.</h3>
-        <p>This space can become a personal photo gallery as you add your
-        favourite pictures to the website.</p>
+        <p>This space can become a personal photo gallery as you add your favourite pictures to the website.</p>
       </div>
     </div>
   </section>
@@ -546,30 +441,26 @@ footer strong{color:var(--text)}
   <!-- PROJECTS -->
   <section class="page" id="projects">
     <div class="page-top">
-      <button class="back-btn" onclick="goHome()">← Back to home</button>
+      <button class="back-btn" onclick="goHome()">‹ Home</button>
       <span class="page-count">03 — 05</span>
     </div>
     <div class="eyebrow">MADE WITH CURIOSITY</div>
     <h2>Ideas into<br>reality.</h2>
-    <p class="page-lead">
-      Design is more than making things look good.
-      It's about creating something that feels right.
-    </p>
+    <p class="page-lead">Design is more than making things look good. It's about creating something that feels right.</p>
     <div class="content-grid">
       <div class="content-card glass">
         <small>01 / DESIGN</small><h3>Graphic Design</h3>
         <p>Visual identities, branding, layouts and creative compositions.</p>
       </div>
       <div class="content-card glass">
-        <small>02 / VISUALS</small><h3>Photo & Video</h3>
+        <small>02 / VISUALS</small><h3>Photo &amp; Video</h3>
         <p>Capturing moments and bringing stories to life through visuals.</p>
       </div>
       <div class="content-card glass full-card">
         <small>MY PORTFOLIO</small>
         <h3>Explore my work.</h3>
         <p>Selected creative work and design projects.</p>
-        <a class="project-link" href="https://www.behance.net/gallery/234529001/PORTFOLIO"
-          target="_blank" rel="noopener">View my Behance portfolio ↗</a>
+        <a class="project-link" href="https://www.behance.net/gallery/234529001/PORTFOLIO" target="_blank" rel="noopener">View my Behance portfolio ↗</a>
       </div>
     </div>
   </section>
@@ -577,64 +468,44 @@ footer strong{color:var(--text)}
   <!-- INTERESTS -->
   <section class="page" id="interests">
     <div class="page-top">
-      <button class="back-btn" onclick="goHome()">← Back to home</button>
+      <button class="back-btn" onclick="goHome()">‹ Home</button>
       <span class="page-count">04 — 05</span>
     </div>
     <div class="eyebrow">THINGS I ENJOY</div>
     <h2>Beyond the<br>ordinary.</h2>
-    <p class="page-lead">
-      A collection of interests, curiosities and things that keep me inspired.
-    </p>
+    <p class="page-lead">A collection of interests, curiosities and things that keep me inspired.</p>
     <div class="content-grid">
-      <div class="content-card glass">
-        <small>01</small><h3>Technology</h3>
-        <p>New ideas, gadgets, digital experiences and what's next.</p>
-      </div>
-      <div class="content-card glass">
-        <small>02</small><h3>Gaming</h3>
-        <p>Strategy, competition and enjoying the game.</p>
-      </div>
-      <div class="content-card glass">
-        <small>03</small><h3>Music</h3>
-        <p>Tracks that create a mood and make a moment memorable.</p>
-      </div>
-      <div class="content-card glass">
-        <small>04</small><h3>Exploring</h3>
-        <p>Learning, discovering and finding inspiration in everyday life.</p>
-      </div>
+      <div class="content-card glass"><small>01</small><h3>Technology</h3><p>New ideas, gadgets, digital experiences and what's next.</p></div>
+      <div class="content-card glass"><small>02</small><h3>Gaming</h3><p>Strategy, competition and enjoying the game.</p></div>
+      <div class="content-card glass"><small>03</small><h3>Music</h3><p>Tracks that create a mood and make a moment memorable.</p></div>
+      <div class="content-card glass"><small>04</small><h3>Exploring</h3><p>Learning, discovering and finding inspiration in everyday life.</p></div>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section class="page" id="contact">
     <div class="page-top">
-      <button class="back-btn" onclick="goHome()">← Back to home</button>
+      <button class="back-btn" onclick="goHome()">‹ Home</button>
       <span class="page-count">05 — 05</span>
     </div>
     <div class="eyebrow">LET'S CONNECT</div>
     <h2>Say hello.</h2>
-    <p class="page-lead">
-      Have something in mind? Want to connect or just say hi?
-      My digital door is open.
-    </p>
+    <p class="page-lead">Have something in mind? Want to connect or just say hi? My digital door is open.</p>
     <div class="content-card glass">
       <small>FIND ME AROUND THE INTERNET</small>
       <h3>Let's stay connected.</h3>
       <div style="margin-top:17px">
-        <a class="contact-link" href="https://www.instagram.com/rafid_up/"
-          target="_blank" rel="noopener">Instagram ↗</a>
-        <a class="contact-link" href="https://wa.me/919544513786"
-          target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a class="contact-link" href="https://www.instagram.com/rafid_up/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a class="contact-link" href="https://wa.me/919544513786" target="_blank" rel="noopener">WhatsApp ↗</a>
         <a class="contact-link" href="mailto:muhmdrafidup@gmail.com">Email ↗</a>
-        <a class="contact-link" href="https://www.behance.net/gallery/234529001/PORTFOLIO"
-          target="_blank" rel="noopener">Behance ↗</a>
+        <a class="contact-link" href="https://www.behance.net/gallery/234529001/PORTFOLIO" target="_blank" rel="noopener">Behance ↗</a>
       </div>
     </div>
   </section>
 
   <div class="page-navigation" id="pageNavigation" style="display:none">
-    <button class="nav-btn" onclick="changePage(-1)">← Previous</button>
-    <button class="nav-btn" onclick="changePage(1)">Next →</button>
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">‹ Previous</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next ›</button>
   </div>
 
   <footer id="footer">
@@ -644,45 +515,46 @@ footer strong{color:var(--text)}
   </footer>
 </main>
 
-<!-- Music icon only: no player panel or track title -->
-<button class="music-button" id="musicButton" aria-label="Play music"
-  title="Music">
-  <svg id="musicIcon" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="1.7"
-    stroke-linecap="round" stroke-linejoin="round">
-    <path d="M9 18V5l12-2v13"/>
-    <circle cx="6" cy="18" r="3"/>
-    <circle cx="18" cy="16" r="3"/>
+<button class="music-button" id="musicButton" aria-label="Play music" title="Music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
   </svg>
 </button>
+<div class="toast" id="toast"></div>
 
-<!-- Hidden YouTube player -->
-<div id="youtubePlayer"
-  style="position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none">
-</div>
+<div id="youtubePlayer" style="position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none"></div>
 
 <script>
 /* Theme */
 const root=document.documentElement;
-const themeBtn=document.getElementById("themeBtn");
 const themeIcon=document.getElementById("themeIcon");
-
 function setTheme(theme){
   root.dataset.theme=theme;
-  localStorage.setItem("mw-theme",theme);
-  document.querySelector('meta[name="theme-color"]').content=
-    theme==="light"?"#f4f6fc":"#080a12";
-
+  try{localStorage.setItem("mw-theme",theme)}catch(e){}
+  document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f2f4fb":"#080a12";
   themeIcon.innerHTML=theme==="light"
     ?'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>'
     :'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>';
 }
-setTheme(localStorage.getItem("mw-theme")||"dark");
-themeBtn.addEventListener("click",()=>{
+setTheme(root.dataset.theme||"dark");
+document.getElementById("themeBtn").addEventListener("click",()=>{
   setTheme(root.dataset.theme==="dark"?"light":"dark");
 });
 
-/* Pages and navigation */
+/* Header gets stronger glass on scroll */
+const header=document.getElementById("header");
+window.addEventListener("scroll",()=>{header.classList.toggle("scrolled",window.scrollY>20)},{passive:true});
+
+/* Toast */
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+/* Pages */
 const pageIds=["about","memories","projects","interests","contact"];
 let currentPage=-1;
 let isAnimating=false;
@@ -699,42 +571,28 @@ function showPage(index,addHistory=true){
 
   setTimeout(()=>{
     document.getElementById("home").style.display=index===-1?"block":"none";
-    pageIds.forEach((id,i)=>{
-      document.getElementById(id).classList.toggle("active",i===index);
-    });
-
+    pageIds.forEach((id,i)=>document.getElementById(id).classList.toggle("active",i===index));
     currentPage=index;
-    document.getElementById("pageNavigation").style.display=
-      index===-1?"none":"flex";
-    document.getElementById("footer").style.display=
-      index===-1?"block":"none";
 
-    if(index!==-1){
-      const count=document.querySelector("#"+pageIds[index]+" .page-count");
-      if(count)count.textContent=String(index+1).padStart(2,"0")+" — 05";
-    }
+    document.getElementById("pageNavigation").style.display=index===-1?"none":"flex";
+    document.getElementById("footer").style.display=index===-1?"block":"none";
+    /* hide Next on the last page */
+    document.getElementById("nextBtn").style.visibility=index===pageIds.length-1?"hidden":"visible";
 
     window.scrollTo({top:0,behavior:"instant"});
     if(addHistory){
-      if(index===-1)history.pushState({page:"home"},"","#home");
-      else history.pushState({page:pageIds[index]},"","#"+pageIds[index]);
+      history.pushState({page:index===-1?"home":pageIds[index]},"","#"+(index===-1?"home":pageIds[index]));
     }
     setTimeout(()=>{isAnimating=false},120);
   },170);
 }
-function openPage(id){
-  const index=pageIds.indexOf(id);
-  if(index!==-1)showPage(index);
-}
+function openPage(id){const i=pageIds.indexOf(id);if(i!==-1)showPage(i)}
 function goHome(){showPage(-1)}
-function changePage(direction){
-  if(currentPage===-1)return;
-  showPage(currentPage+direction);
-}
+function changePage(d){if(currentPage!==-1)showPage(currentPage+d)}
+
 window.addEventListener("popstate",()=>{
-  const hash=location.hash.replace("#","");
-  if(pageIds.includes(hash))showPage(pageIds.indexOf(hash),false);
-  else showPage(-1,false);
+  const h=location.hash.replace("#","");
+  showPage(pageIds.includes(h)?pageIds.indexOf(h):-1,false);
 });
 window.addEventListener("keydown",e=>{
   if(currentPage===-1)return;
@@ -743,41 +601,36 @@ window.addEventListener("keydown",e=>{
   if(e.key==="Escape")goHome();
 });
 
-/* Horizontal swipe on detail pages.
-   Vertical scrolling is left untouched. */
-let touchStartX=0,touchStartY=0;
+/* Open directly from link, e.g. /#about */
+(function(){
+  const h=location.hash.replace("#","");
+  if(pageIds.includes(h))showPage(pageIds.indexOf(h),false);
+})();
+
+/* Horizontal swipe on detail pages */
+let sx=0,sy=0;
 document.addEventListener("touchstart",e=>{
   if(currentPage===-1)return;
-  const t=e.touches[0];
-  touchStartX=t.clientX;touchStartY=t.clientY;
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;
 },{passive:true});
 document.addEventListener("touchend",e=>{
   if(currentPage===-1)return;
-  const t=e.changedTouches[0];
-  const dx=t.clientX-touchStartX;
-  const dy=t.clientY-touchStartY;
-  if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.35){
-    if(dx<0)changePage(1);
-    else changePage(-1);
+  const dx=e.changedTouches[0].clientX-sx;
+  const dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.35){
+    changePage(dx<0?1:-1);
   }
 },{passive:true});
 
-/* Music: YouTube track, 00:00 to 00:26, 15% volume.
-   Fade-in: 0–5.2 sec. Fade-out: 20.8–26 sec. */
-let ytPlayer=null;
-let ytReady=false;
-let musicPlaying=false;
-let musicStartedAt=0;
-let musicTimer=null;
-let fadeTimer=null;
+/* Music: YouTube track 0:00–0:26, 15% volume, fade in/out */
+let ytPlayer=null,ytReady=false,musicPlaying=false,musicStartedAt=0,musicTimer=null,fadeTimer=null;
 const musicButton=document.getElementById("musicButton");
 
 function loadYouTubeAPI(){
-  if(window.YT&&window.YT.Player){createPlayer();return;}
+  if(window.YT&&window.YT.Player){createPlayer();return}
   if(document.getElementById("yt-api"))return;
   const tag=document.createElement("script");
-  tag.id="yt-api";
-  tag.src="https://www.youtube.com/iframe_api";
+  tag.id="yt-api";tag.src="https://www.youtube.com/iframe_api";
   document.head.appendChild(tag);
 }
 window.onYouTubeIframeAPIReady=function(){createPlayer()};
@@ -785,31 +638,21 @@ window.onYouTubeIframeAPIReady=function(){createPlayer()};
 function createPlayer(){
   if(ytPlayer)return;
   ytPlayer=new YT.Player("youtubePlayer",{
-    width:"1",height:"1",
-    videoId:"TQdbqgCwuXI",
-    playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,
-      rel:0,iv_load_policy:3},
+    width:"1",height:"1",videoId:"TQdbqgCwuXI",
+    playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3},
     events:{
-      onReady:()=>{
-        ytReady=true;
-        ytPlayer.setVolume(0);
-      },
-      onStateChange:e=>{
-        if(e.data===YT.PlayerState.ENDED)stopMusic();
-      }
+      onReady:()=>{ytReady=true;ytPlayer.setVolume(0)},
+      onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)stopMusic()}
     }
   });
 }
 loadYouTubeAPI();
 
-function setMusicVolume(volume){
-  if(ytPlayer&&ytReady){
-    ytPlayer.setVolume(Math.max(0,Math.min(100,volume)));
-  }
+function setMusicVolume(v){
+  if(ytPlayer&&ytReady)ytPlayer.setVolume(Math.max(0,Math.min(100,v)));
 }
 function stopMusic(){
-  clearInterval(musicTimer);
-  clearInterval(fadeTimer);
+  clearInterval(musicTimer);clearInterval(fadeTimer);
   musicPlaying=false;
   musicButton.classList.remove("playing");
   musicButton.setAttribute("aria-label","Play music");
@@ -818,59 +661,39 @@ function stopMusic(){
   }
 }
 function startMusic(){
-  if(!ytReady||!ytPlayer){
-    loadYouTubeAPI();
-    return;
-  }
-  clearInterval(musicTimer);
-  clearInterval(fadeTimer);
-
+  clearInterval(musicTimer);clearInterval(fadeTimer);
   musicPlaying=true;
   musicButton.classList.add("playing");
   musicButton.setAttribute("aria-label","Pause music");
-
   ytPlayer.seekTo(0,true);
   ytPlayer.setVolume(0);
   ytPlayer.playVideo();
   musicStartedAt=Date.now();
 
-  /* Smooth fade-in to 15% over 5.2 seconds */
   fadeTimer=setInterval(()=>{
     if(!musicPlaying)return;
-    const elapsed=(Date.now()-musicStartedAt)/1000;
-    if(elapsed<=5.2){
-      setMusicVolume((elapsed/5.2)*15);
-    }else{
-      setMusicVolume(15);
-      clearInterval(fadeTimer);
-    }
+    const t=(Date.now()-musicStartedAt)/1000;
+    if(t<=5.2)setMusicVolume((t/5.2)*15);
+    else{setMusicVolume(15);clearInterval(fadeTimer)}
   },100);
 
-  /* Fade-out during final 5.2 seconds, stop at 26 sec */
   musicTimer=setInterval(()=>{
     if(!musicPlaying)return;
-    const elapsed=(Date.now()-musicStartedAt)/1000;
-
-    if(elapsed>=20.8){
-      setMusicVolume(Math.max(0,15*(26-elapsed)/5.2));
-    }
-    if(elapsed>=26){
-      stopMusic();
-    }
+    const t=(Date.now()-musicStartedAt)/1000;
+    if(t>=20.8)setMusicVolume(Math.max(0,15*(26-t)/5.2));
+    if(t>=26)stopMusic();
   },80);
 }
 musicButton.addEventListener("click",()=>{
-  if(musicPlaying){stopMusic();return;}
+  if(musicPlaying){stopMusic();return}
   if(!ytReady){
     loadYouTubeAPI();
-    musicButton.style.opacity=".55";
-    setTimeout(()=>musicButton.style.opacity="1",500);
+    toast("Loading music… tap again");
     return;
   }
   startMusic();
 });
 
-/* Footer year */
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 </body>
