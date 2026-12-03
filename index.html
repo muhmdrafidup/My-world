@@ -61,10 +61,10 @@ catch(e){document.documentElement.dataset.theme="dark"}
 }
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{background:var(--bg);transition:background .5s;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   min-height:100vh;overflow-x:hidden;
-  background:var(--bg);color:var(--text);
+  background:transparent;color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
   -webkit-font-smoothing:antialiased;
   transition:background .5s,color .5s;
@@ -76,11 +76,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 ::selection{background:var(--accent2);color:#fff}
 
 /* Ambient background (gradients only, light on GPU) */
-.ambient{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.ambient{position:fixed;left:0;right:0;top:-12vh;height:calc(124lvh);z-index:-2;overflow:hidden;pointer-events:none}
+@supports not (height:1lvh){.ambient{height:124vh}}
 .orb{position:absolute;border-radius:50%;opacity:.4;animation:float 18s ease-in-out infinite alternate;will-change:transform}
-.orb.one{width:480px;height:480px;top:-170px;left:-160px;background:radial-gradient(circle,#c8803f,transparent 68%)}
-.orb.two{width:520px;height:520px;right:-220px;top:22%;background:radial-gradient(circle,#a8503a,transparent 68%);animation-delay:-6s}
-.orb.three{width:430px;height:430px;bottom:-200px;left:30%;background:radial-gradient(circle,#6f7a4a,transparent 68%);animation-delay:-10s}
+.orb.one{width:480px;height:480px;top:calc(12vh - 170px);left:-160px;background:radial-gradient(circle,#c8803f,transparent 68%)}
+.orb.two{width:520px;height:520px;right:-220px;top:calc(12vh + 22svh);background:radial-gradient(circle,#a8503a,transparent 68%);animation-delay:-6s}
+.orb.three{width:430px;height:430px;bottom:calc(12vh - 200px);left:30%;background:radial-gradient(circle,#6f7a4a,transparent 68%);animation-delay:-10s}
 [data-theme="light"] .orb{opacity:.28}
 @keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(40px,30px,0) scale(1.12)}}
 
