@@ -39,6 +39,8 @@ catch(e){document.documentElement.dataset.theme="dark"}
   --r-lg:30px;
   --r-md:22px;
   --sat:env(safe-area-inset-top,0px);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity:.50;
   --sab:env(safe-area-inset-bottom,0px);
 }
 [data-theme="light"]{
@@ -268,32 +270,34 @@ body.scrolling .orb{animation-play-state:paused}
 .page-navigation button{min-width:108px}
 
 
-/* Photo cards (Memories) */
-.photo-card{border-radius:var(--r-xl);overflow:hidden}
-.photo-card:after{display:none}
-.gallery{
-  display:flex;overflow-x:auto;aspect-ratio:4/5;
-  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+/* Memories photo grid */
+.mem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{
+  position:relative;display:block;width:100%;aspect-ratio:4/5;
+  border-radius:var(--r-lg);overflow:hidden;cursor:pointer;text-align:left;
   background:linear-gradient(145deg,#2a3358,#6a4fa8);
+  box-shadow:0 16px 40px rgba(0,0,0,.28);
+  transition:scale .4s var(--spring);
 }
-.gallery::-webkit-scrollbar{display:none}
-.pslide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;cursor:pointer}
-.pslide img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.03)}
-.photo-label,.photo-cap{
-  position:absolute;z-index:2;
+.tile:active{scale:.97}
+.tile:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.28),inset -1px -1px 0 rgba(255,255,255,.06);
+}
+.tile.wide{grid-column:1/-1;aspect-ratio:4/3}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.03)}
+.tile-title{
+  position:absolute;z-index:2;left:10px;bottom:10px;max-width:calc(100% - 20px);
+  padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;letter-spacing:.1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   background:rgba(20,22,36,.42);
-  box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.3),inset -1px -1px 0 rgba(255,255,255,.06);
-  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
-  color:#fff;
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.3),inset -1px -1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
 }
-.photo-label{top:14px;left:14px;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.2px}
-.photo-cap{left:12px;right:12px;bottom:12px;border-radius:24px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;pointer-events:none}
-.photo-cap h3{font-size:19px;letter-spacing:-.03em;font-weight:700;margin:0 0 3px}
-.photo-cap p{font-size:13px;line-height:1.4;color:rgba(255,255,255,.78);margin:0}
-.pdots{display:flex;gap:6px;flex:none}
-.pdot{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .25s,transform .35s var(--spring)}
-.pdot.on{background:#fff;transform:scale(1.25)}
-@media(min-width:801px){.photo-card.full-card .gallery{aspect-ratio:16/9}}
+@media(min-width:801px){
+  .mem-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .tile.wide{aspect-ratio:16/7}
+}
 
 /* Fullscreen photo viewer */
 .lightbox{
@@ -305,8 +309,21 @@ body.scrolling .orb{animation-play-state:paused}
 .lightbox.open{opacity:1;visibility:visible}
 .lb-track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
 .lb-track::-webkit-scrollbar{display:none}
-.lb-slide{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:calc(var(--sat) + 70px) 14px calc(var(--sab) + 56px)}
-.lb-slide img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:var(--r-md);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-slide{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(var(--sat) + 64px) 16px calc(var(--sab) + 56px)}
+
+/* Film grain over photos (static, cheap) */
+.tile,.profile-frame,.lb-photo{isolation:isolate}
+.tile:before,.profile-frame:after,.lb-photo:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:var(--grain);background-size:180px 180px;
+  mix-blend-mode:overlay;opacity:var(--grain-opacity);
+}
+.profile-frame{position:relative}
+.lb-photo{position:relative;display:block;line-height:0;border-radius:var(--r-md);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-photo img{display:block;max-width:calc(100vw - 32px);max-height:calc(100svh - var(--sat) - var(--sab) - 250px);width:auto;height:auto}
+.lb-cap{text-align:center;max-width:340px;color:#fff}
+.lb-cap strong{display:block;font-size:19px;letter-spacing:-.03em;font-weight:700;margin-bottom:5px}
+.lb-cap span{display:block;font-size:14px;line-height:1.5;color:rgba(255,255,255,.78)}
 .lb-close{
   position:absolute;z-index:2;top:calc(var(--sat) + 12px);right:16px;width:44px;height:44px;border-radius:50%;
   display:grid;place-items:center;color:#fff;font-size:18px;cursor:pointer;
@@ -501,30 +518,71 @@ footer strong{color:var(--text)}
     <div class="eyebrow">Little moments</div>
     <h2>Memories<br>that stay.</h2>
     <p class="page-lead">Some moments pass. Some become a part of us. This space is for the moments I want to remember.</p>
-    <div class="content-grid">
-    <div class="photo-card glass full-card">
-      <div class="gallery" data-noswipe>
-        <div class="pslide"><img src="bullet1.jpg" alt="My Bullet photo 1" loading="lazy" decoding="async"></div>
-        <div class="pslide"><img src="bullet2.jpg" alt="My Bullet photo 2" loading="lazy" decoding="async"></div>
-        <div class="pslide"><img src="bullet3.jpg" alt="My Bullet photo 3" loading="lazy" decoding="async"></div>
-      </div>
-      <span class="photo-label">A Memory That Stays</span>
-      <div class="photo-cap"><div><h3>My Bullet</h3><p>Sold it. Still miss it.</p></div><div class="pdots"></div></div>
-    </div>
-    <div class="photo-card glass">
-      <div class="gallery" data-noswipe>
-        <div class="pslide"><img src="trip1.jpg" alt="The Journey photo 1" loading="lazy" decoding="async"></div>
-        <div class="pslide"><img src="trip2.jpg" alt="The Journey photo 2" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="photo-cap"><div><h3>The Journey</h3><p>Every chapter matters.</p></div><div class="pdots"></div></div>
-    </div>
-    <div class="photo-card glass">
-      <div class="gallery" data-noswipe>
-        <div class="pslide"><img src="moment1.jpg" alt="A simple moment photo 1" loading="lazy" decoding="async"></div>
-        <div class="pslide"><img src="moment2.jpg" alt="A simple moment photo 2" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="photo-cap"><div><h3>Simple moments</h3><p>The smallest ones stay the longest.</p></div><div class="pdots"></div></div>
-    </div>
+    <div class="mem-grid">
+    <button class="tile wide" data-title="Walking on Snowy Mountain" data-caption="Walking above the clouds, where silence meets the mountains." aria-label="Walking on Snowy Mountain">
+      <img src="walking-on-snowy-mountain.jpg" alt="Walking on Snowy Mountain" loading="lazy" decoding="async">
+      <span class="tile-title">Walking on Snowy Mountain</span>
+    </button>
+    <button class="tile" data-title="Forest Road" data-caption="Into the quiet, where nature leads the way." aria-label="Forest Road">
+      <img src="forest-road.jpg" alt="Forest Road" loading="lazy" decoding="async">
+      <span class="tile-title">Forest Road</span>
+    </button>
+    <button class="tile" data-title="Dal Lake Shikara Ride" data-caption="Drifting through the timeless beauty of Dal Lake." aria-label="Dal Lake Shikara Ride">
+      <img src="dal-lake-shikara-ride.jpg" alt="Dal Lake Shikara Ride" loading="lazy" decoding="async">
+      <span class="tile-title">Dal Lake Shikara Ride</span>
+    </button>
+    <button class="tile" data-title="Street" data-caption="Every street has a story waiting to be captured." aria-label="Street">
+      <img src="street.jpg" alt="Street" loading="lazy" decoding="async">
+      <span class="tile-title">Street</span>
+    </button>
+    <button class="tile" data-title="Snow-Covered Mountains" data-caption="A distant silhouette in a world painted white." aria-label="Snow-Covered Mountains">
+      <img src="snow-covered-mountains.jpg" alt="Snow-Covered Mountains" loading="lazy" decoding="async">
+      <span class="tile-title">Snow-Covered Mountains</span>
+    </button>
+    <button class="tile" data-title="Bike &amp; Nature" data-caption="Where the open road meets the beauty of nature." aria-label="Bike &amp; Nature">
+      <img src="bike-nature.jpg" alt="Bike &amp; Nature" loading="lazy" decoding="async">
+      <span class="tile-title">Bike &amp; Nature</span>
+    </button>
+    <button class="tile" data-title="City Traffic" data-caption="Life moves fast, but every moment has a frame." aria-label="City Traffic">
+      <img src="city-traffic.jpg" alt="City Traffic" loading="lazy" decoding="async">
+      <span class="tile-title">City Traffic</span>
+    </button>
+    <button class="tile wide" data-title="Royal Enfield" data-caption="Built for the road, made for the journey." aria-label="Royal Enfield">
+      <img src="royal-enfield.jpg" alt="Royal Enfield" loading="lazy" decoding="async">
+      <span class="tile-title">Royal Enfield</span>
+    </button>
+    <button class="tile" data-title="Misty Landscape" data-caption="Lost in the silence of misty mountains." aria-label="Misty Landscape">
+      <img src="misty-landscape.jpg" alt="Misty Landscape" loading="lazy" decoding="async">
+      <span class="tile-title">Misty Landscape</span>
+    </button>
+    <button class="tile" data-title="Motorcycle" data-caption="Captured in motion, where every ride tells a story." aria-label="Motorcycle">
+      <img src="motorcycle.jpg" alt="Motorcycle" loading="lazy" decoding="async">
+      <span class="tile-title">Motorcycle</span>
+    </button>
+    <button class="tile" data-title="Street Road" data-caption="A journey through the beauty of everyday streets." aria-label="Street Road">
+      <img src="street-road.jpg" alt="Street Road" loading="lazy" decoding="async">
+      <span class="tile-title">Street Road</span>
+    </button>
+    <button class="tile" data-title="Travel Memory" data-caption="Some journeys stay with us forever." aria-label="Travel Memory">
+      <img src="travel-memory.jpg" alt="Travel Memory" loading="lazy" decoding="async">
+      <span class="tile-title">Travel Memory</span>
+    </button>
+    <button class="tile" data-title="Bike Ride" data-caption="Chasing roads, collecting memories." aria-label="Bike Ride">
+      <img src="bike-ride.jpg" alt="Bike Ride" loading="lazy" decoding="async">
+      <span class="tile-title">Bike Ride</span>
+    </button>
+    <button class="tile" data-title="Nature" data-caption="Finding beauty in the simplest moments." aria-label="Nature">
+      <img src="nature.jpg" alt="Nature" loading="lazy" decoding="async">
+      <span class="tile-title">Nature</span>
+    </button>
+    <button class="tile" data-title="Reading" data-caption="Lost in the pages, surrounded by stories and silence." aria-label="Reading">
+      <img src="reading.jpg" alt="Reading" loading="lazy" decoding="async">
+      <span class="tile-title">Reading</span>
+    </button>
+    <button class="tile" data-title="Workspace" data-caption="A cozy workspace where creativity meets inspiration." aria-label="Workspace">
+      <img src="workspace.jpg" alt="Workspace" loading="lazy" decoding="async">
+      <span class="tile-title">Workspace</span>
+    </button>
   </div>
   </section>
 
@@ -772,64 +830,50 @@ function markScrolling(){
 window.addEventListener("scroll",markScrolling,{passive:true});
 cardsEl.addEventListener("scroll",markScrolling,{passive:true});
 
-/* Photo cards: swipe gallery + fullscreen viewer.
-   Photos that are missing are skipped, and a card with no photos hides itself. */
+/* Memories: photo grid + fullscreen viewer.
+   Photos that are missing are skipped, so you can add them one by one. */
 const lb=document.getElementById("lightbox");
 const lbTrack=document.getElementById("lbTrack");
 const lbCount=document.getElementById("lbCount");
-function openLightbox(card,idx){
-  const imgs=[...card.querySelectorAll(".pslide img")];
-  if(!imgs.length)return;
+const tiles=[...document.querySelectorAll(".tile")];
+const liveTiles=()=>tiles.filter(t=>t.style.display!=="none");
+
+function openLightbox(idx){
+  const list=liveTiles();
+  if(!list.length)return;
   lbTrack.innerHTML="";
-  imgs.forEach(im=>{
+  list.forEach(t=>{
+    const img=t.querySelector("img");
     const sl=document.createElement("div");sl.className="lb-slide";
-    const i=document.createElement("img");i.src=im.currentSrc||im.src;i.alt=im.alt;
-    sl.appendChild(i);lbTrack.appendChild(sl);
+    const i=document.createElement("img");i.src=img.currentSrc||img.src;i.alt=img.alt;
+    const cap=document.createElement("div");cap.className="lb-cap";
+    const h=document.createElement("strong");h.textContent=t.dataset.title;
+    const p=document.createElement("span");p.textContent=t.dataset.caption;
+    const ph=document.createElement("div");ph.className="lb-photo";ph.appendChild(i);
+    cap.append(h,p);sl.append(ph,cap);lbTrack.appendChild(sl);
   });
   lb.classList.add("open");lb.setAttribute("aria-hidden","false");
   lbTrack.scrollLeft=idx*lbTrack.clientWidth;
-  lbCount.textContent=imgs.length>1?(idx+1)+" / "+imgs.length:"";
+  lbCount.textContent=(idx+1)+" / "+list.length;
 }
 function closeLightbox(){
   if(!lb.classList.contains("open"))return;
   lb.classList.remove("open");lb.setAttribute("aria-hidden","true");
 }
 lb.addEventListener("click",closeLightbox);
+document.getElementById("lbClose").addEventListener("click",e=>{e.stopPropagation();closeLightbox()});
 lbTrack.addEventListener("scroll",()=>{
   const n=lbTrack.children.length;
-  if(n>1)lbCount.textContent=(Math.round(lbTrack.scrollLeft/(lbTrack.clientWidth||1))+1)+" / "+n;
+  lbCount.textContent=(Math.round(lbTrack.scrollLeft/(lbTrack.clientWidth||1))+1)+" / "+n;
 },{passive:true});
 
-function initPhotoCard(card){
-  const g=card.querySelector(".gallery"),dots=card.querySelector(".pdots");
-  const slides=()=>[...g.querySelectorAll(".pslide")];
-  function markDot(){
-    const i=Math.round(g.scrollLeft/(g.clientWidth||1));
-    [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i));
-  }
-  function buildDots(){
-    dots.innerHTML="";
-    const n=slides().length;
-    if(n<2)return;
-    for(let i=0;i<n;i++){const d=document.createElement("i");d.className="pdot";dots.appendChild(d)}
-    markDot();
-  }
-  function dropSlide(sl){
-    sl.remove();
-    if(!slides().length)card.style.display="none";
-    buildDots();
-  }
-  g.addEventListener("scroll",()=>requestAnimationFrame(markDot),{passive:true});
-  slides().forEach(sl=>{
-    const img=sl.querySelector("img");
-    img.addEventListener("error",()=>dropSlide(sl));
-    if(img.complete&&img.naturalWidth===0&&img.getAttribute("src"))dropSlide(sl);
-    sl.addEventListener("click",()=>openLightbox(card,slides().indexOf(sl)));
-  });
-  buildDots();
-}
-document.querySelectorAll(".photo-card").forEach(initPhotoCard);
-document.getElementById("lbClose").addEventListener("click",e=>{e.stopPropagation();closeLightbox()});
+tiles.forEach(t=>{
+  const img=t.querySelector("img");
+  const drop=()=>{t.style.display="none"};
+  img.addEventListener("error",drop);
+  if(img.complete&&img.naturalWidth===0&&img.getAttribute("src"))drop();
+  t.addEventListener("click",()=>openLightbox(liveTiles().indexOf(t)));
+});
 
 /* Open directly from link, e.g. /#about */
 (function(){
