@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#080a12">
+<meta name="theme-color" content="#15110d">
 <meta name="description" content="Rafid — Beyond the profile. More than just a portfolio.">
 <meta property="og:title" content="Rafid — Beyond the Profile">
 <meta property="og:description" content="More than just a portfolio.">
@@ -20,19 +20,19 @@ catch(e){document.documentElement.dataset.theme="dark"}
 <style>
 :root{
   color-scheme:dark;
-  --bg:#080a12;
-  --surface:rgba(255,255,255,.07);
-  --surface2:rgba(255,255,255,.12);
-  --glass-border:rgba(255,255,255,.14);
-  --text:#f7f8ff;
-  --muted:#a4a9bc;
-  --accent:#91aaff;
-  --accent2:#c5a1ff;
+  --bg:#15110d;
+  --surface:rgba(255,240,215,.07);
+  --surface2:rgba(255,240,215,.12);
+  --glass-border:rgba(255,235,205,.15);
+  --text:#f2e8d5;
+  --muted:#b0a38c;
+  --accent:#e0a96d;
+  --accent2:#c97b5b;
   --shadow:0 20px 60px rgba(0,0,0,.3);
-  --nav:rgba(20,22,36,.5);
-  --nav-strong:rgba(20,22,36,.74);
-  --hi:rgba(255,255,255,.38);
-  --lo:rgba(255,255,255,.07);
+  --nav:rgba(34,27,20,.55);
+  --nav-strong:rgba(34,27,20,.78);
+  --hi:rgba(255,236,205,.34);
+  --lo:rgba(255,236,205,.07);
   --spring:cubic-bezier(.34,1.56,.64,1);
   --ease:cubic-bezier(.2,.8,.2,1);
   --r-xl:36px;
@@ -45,19 +45,19 @@ catch(e){document.documentElement.dataset.theme="dark"}
 }
 [data-theme="light"]{
   color-scheme:light;
-  --bg:#f2f4fb;
-  --surface:rgba(255,255,255,.55);
-  --surface2:rgba(255,255,255,.8);
-  --glass-border:rgba(80,91,130,.14);
-  --text:#14172a;
-  --muted:#656c84;
-  --accent:#4a68e0;
-  --accent2:#8e5cd6;
+  --bg:#f1e8d6;
+  --surface:rgba(255,250,238,.6);
+  --surface2:rgba(255,250,238,.84);
+  --glass-border:rgba(120,90,50,.18);
+  --text:#2b2118;
+  --muted:#7a6a55;
+  --accent:#a8642f;
+  --accent2:#b5533c;
   --shadow:0 18px 50px rgba(70,80,130,.13);
-  --nav:rgba(255,255,255,.62);
-  --nav-strong:rgba(255,255,255,.82);
-  --hi:rgba(255,255,255,.95);
-  --lo:rgba(90,100,150,.12);
+  --nav:rgba(250,243,228,.68);
+  --nav-strong:rgba(250,243,228,.88);
+  --hi:rgba(255,252,242,.95);
+  --lo:rgba(120,90,50,.12);
 }
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -78,9 +78,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 /* Ambient background (gradients only, light on GPU) */
 .ambient{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:50%;opacity:.4;animation:float 18s ease-in-out infinite alternate;will-change:transform}
-.orb.one{width:480px;height:480px;top:-170px;left:-160px;background:radial-gradient(circle,#526cff,transparent 68%)}
-.orb.two{width:520px;height:520px;right:-220px;top:22%;background:radial-gradient(circle,#9a59ed,transparent 68%);animation-delay:-6s}
-.orb.three{width:430px;height:430px;bottom:-200px;left:30%;background:radial-gradient(circle,#2f86c8,transparent 68%);animation-delay:-10s}
+.orb.one{width:480px;height:480px;top:-170px;left:-160px;background:radial-gradient(circle,#c8803f,transparent 68%)}
+.orb.two{width:520px;height:520px;right:-220px;top:22%;background:radial-gradient(circle,#a8503a,transparent 68%);animation-delay:-6s}
+.orb.three{width:430px;height:430px;bottom:-200px;left:30%;background:radial-gradient(circle,#6f7a4a,transparent 68%);animation-delay:-10s}
 [data-theme="light"] .orb{opacity:.28}
 @keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(40px,30px,0) scale(1.12)}}
 
@@ -246,10 +246,10 @@ body.scrolling .orb{animation-play-state:paused}
 .profile-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px;align-items:center}
 .profile-frame{
   aspect-ratio:4/5;border-radius:var(--r-xl);overflow:hidden;
-  background:linear-gradient(145deg,#2a3358,#6a4fa8);
+  background:linear-gradient(145deg,#4a3624,#a0693f);
   box-shadow:0 24px 60px rgba(0,0,0,.32);
 }
-.profile-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-frame img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.2) saturate(.95) contrast(1.05) brightness(.98)}
 .profile-note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
 .tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .tag{
@@ -271,11 +271,12 @@ body.scrolling .orb{animation-play-state:paused}
 
 
 /* Memories photo grid */
+.mem-head{font-size:13px;font-weight:600;color:var(--accent);margin:4px 0 14px;letter-spacing:.4px}
 .mem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{
   position:relative;display:block;width:100%;aspect-ratio:4/5;
   border-radius:var(--r-lg);overflow:hidden;cursor:pointer;text-align:left;
-  background:linear-gradient(145deg,#2a3358,#6a4fa8);
+  background:linear-gradient(145deg,#4a3624,#a0693f);
   box-shadow:0 16px 40px rgba(0,0,0,.28);
   transition:scale .4s var(--spring);
 }
@@ -285,7 +286,7 @@ body.scrolling .orb{animation-play-state:paused}
   box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.28),inset -1px -1px 0 rgba(255,255,255,.06);
 }
 .tile.wide{grid-column:1/-1;aspect-ratio:4/3}
-.tile img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.03)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.2) saturate(.95) contrast(1.05) brightness(.98)}
 .tile-title{
   position:absolute;z-index:2;left:10px;bottom:10px;max-width:calc(100% - 20px);
   padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;letter-spacing:.1px;
@@ -302,7 +303,7 @@ body.scrolling .orb{animation-play-state:paused}
 /* Fullscreen photo viewer */
 .lightbox{
   position:fixed;inset:0;z-index:200;
-  background:rgba(5,6,12,.88);
+  background:rgba(12,9,6,.9);
   -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
   opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
 }
@@ -320,8 +321,10 @@ body.scrolling .orb{animation-play-state:paused}
 }
 .profile-frame{position:relative}
 .lb-photo{position:relative;display:block;line-height:0;border-radius:var(--r-md);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.lb-photo img{display:block;max-width:calc(100vw - 32px);max-height:calc(100svh - var(--sat) - var(--sab) - 250px);width:auto;height:auto}
-.lb-cap{text-align:center;max-width:340px;color:#fff}
+.lb-photo img{display:block;filter:sepia(.2) saturate(.95) contrast(1.05) brightness(.98);max-width:calc(100vw - 32px);max-height:calc(100svh - var(--sat) - var(--sab) - 330px);width:auto;height:auto}
+.lb-cap{text-align:center;max-width:340px;max-height:190px;overflow-y:auto;color:#fff;scrollbar-width:none}
+.lb-cap::-webkit-scrollbar{display:none}
+.lb-cap small{display:block;font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:6px}
 .lb-cap strong{display:block;font-size:19px;letter-spacing:-.03em;font-weight:700;margin-bottom:5px}
 .lb-cap span{display:block;font-size:14px;line-height:1.5;color:rgba(255,255,255,.78)}
 .lb-close{
@@ -437,7 +440,7 @@ footer strong{color:var(--text)}
     </div>
 
     <div class="cards">
-      <div class="slide"><button class="world-card glass" onclick="openPage('about')" style="--card-color:#91aaff">
+      <div class="slide"><button class="world-card glass" onclick="openPage('about')" style="--card-color:#e0a96d">
         <span class="card-glow"></span>
         <span class="card-number">01 / ABOUT</span>
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/></svg></span>
@@ -445,7 +448,7 @@ footer strong{color:var(--text)}
         <span class="card-arrow">↗</span>
       </button></div>
 
-      <div class="slide"><button class="world-card glass" onclick="openPage('memories')" style="--card-color:#c49aff">
+      <div class="slide"><button class="world-card glass" onclick="openPage('memories')" style="--card-color:#c97b5b">
         <span class="card-glow"></span>
         <span class="card-number">02 / MEMORIES</span>
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span>
@@ -453,7 +456,7 @@ footer strong{color:var(--text)}
         <span class="card-arrow">↗</span>
       </button></div>
 
-      <div class="slide"><button class="world-card glass" onclick="openPage('projects')" style="--card-color:#78c9df">
+      <div class="slide"><button class="world-card glass" onclick="openPage('projects')" style="--card-color:#9fae7a">
         <span class="card-glow"></span>
         <span class="card-number">03 / CREATIONS</span>
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m8 15 3-3 2 2 3-4 3 5"/></svg></span>
@@ -461,7 +464,7 @@ footer strong{color:var(--text)}
         <span class="card-arrow">↗</span>
       </button></div>
 
-      <div class="slide"><button class="world-card glass" onclick="openPage('interests')" style="--card-color:#e4ad83">
+      <div class="slide"><button class="world-card glass" onclick="openPage('interests')" style="--card-color:#d9b36a">
         <span class="card-glow"></span>
         <span class="card-number">04 / BEYOND</span>
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg></span>
@@ -518,70 +521,91 @@ footer strong{color:var(--text)}
     <div class="eyebrow">Little moments</div>
     <h2>Memories<br>that stay.</h2>
     <p class="page-lead">Some moments pass. Some become a part of us. This space is for the moments I want to remember.</p>
+    <div class="mem-head">Photography Collection</div>
     <div class="mem-grid">
-    <button class="tile wide" data-title="Walking on Snowy Mountain" data-caption="Walking above the clouds, where silence meets the mountains." aria-label="Walking on Snowy Mountain">
-      <img src="walking-on-snowy-mountain.jpg" alt="Walking on Snowy Mountain" loading="lazy" decoding="async">
-      <span class="tile-title">Walking on Snowy Mountain</span>
+    <button class="tile" data-num="01" data-title="Street Photography" data-caption="Every street holds a story of its own. The little details often go unnoticed, yet they carry a unique charm. Sometimes, the beauty of a place lies in its simplest moments." aria-label="Street Photography">
+      <img src="street.jpg" alt="Street Photography" loading="lazy" decoding="async">
+      <span class="tile-title">Street Photography</span>
     </button>
-    <button class="tile" data-title="Forest Road" data-caption="Into the quiet, where nature leads the way." aria-label="Forest Road">
+    <button class="tile" data-num="02" data-title="City Streets" data-caption="A city is never just a collection of roads and buildings. Every corner has its own rhythm and character. There is beauty in observing life as it unfolds." aria-label="City Streets">
+      <img src="street-road.jpg" alt="City Streets" loading="lazy" decoding="async">
+      <span class="tile-title">City Streets</span>
+    </button>
+    <button class="tile" data-num="03" data-title="City Motion" data-caption="The city moves without pause, carrying countless stories along its way. Between the movement and the chaos, there are moments worth remembering. Sometimes, all it takes is a single frame." aria-label="City Motion">
+      <img src="city-traffic.jpg" alt="City Motion" loading="lazy" decoding="async">
+      <span class="tile-title">City Motion</span>
+    </button>
+    <button class="tile" data-num="04" data-title="Forest Road" data-caption="A road surrounded by endless greenery offers a different kind of escape. The silence of nature makes every journey feel special. Some paths are beautiful simply because of where they lead." aria-label="Forest Road">
       <img src="forest-road.jpg" alt="Forest Road" loading="lazy" decoding="async">
       <span class="tile-title">Forest Road</span>
     </button>
-    <button class="tile" data-title="Dal Lake Shikara Ride" data-caption="Drifting through the timeless beauty of Dal Lake." aria-label="Dal Lake Shikara Ride">
-      <img src="dal-lake-shikara-ride.jpg" alt="Dal Lake Shikara Ride" loading="lazy" decoding="async">
-      <span class="tile-title">Dal Lake Shikara Ride</span>
-    </button>
-    <button class="tile" data-title="Street" data-caption="Every street has a story waiting to be captured." aria-label="Street">
-      <img src="street.jpg" alt="Street" loading="lazy" decoding="async">
-      <span class="tile-title">Street</span>
-    </button>
-    <button class="tile" data-title="Snow-Covered Mountains" data-caption="A distant silhouette in a world painted white." aria-label="Snow-Covered Mountains">
-      <img src="snow-covered-mountains.jpg" alt="Snow-Covered Mountains" loading="lazy" decoding="async">
-      <span class="tile-title">Snow-Covered Mountains</span>
-    </button>
-    <button class="tile" data-title="Bike &amp; Nature" data-caption="Where the open road meets the beauty of nature." aria-label="Bike &amp; Nature">
-      <img src="bike-nature.jpg" alt="Bike &amp; Nature" loading="lazy" decoding="async">
-      <span class="tile-title">Bike &amp; Nature</span>
-    </button>
-    <button class="tile" data-title="City Traffic" data-caption="Life moves fast, but every moment has a frame." aria-label="City Traffic">
-      <img src="city-traffic.jpg" alt="City Traffic" loading="lazy" decoding="async">
-      <span class="tile-title">City Traffic</span>
-    </button>
-    <button class="tile wide" data-title="Royal Enfield" data-caption="Built for the road, made for the journey." aria-label="Royal Enfield">
+    <button class="tile wide" data-num="05" data-title="Royal Enfield" data-caption="Some machines are more than just a way to travel. They represent freedom, character and the spirit of exploration. Every ride becomes a memory worth keeping." aria-label="Royal Enfield">
       <img src="royal-enfield.jpg" alt="Royal Enfield" loading="lazy" decoding="async">
       <span class="tile-title">Royal Enfield</span>
     </button>
-    <button class="tile" data-title="Misty Landscape" data-caption="Lost in the silence of misty mountains." aria-label="Misty Landscape">
+    <button class="tile" data-num="06" data-title="Bike &amp; Nature" data-caption="Where the open road meets the calmness of nature, a different feeling begins. The journey becomes just as beautiful as the destination. Moments like these make travelling unforgettable." aria-label="Bike &amp; Nature">
+      <img src="bike-nature.jpg" alt="Bike &amp; Nature" loading="lazy" decoding="async">
+      <span class="tile-title">Bike &amp; Nature</span>
+    </button>
+    <button class="tile" data-num="07" data-title="The Ride" data-caption="Every journey begins with a reason, but the best memories are often unexpected. The road brings its own stories and experiences. All that matters is enjoying the ride." aria-label="The Ride">
+      <img src="bike-ride.jpg" alt="The Ride" loading="lazy" decoding="async">
+      <span class="tile-title">The Ride</span>
+    </button>
+    <button class="tile" data-num="08" data-title="Misty Landscape" data-caption="A landscape covered in mist carries a quiet sense of mystery. The mountains slowly disappear into the clouds, creating a peaceful atmosphere. Nature has its own way of creating extraordinary moments." aria-label="Misty Landscape">
       <img src="misty-landscape.jpg" alt="Misty Landscape" loading="lazy" decoding="async">
       <span class="tile-title">Misty Landscape</span>
     </button>
-    <button class="tile" data-title="Motorcycle" data-caption="Captured in motion, where every ride tells a story." aria-label="Motorcycle">
-      <img src="motorcycle.jpg" alt="Motorcycle" loading="lazy" decoding="async">
-      <span class="tile-title">Motorcycle</span>
-    </button>
-    <button class="tile" data-title="Street Road" data-caption="A journey through the beauty of everyday streets." aria-label="Street Road">
-      <img src="street-road.jpg" alt="Street Road" loading="lazy" decoding="async">
-      <span class="tile-title">Street Road</span>
-    </button>
-    <button class="tile" data-title="Travel Memory" data-caption="Some journeys stay with us forever." aria-label="Travel Memory">
-      <img src="travel-memory.jpg" alt="Travel Memory" loading="lazy" decoding="async">
-      <span class="tile-title">Travel Memory</span>
-    </button>
-    <button class="tile" data-title="Bike Ride" data-caption="Chasing roads, collecting memories." aria-label="Bike Ride">
-      <img src="bike-ride.jpg" alt="Bike Ride" loading="lazy" decoding="async">
-      <span class="tile-title">Bike Ride</span>
-    </button>
-    <button class="tile" data-title="Nature" data-caption="Finding beauty in the simplest moments." aria-label="Nature">
+    <button class="tile" data-num="09" data-title="Nature" data-caption="Nature doesn’t need to be complicated to be beautiful. Sometimes, a simple view is enough to capture attention. The smallest details often leave the strongest impressions." aria-label="Nature">
       <img src="nature.jpg" alt="Nature" loading="lazy" decoding="async">
       <span class="tile-title">Nature</span>
     </button>
-    <button class="tile" data-title="Reading" data-caption="Lost in the pages, surrounded by stories and silence." aria-label="Reading">
-      <img src="reading.jpg" alt="Reading" loading="lazy" decoding="async">
-      <span class="tile-title">Reading</span>
+    <button class="tile" data-num="10" data-title="Travel Memories" data-caption="Travelling is about discovering places and collecting experiences. Some moments disappear with time, while others stay forever. Every journey leaves behind a story." aria-label="Travel Memories">
+      <img src="travel-memory.jpg" alt="Travel Memories" loading="lazy" decoding="async">
+      <span class="tile-title">Travel Memories</span>
     </button>
-    <button class="tile" data-title="Workspace" data-caption="A cozy workspace where creativity meets inspiration." aria-label="Workspace">
-      <img src="workspace.jpg" alt="Workspace" loading="lazy" decoding="async">
-      <span class="tile-title">Workspace</span>
+    <button class="tile" data-num="11" data-title="Motorcycle in Motion" data-caption="There is something special about capturing a motorcycle in motion. The combination of movement, freedom and open roads creates a timeless feeling. Every frame reflects the spirit of the journey." aria-label="Motorcycle in Motion">
+      <img src="motorcycle.jpg" alt="Motorcycle in Motion" loading="lazy" decoding="async">
+      <span class="tile-title">Motorcycle in Motion</span>
+    </button>
+    <button class="tile" data-num="12" data-title="Reading Moments" data-caption="A book offers a quiet escape from the outside world. Every page opens the door to a different thought or imagination. Sometimes, the best moments are found in silence." aria-label="Reading Moments">
+      <img src="reading.jpg" alt="Reading Moments" loading="lazy" decoding="async">
+      <span class="tile-title">Reading Moments</span>
+    </button>
+    <button class="tile" data-num="13" data-title="Creative Workspace" data-caption="A workspace is more than just a place to get things done. It is where ideas develop and creativity finds its direction. Every detail contributes to an atmosphere of inspiration." aria-label="Creative Workspace">
+      <img src="workspace.jpg" alt="Creative Workspace" loading="lazy" decoding="async">
+      <span class="tile-title">Creative Workspace</span>
+    </button>
+    <button class="tile" data-num="14" data-title="Walking Above the Clouds" data-caption="Walking across a snow-covered mountain feels like entering another world. The endless white landscape creates a sense of peace and freedom. Far away from the noise, every step becomes a memorable experience." aria-label="Walking Above the Clouds">
+      <img src="walking-on-snowy-mountain.jpg" alt="Walking Above the Clouds" loading="lazy" decoding="async">
+      <span class="tile-title">Walking Above the Clouds</span>
+    </button>
+    <button class="tile" data-num="15" data-title="Snow-Covered Mountains" data-caption="A distant figure stands surrounded by an endless winter landscape. The mountains create a beautiful contrast between solitude and scale. It is a reminder of how small we are in the presence of nature." aria-label="Snow-Covered Mountains">
+      <img src="snow-covered-mountains.jpg" alt="Snow-Covered Mountains" loading="lazy" decoding="async">
+      <span class="tile-title">Snow-Covered Mountains</span>
+    </button>
+    <button class="tile" data-num="16" data-title="Dal Lake – Shikara Ride" data-caption="The calm waters of Dal Lake offer a beautiful perspective of Kashmir. A traditional Shikara glides gently across the water, surrounded by mountain views. Every moment here carries a sense of timeless beauty." aria-label="Dal Lake – Shikara Ride">
+      <img src="dal-lake-shikara-ride.jpg" alt="Dal Lake – Shikara Ride" loading="lazy" decoding="async">
+      <span class="tile-title">Dal Lake – Shikara Ride</span>
+    </button>
+    <button class="tile" data-num="17" data-title="Through the Window" data-caption="A journey can be beautiful even when viewed from inside a car. Passing landscapes create ever-changing scenes beyond the glass. Sometimes, the simplest views become the most memorable photographs." aria-label="Through the Window">
+      <img src="through-the-window.jpg" alt="Through the Window" loading="lazy" decoding="async">
+      <span class="tile-title">Through the Window</span>
+    </button>
+    <button class="tile" data-num="18" data-title="Forest Drive" data-caption="Driving through a forest brings a sense of calm and adventure. Tall trees create a natural passage along the winding road. It is a journey where the surroundings become the destination." aria-label="Forest Drive">
+      <img src="forest-drive.jpg" alt="Forest Drive" loading="lazy" decoding="async">
+      <span class="tile-title">Forest Drive</span>
+    </button>
+    <button class="tile" data-num="19" data-title="Guava Orchard" data-caption="A simple moment surrounded by the freshness of nature. Picking a guava straight from the tree brings back the charm of simple experiences. The orchard adds its own natural beauty to the frame." aria-label="Guava Orchard">
+      <img src="guava-orchard.jpg" alt="Guava Orchard" loading="lazy" decoding="async">
+      <span class="tile-title">Guava Orchard</span>
+    </button>
+    <button class="tile" data-num="20" data-title="Into the Wild" data-caption="A jeep moves through a forest path surrounded by nature. The rugged landscape creates a feeling of adventure and exploration. Some journeys are best experienced away from familiar roads." aria-label="Into the Wild">
+      <img src="into-the-wild.jpg" alt="Into the Wild" loading="lazy" decoding="async">
+      <span class="tile-title">Into the Wild</span>
+    </button>
+    <button class="tile" data-num="21" data-title="Railway Station" data-caption="Railway stations are places filled with countless stories. Every arrival and departure marks a different beginning or ending. Somewhere between the journeys, ordinary moments become unforgettable memories." aria-label="Railway Station">
+      <img src="railway-station.jpg" alt="Railway Station" loading="lazy" decoding="async">
+      <span class="tile-title">Railway Station</span>
     </button>
   </div>
   </section>
@@ -684,7 +708,7 @@ const themeIcon=document.getElementById("themeIcon");
 function setTheme(theme){
   root.dataset.theme=theme;
   try{localStorage.setItem("mw-theme",theme)}catch(e){}
-  document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f2f4fb":"#080a12";
+  document.querySelector('meta[name="theme-color"]').content=theme==="light"?"#f1e8d6":"#15110d";
   themeIcon.innerHTML=theme==="light"
     ?'<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>'
     :'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>';
@@ -847,10 +871,11 @@ function openLightbox(idx){
     const sl=document.createElement("div");sl.className="lb-slide";
     const i=document.createElement("img");i.src=img.currentSrc||img.src;i.alt=img.alt;
     const cap=document.createElement("div");cap.className="lb-cap";
+    const n=document.createElement("small");n.textContent=t.dataset.num||"";
     const h=document.createElement("strong");h.textContent=t.dataset.title;
     const p=document.createElement("span");p.textContent=t.dataset.caption;
     const ph=document.createElement("div");ph.className="lb-photo";ph.appendChild(i);
-    cap.append(h,p);sl.append(ph,cap);lbTrack.appendChild(sl);
+    cap.append(n,h,p);sl.append(ph,cap);lbTrack.appendChild(sl);
   });
   lb.classList.add("open");lb.setAttribute("aria-hidden","false");
   lbTrack.scrollLeft=idx*lbTrack.clientWidth;
