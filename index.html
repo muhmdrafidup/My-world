@@ -264,7 +264,7 @@ body.scrolling .orb{animation-play-state:paused}
   transition:transform .45s var(--spring),background .25s;
 }
 .contact-link:active{transform:scale(.94);background:var(--surface2)}
-.page-navigation{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:20px;border-top:1px solid var(--glass-border)}
+.page-navigation{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:20px;padding-bottom:calc(var(--sab) + 26px);border-top:1px solid var(--glass-border)}
 .page-navigation button{min-width:108px}
 
 footer{padding:35px 0 calc(var(--sab) + 45px);text-align:center;color:var(--muted);font-size:12px;letter-spacing:.5px;border-top:1px solid var(--glass-border)}
@@ -272,10 +272,7 @@ footer strong{color:var(--text)}
 
 /* Music button */
 .music-button{
-  position:fixed;z-index:60;
-  right:calc(env(safe-area-inset-right,0px) + 16px);
-  top:calc(var(--sat) + 78px);
-  bottom:auto;
+  position:fixed;z-index:60;right:calc(env(safe-area-inset-right,0px) + 16px);bottom:calc(var(--sab) + 88px);
   width:56px;height:56px;border-radius:50%;
   display:grid;place-items:center;cursor:pointer;
   color:var(--text);background:var(--nav);
@@ -283,7 +280,6 @@ footer strong{color:var(--text)}
   -webkit-backdrop-filter:blur(24px) saturate(180%);
   backdrop-filter:blur(24px) saturate(180%);
   transition:transform .45s var(--spring),opacity .3s;
-  
 }
 .music-button:active{transform:scale(.88)}
 .music-button svg{width:22px;height:22px}
@@ -293,7 +289,7 @@ footer strong{color:var(--text)}
 
 /* Toast */
 .toast{
-  position:fixed;z-index:70;left:50%;bottom:calc(var(--sab) + 84px);
+  position:fixed;z-index:70;left:50%;bottom:calc(var(--sab) + 156px);
   transform:translate(-50%,20px);opacity:0;pointer-events:none;
   padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;
   background:var(--nav);box-shadow:inset 1px 1px 0 var(--hi),0 10px 30px rgba(0,0,0,.2);
@@ -327,12 +323,12 @@ footer strong{color:var(--text)}
   .cards::-webkit-scrollbar{display:none}
   .world-card{
     width:100%;height:100%;min-height:290px;
-    will-change:transform,filter;backface-visibility:hidden;
-    transition:transform .5s var(--spring),scale .4s var(--spring),filter .18s linear;
+    will-change:transform;backface-visibility:hidden;
+    transition:scale .4s var(--spring);
     -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
   }
   .slide{display:block;flex:0 0 62vw;scroll-snap-align:center;scroll-snap-stop:always}
-  .world-card:active{scale:.97}
+  .world-card:active{scale:.97;filter:none}
   .content-grid{grid-template-columns:1fr}
   .full-card{grid-column:auto}
   .page h2{font-size:52px}
@@ -557,6 +553,7 @@ footer strong{color:var(--text)}
 </button>
 <div class="toast" id="toast"></div>
 
+
 <script>
 /* Theme */
 const root=document.documentElement;
@@ -645,7 +642,8 @@ window.addEventListener("keydown",e=>{
 /* 3D carousel (fast version: cached measurements, direct transforms).
    CAROUSEL: "inner" = ring seen from inside, "outer" = cylinder seen from outside */
 const CAROUSEL="inner";
-const STEP=CAROUSEL==="outer"?1.00:0.8;      /* curve: radians between cards */
+const CARD_BLUR=6;                           /* max blur (px) on side cards */
+const STEP=CAROUSEL==="outer"?0.9:1.1;      /* curve: radians between cards */
 const cardsEl=document.querySelector(".cards");
 const slideEls=[...cardsEl.querySelectorAll(".slide")];
 const cardList=slideEls.map(sl=>{
@@ -665,11 +663,7 @@ function tilt(){
   tiltTick=false;
   if(!carouselOn){
     cardList.forEach(c=>{
-      c.el.style.transform="";
-      c.el.style.opacity="";
-      c.el.style.visibility="";
-      c.el.style.filter="";
-      c.shade.style.opacity="0";
+      c.el.style.transform="";c.el.style.filter="";c.el.style.opacity="";c.el.style.visibility="";c.shade.style.opacity="0";
     });
     return;
   }
@@ -681,11 +675,6 @@ function tilt(){
     const ad=Math.abs(d);
     const a=Math.min(ad,1);
     const far=Math.max(0,Math.min((ad-1)/0.5,1));
-
-    /* Smooth blur: centered card = 0px, side cards = up to 3px */
-    const blur=Math.min(3,ad*3);
-    c.el.style.filter="blur("+blur.toFixed(2)+"px)";
-
     const R=pitch/STEP,th=d*STEP;
     const tx=R*Math.sin(th)-d*pitch;
     let tz,ry;
@@ -695,6 +684,8 @@ function tilt(){
     c.el.style.opacity=(1-a*0.25-far*0.75).toFixed(3);
     c.el.style.visibility=ad>1.5?"hidden":"visible";
     c.shade.style.opacity=(a*0.4).toFixed(3);
+    const bl=a*CARD_BLUR;                      /* depth blur on back cards */
+    c.el.style.filter=bl>0.2?"blur("+bl.toFixed(1)+"px)":"none";
   });
 }
 function queueTilt(){if(!tiltTick){tiltTick=true;requestAnimationFrame(tilt)}}
@@ -737,7 +728,7 @@ document.addEventListener("touchend",e=>{
 
 /* Music: music.mp3 via Web Audio (works on iPhone)
    28 sec, 10% volume, 30% fade-in + 30% fade-out */
-const MUSIC_LEN=28,MUSIC_VOL=0.00.50,MUSIC_FADE=MUSIC_LEN*0.3;
+const MUSIC_LEN=28,MUSIC_VOL=0.10,MUSIC_FADE=MUSIC_LEN*0.3;
 const musicButton=document.getElementById("musicButton");
 const AC=window.AudioContext||window.webkitAudioContext;
 let ctx=null,buf=null,src=null,gain=null,musicPlaying=false,loadingMusic=false,musicFailed=false;
