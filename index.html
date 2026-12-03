@@ -264,8 +264,57 @@ body.scrolling .orb{animation-play-state:paused}
   transition:transform .45s var(--spring),background .25s;
 }
 .contact-link:active{transform:scale(.94);background:var(--surface2)}
-.page-navigation{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:20px;padding-bottom:calc(var(--sab) + 26px);border-top:1px solid var(--glass-border)}
+.page-navigation{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:20px;padding-bottom:calc(var(--sab) + 26px)}
 .page-navigation button{min-width:108px}
+
+
+/* Photo cards (Memories) */
+.photo-card{border-radius:var(--r-xl);overflow:hidden}
+.photo-card:after{display:none}
+.gallery{
+  display:flex;overflow-x:auto;aspect-ratio:4/5;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+  background:linear-gradient(145deg,#2a3358,#6a4fa8);
+}
+.gallery::-webkit-scrollbar{display:none}
+.pslide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;cursor:pointer}
+.pslide img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.03)}
+.photo-label,.photo-cap{
+  position:absolute;z-index:2;
+  background:rgba(20,22,36,.42);
+  box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.3),inset -1px -1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  color:#fff;
+}
+.photo-label{top:14px;left:14px;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.2px}
+.photo-cap{left:12px;right:12px;bottom:12px;border-radius:24px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;pointer-events:none}
+.photo-cap h3{font-size:19px;letter-spacing:-.03em;font-weight:700;margin:0 0 3px}
+.photo-cap p{font-size:13px;line-height:1.4;color:rgba(255,255,255,.78);margin:0}
+.pdots{display:flex;gap:6px;flex:none}
+.pdot{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .25s,transform .35s var(--spring)}
+.pdot.on{background:#fff;transform:scale(1.25)}
+@media(min-width:801px){.photo-card.full-card .gallery{aspect-ratio:16/9}}
+
+/* Fullscreen photo viewer */
+.lightbox{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(5,6,12,.88);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+}
+.lightbox.open{opacity:1;visibility:visible}
+.lb-track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-slide{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:calc(var(--sat) + 70px) 14px calc(var(--sab) + 56px)}
+.lb-slide img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:var(--r-md);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-close{
+  position:absolute;z-index:2;top:calc(var(--sat) + 12px);right:16px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;font-size:18px;cursor:pointer;
+  background:rgba(255,255,255,.14);box-shadow:inset 1px 1px 0 rgba(255,255,255,.3);
+  transition:transform .4s var(--spring);
+}
+.lb-close:active{transform:scale(.88)}
+.lb-count{position:absolute;z-index:2;left:50%;bottom:calc(var(--sab) + 22px);transform:translateX(-50%);color:#fff;font-size:13px;font-weight:600;opacity:.8;letter-spacing:1px}
 
 footer{padding:35px 0 calc(var(--sab) + 45px);text-align:center;color:var(--muted);font-size:12px;letter-spacing:.5px;border-top:1px solid var(--glass-border)}
 footer strong{color:var(--text)}
@@ -453,20 +502,30 @@ footer strong{color:var(--text)}
     <h2>Memories<br>that stay.</h2>
     <p class="page-lead">Some moments pass. Some become a part of us. This space is for the moments I want to remember.</p>
     <div class="content-grid">
-      <div class="content-card glass">
-        <small>THE JOURNEY</small><h3>Every chapter matters.</h3>
-        <p>Every experience adds something to the story. The good days, the lessons and the unexpected moments.</p>
+    <div class="photo-card glass full-card">
+      <div class="gallery" data-noswipe>
+        <div class="pslide"><img src="bullet1.jpg" alt="My Bullet photo 1" loading="lazy" decoding="async"></div>
+        <div class="pslide"><img src="bullet2.jpg" alt="My Bullet photo 2" loading="lazy" decoding="async"></div>
+        <div class="pslide"><img src="bullet3.jpg" alt="My Bullet photo 3" loading="lazy" decoding="async"></div>
       </div>
-      <div class="content-card glass">
-        <small>THE LITTLE THINGS</small><h3>Simple moments.</h3>
-        <p>Sometimes the smallest memories become the ones we treasure most.</p>
-      </div>
-      <div class="content-card glass full-card">
-        <small>PHOTO COLLECTION</small>
-        <h3>More moments coming soon.</h3>
-        <p>This space can become a personal photo gallery as you add your favourite pictures to the website.</p>
-      </div>
+      <span class="photo-label">A Memory That Stays</span>
+      <div class="photo-cap"><div><h3>My Bullet</h3><p>Sold it. Still miss it.</p></div><div class="pdots"></div></div>
     </div>
+    <div class="photo-card glass">
+      <div class="gallery" data-noswipe>
+        <div class="pslide"><img src="trip1.jpg" alt="The Journey photo 1" loading="lazy" decoding="async"></div>
+        <div class="pslide"><img src="trip2.jpg" alt="The Journey photo 2" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="photo-cap"><div><h3>The Journey</h3><p>Every chapter matters.</p></div><div class="pdots"></div></div>
+    </div>
+    <div class="photo-card glass">
+      <div class="gallery" data-noswipe>
+        <div class="pslide"><img src="moment1.jpg" alt="A simple moment photo 1" loading="lazy" decoding="async"></div>
+        <div class="pslide"><img src="moment2.jpg" alt="A simple moment photo 2" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="photo-cap"><div><h3>Simple moments</h3><p>The smallest ones stay the longest.</p></div><div class="pdots"></div></div>
+    </div>
+  </div>
   </section>
 
   <!-- PROJECTS -->
@@ -553,6 +612,12 @@ footer strong{color:var(--text)}
 </button>
 <div class="toast" id="toast"></div>
 
+<div class="lightbox" id="lightbox" data-noswipe aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Close photo">✕</button>
+  <div class="lb-track" id="lbTrack"></div>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
 
 <script>
 /* Theme */
@@ -594,6 +659,7 @@ function showPage(index,addHistory=true){
   index=Math.max(-1,Math.min(pageIds.length-1,index));
   if(isAnimating||index===currentPage)return;
   isAnimating=true;
+  closeLightbox();
   markScrolling();
 
   const dir=index>currentPage?1:-1;
@@ -633,6 +699,7 @@ window.addEventListener("popstate",()=>{
   showPage(pageIds.includes(h)?pageIds.indexOf(h):-1,false);
 });
 window.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&lb.classList.contains("open")){closeLightbox();return}
   if(currentPage===-1)return;
   if(e.key==="ArrowRight")changePage(1);
   if(e.key==="ArrowLeft")changePage(-1);
@@ -705,6 +772,65 @@ function markScrolling(){
 window.addEventListener("scroll",markScrolling,{passive:true});
 cardsEl.addEventListener("scroll",markScrolling,{passive:true});
 
+/* Photo cards: swipe gallery + fullscreen viewer.
+   Photos that are missing are skipped, and a card with no photos hides itself. */
+const lb=document.getElementById("lightbox");
+const lbTrack=document.getElementById("lbTrack");
+const lbCount=document.getElementById("lbCount");
+function openLightbox(card,idx){
+  const imgs=[...card.querySelectorAll(".pslide img")];
+  if(!imgs.length)return;
+  lbTrack.innerHTML="";
+  imgs.forEach(im=>{
+    const sl=document.createElement("div");sl.className="lb-slide";
+    const i=document.createElement("img");i.src=im.currentSrc||im.src;i.alt=im.alt;
+    sl.appendChild(i);lbTrack.appendChild(sl);
+  });
+  lb.classList.add("open");lb.setAttribute("aria-hidden","false");
+  lbTrack.scrollLeft=idx*lbTrack.clientWidth;
+  lbCount.textContent=imgs.length>1?(idx+1)+" / "+imgs.length:"";
+}
+function closeLightbox(){
+  if(!lb.classList.contains("open"))return;
+  lb.classList.remove("open");lb.setAttribute("aria-hidden","true");
+}
+lb.addEventListener("click",closeLightbox);
+lbTrack.addEventListener("scroll",()=>{
+  const n=lbTrack.children.length;
+  if(n>1)lbCount.textContent=(Math.round(lbTrack.scrollLeft/(lbTrack.clientWidth||1))+1)+" / "+n;
+},{passive:true});
+
+function initPhotoCard(card){
+  const g=card.querySelector(".gallery"),dots=card.querySelector(".pdots");
+  const slides=()=>[...g.querySelectorAll(".pslide")];
+  function markDot(){
+    const i=Math.round(g.scrollLeft/(g.clientWidth||1));
+    [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i));
+  }
+  function buildDots(){
+    dots.innerHTML="";
+    const n=slides().length;
+    if(n<2)return;
+    for(let i=0;i<n;i++){const d=document.createElement("i");d.className="pdot";dots.appendChild(d)}
+    markDot();
+  }
+  function dropSlide(sl){
+    sl.remove();
+    if(!slides().length)card.style.display="none";
+    buildDots();
+  }
+  g.addEventListener("scroll",()=>requestAnimationFrame(markDot),{passive:true});
+  slides().forEach(sl=>{
+    const img=sl.querySelector("img");
+    img.addEventListener("error",()=>dropSlide(sl));
+    if(img.complete&&img.naturalWidth===0&&img.getAttribute("src"))dropSlide(sl);
+    sl.addEventListener("click",()=>openLightbox(card,slides().indexOf(sl)));
+  });
+  buildDots();
+}
+document.querySelectorAll(".photo-card").forEach(initPhotoCard);
+document.getElementById("lbClose").addEventListener("click",e=>{e.stopPropagation();closeLightbox()});
+
 /* Open directly from link, e.g. /#about */
 (function(){
   const h=location.hash.replace("#","");
@@ -712,13 +838,14 @@ cardsEl.addEventListener("scroll",markScrolling,{passive:true});
 })();
 
 /* Horizontal swipe on detail pages */
-let sx=0,sy=0;
+let sx=0,sy=0,swipeIgnore=false;
 document.addEventListener("touchstart",e=>{
+  swipeIgnore=!!(e.target.closest&&e.target.closest("[data-noswipe]"));
   if(currentPage===-1)return;
   sx=e.touches[0].clientX;sy=e.touches[0].clientY;
 },{passive:true});
 document.addEventListener("touchend",e=>{
-  if(currentPage===-1)return;
+  if(currentPage===-1||swipeIgnore)return;
   const dx=e.changedTouches[0].clientX-sx;
   const dy=e.changedTouches[0].clientY-sy;
   if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.35){
@@ -731,7 +858,7 @@ document.addEventListener("touchend",e=>{
 const MUSIC_LEN=28,MUSIC_VOL=0.10,MUSIC_FADE=MUSIC_LEN*0.3;
 const musicButton=document.getElementById("musicButton");
 const AC=window.AudioContext||window.webkitAudioContext;
-let ctx=null,buf=null,src=null,gain=null,musicPlaying=false,loadingMusic=false,musicFailed=false;
+let ctx=null,buf=null,src=null,gain=null,musicPlaying=false,loadingMusic=false,musicFailed=false,starting=false;
 
 async function loadMusic(){
   if(buf||loadingMusic||!AC)return;
@@ -775,16 +902,20 @@ function startMusic(){
 musicButton.addEventListener("click",()=>{
   if(musicPlaying){stopMusic();return}
   if(!AC){toast("Music not supported here");return}
+  if(starting)return;
   ctx=ctx||new AC();
-  ctx.resume();
+  const ready=ctx.resume();
   if(!buf){
     if(musicFailed){musicFailed=false;toast("music.mp3 not found")}
     else toast("Loading music… tap again");
     loadMusic();
     return;
   }
-  startMusic();
+  starting=true;
+  Promise.resolve(ready).catch(()=>{}).then(()=>{starting=false;if(!musicPlaying)startMusic()});
 });
+/* stop music if the page goes to the background */
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&musicPlaying)stopMusic()});
 
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
