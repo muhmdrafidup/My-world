@@ -208,6 +208,9 @@ button:focus-visible,a:focus-visible {
 
 }
 
+h1[tabindex="-1"]:focus,
+h2[tabindex="-1"]:focus { outline: none; }
+
 ::selection {
 
   background: var(--accent2);
@@ -627,6 +630,8 @@ main {
 .world-card {
 
   position: relative;
+  
+  width: 100%;
 
   min-height: 250px;
 
