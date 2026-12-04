@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +19,7 @@
 <link rel="canonical" href="https://muhmdrafidup.github.io/My-world/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8C%3C/text%3E%3C/svg%3E">
 <title>Rafid — Beyond the Profile</title>
+
 <script>
 try {
   document.documentElement.dataset.theme =
@@ -26,6 +28,7 @@ try {
   document.documentElement.dataset.theme = "dark";
 }
 </script>
+
 <style>
 :root {
   color-scheme: dark;
@@ -51,6 +54,7 @@ try {
   --sab: env(safe-area-inset-bottom,0px);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
 }
+
 [data-theme="light"] {
   color-scheme: light;
   --bg: #f1e8d6;
@@ -67,18 +71,22 @@ try {
   --hi: rgba(255,252,242,.95);
   --lo: rgba(120,90,50,.12);
 }
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   -webkit-tap-highlight-color: transparent;
 }
+
 [hidden] { display: none !important; }
+
 html {
   background: var(--bg);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
+
 body {
   min-height: 100vh;
   overflow-x: hidden;
@@ -88,27 +96,38 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: color .4s;
 }
+
 body.lb-open { overflow: hidden; }
+
 button,a { font: inherit; }
+
 button {
   color: inherit;
   border: 0;
   background: none;
+  cursor: pointer;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 button:focus-visible,a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
+
 h1[tabindex="-1"]:focus,
 h2[tabindex="-1"]:focus { outline: none; }
+
 ::selection {
   background: var(--accent2);
   color: #fff;
 }
+
+/* Ambient background */
+
 .ambient {
   position: fixed;
   inset: -12vh 0 0;
@@ -116,12 +135,14 @@ h2[tabindex="-1"]:focus { outline: none; }
   overflow: hidden;
   pointer-events: none;
 }
+
 .orb {
   position: absolute;
   border-radius: 50%;
   opacity: .4;
   animation: float 18s ease-in-out infinite alternate;
 }
+
 .orb.one {
   width: 480px;
   height: 480px;
@@ -129,6 +150,7 @@ h2[tabindex="-1"]:focus { outline: none; }
   left: -160px;
   background: radial-gradient(circle,#c8803f,transparent 68%);
 }
+
 .orb.two {
   width: 520px;
   height: 520px;
@@ -137,6 +159,7 @@ h2[tabindex="-1"]:focus { outline: none; }
   background: radial-gradient(circle,#a8503a,transparent 68%);
   animation-delay: -6s;
 }
+
 .orb.three {
   width: 430px;
   height: 430px;
@@ -145,10 +168,15 @@ h2[tabindex="-1"]:focus { outline: none; }
   background: radial-gradient(circle,#6f7a4a,transparent 68%);
   animation-delay: -10s;
 }
+
 [data-theme="light"] .orb { opacity: .28; }
+
 @keyframes float {
   to { transform: translate3d(40px,30px,0) scale(1.12); }
 }
+
+/* Glass effect */
+
 .glass {
   position: relative;
   background:
@@ -161,6 +189,7 @@ h2[tabindex="-1"]:focus { outline: none; }
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   backdrop-filter: blur(22px) saturate(180%);
 }
+
 .glass:before {
   content: "";
   position: absolute;
@@ -178,6 +207,9 @@ h2[tabindex="-1"]:focus { outline: none; }
     linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
+
+/* Header */
+
 .header {
   position: fixed;
   z-index: 50;
@@ -200,12 +232,15 @@ h2[tabindex="-1"]:focus { outline: none; }
   backdrop-filter: blur(26px) saturate(180%);
   transition: background .3s;
 }
+
 .header.scrolled { background: var(--nav-strong); }
+
 .brand {
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -.04em;
 }
+
 .icon-btn {
   width: 42px;
   height: 42px;
@@ -216,11 +251,16 @@ h2[tabindex="-1"]:focus { outline: none; }
   place-items: center;
   cursor: pointer;
 }
+
 .icon-btn svg { width: 19px; height: 19px; }
+
+/* Main layout */
+
 main {
   width: min(1120px,calc(100% - 32px));
   margin: auto;
 }
+
 .hero {
   min-height: 100svh;
   display: flex;
@@ -231,6 +271,7 @@ main {
   padding: calc(var(--sat) + 120px) 0 90px;
   position: relative;
 }
+
 .eyebrow {
   color: var(--accent);
   font-size: 13px;
@@ -238,10 +279,12 @@ main {
   font-weight: 600;
   margin-bottom: 22px;
 }
+
 .dot {
   color: var(--accent2);
   -webkit-text-fill-color: var(--accent2);
 }
+
 .hero h1 {
   font-size: clamp(46px,11vw,128px);
   line-height: 1;
@@ -252,6 +295,7 @@ main {
   background-clip: text;
   color: transparent;
 }
+
 .hero-sub {
   margin-top: 26px;
   color: var(--muted);
@@ -259,12 +303,14 @@ main {
   letter-spacing: 3.2px;
   font-weight: 600;
 }
+
 .hero-description {
   margin-top: 10px;
   color: var(--muted);
   font-size: 11px;
   letter-spacing: 2.5px;
 }
+
 .hero-line {
   width: 54px;
   height: 3px;
@@ -273,6 +319,7 @@ main {
   background: linear-gradient(90deg,var(--accent),var(--accent2));
   opacity: .8;
 }
+
 .scroll-hint {
   position: absolute;
   bottom: calc(var(--sab) + 30px);
@@ -285,34 +332,43 @@ main {
   gap: 10px;
   white-space: nowrap;
 }
+
 .scroll-hint span {
   width: 22px;
   height: 1.5px;
   background: var(--accent);
 }
+
 .section-heading { margin: 30px 0 24px; }
+
 .section-heading small {
   color: var(--accent);
   font-size: 11px;
   letter-spacing: 3px;
   font-weight: 700;
 }
+
 .section-heading h2 {
   margin-top: 8px;
   font-size: clamp(30px,5vw,44px);
   letter-spacing: -.04em;
 }
+
 .section-heading p {
   color: var(--muted);
   margin-top: 8px;
   font-size: 15px;
 }
+
+/* Home cards */
+
 .cards {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 14px;
   padding: 5px 2px 80px;
 }
+
 .world-card {
   position: relative;
   width: 100%;
@@ -330,10 +386,13 @@ main {
   isolation: isolate;
   background-image: linear-gradient(150deg,color-mix(in srgb,var(--card-color) 14%,transparent),transparent 65%);
 }
+
 .world-card:active { transform: scale(.97); }
+
 @media (hover:hover) {
   .world-card:hover { transform: translateY(-6px) scale(1.015); }
 }
+
 .card-glow {
   position: absolute;
   width: 200px;
@@ -345,12 +404,14 @@ main {
   opacity: .35;
   background: radial-gradient(circle,var(--card-color),transparent 70%);
 }
+
 .card-number {
   font-size: 11px;
   color: var(--muted);
   letter-spacing: 2px;
   font-weight: 600;
 }
+
 .card-icon {
   width: 52px;
   height: 52px;
@@ -362,16 +423,19 @@ main {
   box-shadow: inset 1px 1px 0 var(--hi),inset -1px -1px 0 var(--lo);
   font-size: 25px;
 }
+
 .card-bottom h3 {
   font-size: 23px;
   letter-spacing: -.04em;
 }
+
 .card-bottom p {
   font-size: 13px;
   color: var(--muted);
   margin-top: 6px;
   padding-right: 26px;
 }
+
 .card-arrow {
   position: absolute;
   right: 20px;
@@ -379,12 +443,17 @@ main {
   color: var(--muted);
   font-size: 20px;
 }
+
+/* Pages */
+
 .page {
   display: none;
   min-height: 100svh;
   padding: calc(var(--sat) + 100px) 0 70px;
 }
+
 .page.active { display: block; }
+
 .page-top {
   display: flex;
   align-items: center;
@@ -392,6 +461,7 @@ main {
   gap: 15px;
   margin-bottom: 34px;
 }
+
 .back-btn,.nav-btn {
   border-radius: 999px;
   padding: 12px 18px;
@@ -404,12 +474,14 @@ main {
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
 }
+
 .page-count {
   font-size: 12px;
   color: var(--muted);
   letter-spacing: 2px;
   font-weight: 600;
 }
+
 .page h2 {
   font-size: clamp(44px,8vw,82px);
   letter-spacing: -.055em;
@@ -417,6 +489,7 @@ main {
   margin-bottom: 18px;
   font-weight: 800;
 }
+
 .page-lead {
   color: var(--muted);
   font-size: 17px;
@@ -425,27 +498,32 @@ main {
   margin-bottom: 34px;
   white-space: pre-line;
 }
+
 .content-grid {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 14px;
 }
+
 .content-card {
   border-radius: var(--r-lg);
   padding: 26px;
   min-height: 150px;
   overflow: hidden;
 }
+
 .content-card h3 {
   font-size: 21px;
   margin-bottom: 10px;
   letter-spacing: -.03em;
 }
+
 .content-card p {
   font-size: 15px;
   line-height: 1.65;
   color: var(--muted);
 }
+
 .content-card small {
   color: var(--accent);
   font-size: 11px;
@@ -454,13 +532,18 @@ main {
   display: block;
   margin-bottom: 14px;
 }
+
 .full-card { grid-column: 1/-1; }
+
+/* Profile */
+
 .profile-layout {
   display: grid;
   grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
   gap: 26px;
   align-items: center;
 }
+
 .profile-frame {
   aspect-ratio: 4/5;
   border-radius: var(--r-xl);
@@ -469,6 +552,7 @@ main {
   box-shadow: 0 24px 60px rgba(0,0,0,.32);
   position: relative;
 }
+
 .profile-frame img {
   width: 100%;
   height: 100%;
@@ -476,6 +560,7 @@ main {
   display: block;
   filter: sepia(.2) saturate(.95) contrast(1.05);
 }
+
 .profile-fallback {
   position: absolute;
   inset: 0;
@@ -486,18 +571,21 @@ main {
   color: rgba(255,255,255,.8);
   font-size: 14px;
 }
+
 .profile-note {
   font-size: 12px;
   color: var(--muted);
   margin-top: 14px;
   text-align: center;
 }
+
 .tag-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 18px;
 }
+
 .tag {
   background: var(--surface);
   padding: 9px 15px;
@@ -506,41 +594,52 @@ main {
   color: var(--muted);
   box-shadow: inset 1px 1px 0 var(--hi),inset -1px -1px 0 var(--lo);
 }
+
+/* Skills */
+
 .skill-list {
   display: grid;
   gap: 22px;
   margin-top: 24px;
 }
+
 .skill-name {
   display: block;
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 10px;
 }
+
 .skill-track {
   height: 4px;
   border-radius: 10px;
   background: var(--lo);
   overflow: hidden;
 }
+
 .skill-track span {
   display: block;
   height: 100%;
   border-radius: 10px;
   background: linear-gradient(90deg,var(--accent),var(--accent2));
 }
+
 .skill-note {
   font-size: 11px;
   color: var(--muted);
   margin-top: 20px;
 }
-/* Education timeline — all qualifications inside one card */
+
+/* Education */
+
 .education-card { padding: 28px; }
+
 .education-list {
   display: grid;
   gap: 0;
   margin-top: 8px;
 }
+
 .education-item {
   position: relative;
   display: grid;
@@ -548,7 +647,9 @@ main {
   gap: 18px;
   padding: 0 0 27px;
 }
+
 .education-item:last-child { padding-bottom: 0; }
+
 .education-year {
   color: var(--accent);
   font-size: 12px;
@@ -557,11 +658,13 @@ main {
   letter-spacing: .4px;
   padding-top: 3px;
 }
+
 .education-detail {
   position: relative;
   border-left: 1px solid var(--glass-border);
   padding: 0 0 0 22px;
 }
+
 .education-detail:before {
   content: "";
   position: absolute;
@@ -573,17 +676,22 @@ main {
   background: var(--accent);
   box-shadow: 0 0 0 5px color-mix(in srgb,var(--accent) 13%,transparent);
 }
+
 .education-detail h4 {
   font-size: 16px;
   line-height: 1.45;
   font-weight: 650;
   margin-bottom: 5px;
 }
+
 .education-detail p {
   font-size: 13px;
   line-height: 1.55;
   color: var(--muted);
 }
+
+/* Project and contact links */
+
 .project-link {
   display: inline-flex;
   margin-top: 18px;
@@ -591,6 +699,7 @@ main {
   font-size: 15px;
   font-weight: 600;
 }
+
 .contact-link {
   display: inline-flex;
   align-items: center;
@@ -603,6 +712,9 @@ main {
   font-weight: 600;
   box-shadow: inset 1.5px 1.5px 0 var(--hi),inset -1px -1px 0 var(--lo);
 }
+
+/* Page navigation */
+
 .page-navigation {
   display: flex;
   justify-content: space-between;
@@ -613,17 +725,26 @@ main {
 
 .page-navigation button {
   min-width: 108px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
 }
+
+/* Memories gallery */
+
+.mem-head {
   font-size: 13px;
   font-weight: 600;
   color: var(--accent);
   margin: 4px 0 14px;
 }
+
 .mem-grid {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 12px;
 }
+
 .tile {
   position: relative;
   display: block;
@@ -636,10 +757,12 @@ main {
   background: linear-gradient(145deg,#4a3624,#a0693f);
   box-shadow: 0 16px 40px rgba(0,0,0,.28);
 }
+
 .tile.wide {
   grid-column: 1/-1;
   aspect-ratio: 4/3;
 }
+
 .tile img {
   width: 100%;
   height: 100%;
@@ -647,6 +770,7 @@ main {
   display: block;
   filter: sepia(.2) saturate(.95) contrast(1.05);
 }
+
 .tile:after {
   content: "";
   position: absolute;
@@ -654,6 +778,7 @@ main {
   pointer-events: none;
   box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,.28);
 }
+
 .tile:before,.profile-frame:after,.lb-photo:after {
   content: "";
   position: absolute;
@@ -666,6 +791,7 @@ main {
   mix-blend-mode: overlay;
   opacity: .35;
 }
+
 .tile-title {
   position: absolute;
   z-index: 2;
@@ -684,6 +810,7 @@ main {
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
+
 @media (min-width:801px) {
   .mem-grid {
     grid-template-columns: repeat(3,minmax(0,1fr));
@@ -691,6 +818,9 @@ main {
   }
   .tile.wide { aspect-ratio: 16/7; }
 }
+
+/* Lightbox */
+
 .lightbox {
   position: fixed;
   inset: 0;
@@ -702,10 +832,12 @@ main {
   visibility: hidden;
   transition: opacity .25s,visibility .25s;
 }
+
 .lightbox.open {
   opacity: 1;
   visibility: visible;
 }
+
 .lb-track {
   position: absolute;
   inset: 0;
@@ -716,7 +848,9 @@ main {
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
+
 .lb-track::-webkit-scrollbar { display: none; }
+
 .lb-slide {
   flex: 0 0 100%;
   height: 100%;
@@ -728,6 +862,7 @@ main {
   gap: 18px;
   padding: calc(var(--sat) + 64px) 16px calc(var(--sab) + 56px);
 }
+
 .lb-photo {
   position: relative;
   display: block;
@@ -736,6 +871,7 @@ main {
   overflow: hidden;
   box-shadow: 0 20px 60px rgba(0,0,0,.5);
 }
+
 .lb-photo img {
   display: block;
   object-fit: contain;
@@ -744,6 +880,7 @@ main {
   width: auto;
   height: auto;
 }
+
 .lb-cap {
   text-align: center;
   max-width: 340px;
@@ -751,6 +888,7 @@ main {
   overflow-y: auto;
   color: #fff;
 }
+
 .lb-cap small {
   display: block;
   font-size: 11px;
@@ -759,17 +897,20 @@ main {
   font-weight: 700;
   margin-bottom: 6px;
 }
+
 .lb-cap strong {
   display: block;
   font-size: 19px;
   margin-bottom: 5px;
 }
+
 .lb-cap span {
   display: block;
   font-size: 14px;
   line-height: 1.5;
   color: rgba(255,255,255,.78);
 }
+
 .lb-close {
   position: absolute;
   z-index: 3;
@@ -785,6 +926,7 @@ main {
   cursor: pointer;
   background: rgba(255,255,255,.14);
 }
+
 .lb-count {
   position: absolute;
   z-index: 3;
@@ -796,6 +938,9 @@ main {
   font-weight: 600;
   letter-spacing: 1px;
 }
+
+/* Footer and music */
+
 footer {
   padding: 35px 0 calc(var(--sab) + 45px);
   text-align: center;
@@ -804,33 +949,48 @@ footer {
   letter-spacing: .5px;
   border-top: 1px solid var(--glass-border);
 }
+
 footer strong { color: var(--text); }
+
 .music-button {
   position: fixed;
   z-index: 60;
   right: calc(env(safe-area-inset-right, 0px) + 16px);
   bottom: calc(var(--sab) + 100px);
-
   width: 42px;
   height: 42px;
   border-radius: 50%;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255,255,255,.12);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
-
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255,255,255,.28);
   box-shadow:
-    0 4px 18px rgba(0, 0, 0, 0.15),
-    inset 0 1px 1px rgba(255, 255, 255, 0.25);
-
+    0 4px 18px rgba(0,0,0,.15),
+    inset 0 1px 1px rgba(255,255,255,.25);
   color: inherit;
+  cursor: pointer;
+  transition: transform .25s,background .25s;
 }
+
+.music-button:active { transform: scale(.92); }
+
+.music-button.playing {
+  color: var(--accent);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent),
+    0 4px 18px rgba(0,0,0,.15);
 }
+
+.music-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Toast */
+
 .toast {
   position: fixed;
   z-index: 250;
@@ -850,22 +1010,32 @@ footer strong { color: var(--text); }
   transition: .3s;
   white-space: nowrap;
 }
+
 .toast.show {
   opacity: 1;
   transform: translate(-50%,0);
 }
+
+/* Page transitions */
+
 .leaving {
   animation: liqOut .28s ease forwards;
   pointer-events: none;
 }
+
 .entering { animation: liqIn .55s var(--ease) both; }
+
 @keyframes liqOut {
   to { opacity: 0; filter: blur(10px); transform: translateX(-35px) scale(.96); }
 }
+
 @keyframes liqIn {
   from { opacity: 0; filter: blur(10px); transform: translateX(35px) scale(.98); }
   to { opacity: 1; filter: blur(0); transform: none; }
 }
+
+/* Responsive */
+
 @media (max-width:800px) {
   .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .world-card { min-height: 230px; }
@@ -876,13 +1046,17 @@ footer strong { color: var(--text); }
     width: 100%;
   }
 }
+
 @media (max-width:520px) {
   main { width: calc(100% - 28px); }
+
   .header {
     height: 54px;
     padding-left: 20px;
   }
+
   .hero h1 { font-size: clamp(42px,12.6vw,84px); }
+
   .cards {
     display: flex;
     overflow-x: auto;
@@ -896,34 +1070,48 @@ footer strong { color: var(--text); }
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
+
   .cards::-webkit-scrollbar { display: none; }
+
   .slide {
     display: block;
     flex: 0 0 62vw;
     scroll-snap-align: center;
     scroll-snap-stop: always;
   }
+
   .world-card {
     width: 100%;
     min-height: 290px;
     backface-visibility: hidden;
   }
+
   .content-grid { grid-template-columns: 1fr; }
   .full-card { grid-column: auto; }
   .page h2 { font-size: 52px; }
   .page-lead { font-size: 16px; }
   .content-card { padding: 22px; }
   .education-card { padding: 22px; }
+
   .education-item {
     grid-template-columns: 76px minmax(0,1fr);
     gap: 10px;
     padding-bottom: 24px;
   }
+
   .education-year { font-size: 11px; }
   .education-detail { padding-left: 17px; }
   .education-detail h4 { font-size: 15px; }
   .education-detail p { font-size: 12px; }
 }
+
+@media (max-width:360px) {
+  .hero-sub { letter-spacing: 2px; }
+  .hero-description { letter-spacing: 1.5px; }
+  .page h2 { font-size: 44px; }
+  .education-item { grid-template-columns: 68px minmax(0,1fr); }
+}
+
 @media (prefers-reduced-motion:reduce) {
   *,*:before,*:after {
     scroll-behavior: auto !important;
@@ -934,19 +1122,26 @@ footer strong { color: var(--text); }
 }
 </style>
 </head>
+
 <body>
+
 <div class="ambient" aria-hidden="true">
   <div class="orb one"></div>
   <div class="orb two"></div>
   <div class="orb three"></div>
 </div>
+
 <header class="header" id="header">
   <a class="brand" href="#home" aria-label="Rafid home">R<span class="dot">.</span></a>
   <button class="icon-btn" id="themeBtn" aria-label="Toggle colour theme" aria-pressed="false">
     <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
   </button>
 </header>
+
 <main>
+
+<!-- HOME -->
+
 <section id="home">
   <div class="hero">
     <div class="eyebrow">Welcome</div>
@@ -956,11 +1151,13 @@ footer strong { color: var(--text); }
     <div class="hero-line"></div>
     <div class="scroll-hint"><span></span> scroll to explore <span></span></div>
   </div>
+
   <div class="section-heading">
     <small>DISCOVER</small>
     <h2>Explore my world.</h2>
     <p>A few pieces of who I am.</p>
   </div>
+
   <div class="cards">
     <div class="slide">
       <button class="world-card glass" data-page="about" style="--card-color:#e0a96d">
@@ -971,6 +1168,7 @@ footer strong { color: var(--text); }
         <span class="card-arrow">↗</span>
       </button>
     </div>
+
     <div class="slide">
       <button class="world-card glass" data-page="memories" style="--card-color:#c97b5b">
         <span class="card-glow"></span>
@@ -980,6 +1178,7 @@ footer strong { color: var(--text); }
         <span class="card-arrow">↗</span>
       </button>
     </div>
+
     <div class="slide">
       <button class="world-card glass" data-page="projects" style="--card-color:#9fae7a">
         <span class="card-glow"></span>
@@ -989,6 +1188,7 @@ footer strong { color: var(--text); }
         <span class="card-arrow">↗</span>
       </button>
     </div>
+
     <div class="slide">
       <button class="world-card glass" data-page="interests" style="--card-color:#d9b36a">
         <span class="card-glow"></span>
@@ -998,6 +1198,7 @@ footer strong { color: var(--text); }
         <span class="card-arrow">↗</span>
       </button>
     </div>
+
     <div class="slide">
       <button class="world-card glass" data-page="contact" style="--card-color:#c58f9a">
         <span class="card-glow"></span>
@@ -1010,11 +1211,14 @@ footer strong { color: var(--text); }
   </div>
 </section>
 
+<!-- ABOUT -->
+
 <section class="page" id="about">
   <div class="page-top">
     <button class="back-btn" data-home>‹ Home</button>
     <span class="page-count">01 — 05</span>
   </div>
+
   <div class="profile-layout">
     <div>
       <div class="profile-frame">
@@ -1023,10 +1227,12 @@ footer strong { color: var(--text); }
       </div>
       <p class="profile-note">A little glimpse of me.</p>
     </div>
+
     <div>
       <div class="eyebrow">The person behind it</div>
       <h2>Hey, I'm<br>Rafid.</h2>
       <p class="page-lead">I'm Muhammed Rafid U P, a Graphic Designer and Content Creator from Kerala, India. With a Diploma in Graphic Design, I enjoy exploring visual communication, branding, photography and creative storytelling. I love turning ideas into meaningful visual experiences while continuously learning and exploring new possibilities.</p>
+
       <div class="content-card glass">
         <small>A LITTLE ABOUT ME</small>
         <h3>Creative by nature.</h3>
@@ -1041,9 +1247,11 @@ footer strong { color: var(--text); }
       </div>
     </div>
   </div>
+
   <div class="content-card glass full-card" style="margin-top:18px">
     <small>MY CREATIVE TOOLKIT</small>
     <h3>Tools I create with.</h3>
+
     <div class="skill-list">
       <div class="skill">
         <span class="skill-name">Adobe Photoshop</span>
@@ -1066,22 +1274,26 @@ footer strong { color: var(--text); }
         <div class="skill-track" role="img" aria-label="Adobe After Effects proficiency: 50 percent"><span style="width:50%"></span></div>
       </div>
     </div>
+
     <p class="skill-note">Creative tools &amp; workflow</p>
   </div>
+
   <div class="section-heading">
     <small>MY JOURNEY</small>
     <h2>Experience &amp; education.</h2>
   </div>
+
   <div class="content-grid">
     <div class="content-card glass full-card">
       <small>EXPERIENCE · AUG 2024 – PRESENT</small>
       <h3>Freelance Graphic Designer</h3>
       <p>Creating creative designs for different projects, including social media posts, branding materials and visual concepts based on client requirements.</p>
     </div>
-    <!-- All education details combined into one card -->
+
     <div class="content-card glass full-card education-card">
       <small>EDUCATION &amp; QUALIFICATIONS</small>
       <h3>Academic journey.</h3>
+
       <div class="education-list">
         <div class="education-item">
           <div class="education-year">2022 – 2023</div>
@@ -1090,6 +1302,7 @@ footer strong { color: var(--text); }
             <p>Sree Sankaracharya, Thalassery</p>
           </div>
         </div>
+
         <div class="education-item">
           <div class="education-year">2021 – 2022</div>
           <div class="education-detail">
@@ -1097,6 +1310,7 @@ footer strong { color: var(--text); }
             <p>Industrial training and education</p>
           </div>
         </div>
+
         <div class="education-item">
           <div class="education-year">2019 – 2021</div>
           <div class="education-detail">
@@ -1104,6 +1318,7 @@ footer strong { color: var(--text); }
             <p>Chothavoor Higher Secondary School</p>
           </div>
         </div>
+
         <div class="education-item">
           <div class="education-year">2018 – 2019</div>
           <div class="education-detail">
@@ -1114,10 +1329,12 @@ footer strong { color: var(--text); }
       </div>
     </div>
   </div>
+
   <div class="section-heading">
     <small>WHAT I DO</small>
     <h2>Creative capabilities.</h2>
   </div>
+
   <div class="content-grid">
     <div class="content-card glass">
       <h3>Technical Skills</h3>
@@ -1131,6 +1348,7 @@ footer strong { color: var(--text); }
         <span class="tag">Videography</span>
       </div>
     </div>
+
     <div class="content-card glass">
       <h3>Professional Strengths</h3>
       <div class="tag-list">
@@ -1142,6 +1360,7 @@ footer strong { color: var(--text); }
         <span class="tag">Problem Solving</span>
       </div>
     </div>
+
     <div class="content-card glass full-card">
       <small>COMMUNICATION</small>
       <h3>Languages</h3>
@@ -1153,96 +1372,121 @@ footer strong { color: var(--text); }
   </div>
 </section>
 
+<!-- MEMORIES -->
+
 <section class="page" id="memories">
   <div class="page-top">
     <button class="back-btn" data-home>‹ Home</button>
     <span class="page-count">02 — 05</span>
   </div>
+
   <div class="eyebrow">Little moments</div>
   <h2>Memories<br>that stay.</h2>
   <p class="page-lead">Some moments pass. Some become a part of us. This space is for the moments I want to remember.</p>
+
   <div class="mem-head">Photography Collection</div>
+
   <div class="mem-grid">
     <button class="tile" data-num="01" data-title="Street Photography" data-caption="Every street holds a story of its own. The little details often go unnoticed, yet they carry a unique charm.">
       <img src="street.jpg" alt="Street Photography" loading="lazy" decoding="async">
       <span class="tile-title">Street Photography</span>
     </button>
+
     <button class="tile" data-num="02" data-title="City Streets" data-caption="A city is never just a collection of roads and buildings. Every corner has its own rhythm and character.">
       <img src="street-road.jpg" alt="City Streets" loading="lazy" decoding="async">
       <span class="tile-title">City Streets</span>
     </button>
+
     <button class="tile" data-num="03" data-title="City Motion" data-caption="The city moves without pause, carrying countless stories along its way.">
       <img src="city-traffic.jpg" alt="City Motion" loading="lazy" decoding="async">
       <span class="tile-title">City Motion</span>
     </button>
+
     <button class="tile" data-num="04" data-title="Forest Road" data-caption="A road surrounded by endless greenery offers a different kind of escape.">
       <img src="forest-road.jpg" alt="Forest Road" loading="lazy" decoding="async">
       <span class="tile-title">Forest Road</span>
     </button>
+
     <button class="tile wide" data-num="05" data-title="Royal Enfield" data-caption="Some machines are more than just a way to travel. They represent freedom, character and exploration.">
       <img src="royal-enfield.jpg" alt="Royal Enfield" loading="lazy" decoding="async">
       <span class="tile-title">Royal Enfield</span>
     </button>
+
     <button class="tile" data-num="06" data-title="Bike &amp; Nature" data-caption="Where the open road meets the calmness of nature, a different feeling begins.">
       <img src="bike-nature.jpg" alt="Bike and Nature" loading="lazy" decoding="async">
       <span class="tile-title">Bike &amp; Nature</span>
     </button>
+
     <button class="tile" data-num="07" data-title="The Ride" data-caption="Every journey begins with a reason, but the best memories are often unexpected.">
       <img src="bike-ride.jpg" alt="The Ride" loading="lazy" decoding="async">
       <span class="tile-title">The Ride</span>
     </button>
+
     <button class="tile" data-num="08" data-title="Misty Landscape" data-caption="A landscape covered in mist carries a quiet sense of mystery.">
       <img src="misty-landscape.jpg" alt="Misty Landscape" loading="lazy" decoding="async">
       <span class="tile-title">Misty Landscape</span>
     </button>
+
     <button class="tile" data-num="09" data-title="Nature" data-caption="Nature doesn’t need to be complicated to be beautiful.">
       <img src="nature.jpg" alt="Nature" loading="lazy" decoding="async">
       <span class="tile-title">Nature</span>
     </button>
+
     <button class="tile" data-num="10" data-title="Travel Memories" data-caption="Travelling is about discovering places and collecting experiences.">
       <img src="travel-memory.jpg" alt="Travel Memories" loading="lazy" decoding="async">
       <span class="tile-title">Travel Memories</span>
     </button>
+
     <button class="tile" data-num="11" data-title="Motorcycle in Motion" data-caption="There is something special about capturing a motorcycle in motion.">
       <img src="motorcycle.jpg" alt="Motorcycle in Motion" loading="lazy" decoding="async">
       <span class="tile-title">Motorcycle in Motion</span>
     </button>
+
     <button class="tile" data-num="12" data-title="Reading Moments" data-caption="A book offers a quiet escape from the outside world.">
       <img src="reading.jpg" alt="Reading Moments" loading="lazy" decoding="async">
       <span class="tile-title">Reading Moments</span>
     </button>
+
     <button class="tile" data-num="13" data-title="Creative Workspace" data-caption="A workspace is where ideas develop and creativity finds its direction.">
       <img src="workspace.jpg" alt="Creative Workspace" loading="lazy" decoding="async">
       <span class="tile-title">Creative Workspace</span>
     </button>
+
     <button class="tile" data-num="14" data-title="Walking Above the Clouds" data-caption="A snow-covered mountain landscape creates a sense of peace and freedom.">
       <img src="walking-on-snowy-mountain.jpg" alt="Walking Above the Clouds" loading="lazy" decoding="async">
       <span class="tile-title">Walking Above the Clouds</span>
     </button>
+
     <button class="tile" data-num="15" data-title="Snow-Covered Mountains" data-caption="An endless winter landscape, framed by the scale of the mountains.">
       <img src="snow-covered-mountains.jpg" alt="Snow-Covered Mountains" loading="lazy" decoding="async">
       <span class="tile-title">Snow-Covered Mountains</span>
     </button>
+
     <button class="tile" data-num="16" data-title="Dal Lake – Shikara Ride" data-caption="The calm waters of Dal Lake offer a beautiful perspective of Kashmir.">
       <img src="dal-lake-shikara-ride.jpg" alt="Dal Lake Shikara Ride" loading="lazy" decoding="async">
       <span class="tile-title">Dal Lake – Shikara Ride</span>
     </button>
+
     <button class="tile" data-num="17" data-title="Through the Window" data-caption="Passing landscapes create ever-changing scenes beyond the glass.">
       <img src="through-the-window.jpg" alt="Through the Window" loading="lazy" decoding="async">
       <span class="tile-title">Through the Window</span>
     </button>
+
     <button class="tile" data-num="18" data-title="Forest Drive" data-caption="Driving through a forest brings a sense of calm and adventure.">
       <img src="forest-drive.jpg" alt="Forest Drive" loading="lazy" decoding="async">
       <span class="tile-title">Forest Drive</span>
     </button>
+
     <button class="tile" data-num="19" data-title="Guava Orchard" data-caption="A simple moment surrounded by the freshness of nature.">
       <img src="guava-orchard.jpg" alt="Guava Orchard" loading="lazy" decoding="async">
       <span class="tile-title">Guava Orchard</span>
     </button>
+
     <button class="tile" data-num="20" data-title="Into the Wild" data-caption="A jeep moves through a forest path surrounded by nature.">
       <img src="into-the-wild.jpg" alt="Into the Wild" loading="lazy" decoding="async">
       <span class="tile-title">Into the Wild</span>
     </button>
+
     <button class="tile" data-num="21" data-title="Railway Station" data-caption="Railway stations are places filled with countless stories.">
       <img src="railway-station.jpg" alt="Railway Station" loading="lazy" decoding="async">
       <span class="tile-title">Railway Station</span>
@@ -1250,35 +1494,43 @@ footer strong { color: var(--text); }
   </div>
 </section>
 
+<!-- PROJECTS -->
+
 <section class="page" id="projects">
   <div class="page-top">
     <button class="back-btn" data-home>‹ Home</button>
     <span class="page-count">03 — 05</span>
   </div>
+
   <div class="eyebrow">Made with curiosity</div>
   <h2>Ideas into<br>reality.</h2>
   <p class="page-lead">Design is more than making things look good. It's about creating something that feels right.</p>
+
   <div class="content-grid">
     <div class="content-card glass">
       <small>01 / DESIGN</small>
       <h3>Graphic Design</h3>
       <p>Visual identities, branding, package design, layouts, social media designs and creative compositions.</p>
     </div>
+
     <div class="content-card glass">
       <small>02 / PHOTOGRAPHY</small>
       <h3>Photography</h3>
       <p>Capturing everyday moments, streets, journeys and the details that make a scene memorable.</p>
     </div>
+
     <div class="content-card glass">
       <small>03 / VIDEO</small>
       <h3>Photo &amp; Video</h3>
       <p>Bringing stories to life through visual content, creative editing and videography.</p>
     </div>
+
     <div class="content-card glass">
       <small>04 / CREATIVE</small>
       <h3>Content Creation</h3>
       <p>Exploring ideas and creating engaging visual content for digital platforms.</p>
     </div>
+
     <div class="content-card glass full-card">
       <small>SELECTED WORKS</small>
       <h3>Explore my work.</h3>
@@ -1288,30 +1540,37 @@ footer strong { color: var(--text); }
   </div>
 </section>
 
+<!-- INTERESTS -->
+
 <section class="page" id="interests">
   <div class="page-top">
     <button class="back-btn" data-home>‹ Home</button>
     <span class="page-count">04 — 05</span>
   </div>
+
   <div class="eyebrow">Things I enjoy</div>
   <h2>Beyond the<br>ordinary.</h2>
   <p class="page-lead">A collection of interests, curiosities and things that keep me inspired.</p>
+
   <div class="content-grid">
     <div class="content-card glass">
       <small>01</small>
       <h3>Technology</h3>
       <p>New ideas, gadgets, digital experiences and what's next.</p>
     </div>
+
     <div class="content-card glass">
       <small>02</small>
       <h3>Gaming</h3>
       <p>Strategy, competition and enjoying the game.</p>
     </div>
+
     <div class="content-card glass">
       <small>03</small>
       <h3>Music</h3>
       <p>Tracks that create a mood and make a moment memorable.</p>
     </div>
+
     <div class="content-card glass">
       <small>04</small>
       <h3>Exploring</h3>
@@ -1320,27 +1579,35 @@ footer strong { color: var(--text); }
   </div>
 </section>
 
+<!-- CONTACT -->
+
 <section class="page" id="contact">
   <div class="page-top">
     <button class="back-btn" data-home>‹ Home</button>
     <span class="page-count">05 — 05</span>
   </div>
+
   <div class="eyebrow">Let's connect</div>
   <h2>Say hello.</h2>
   <p class="page-lead">Have something in mind? Want to connect or just say hi? My digital door is open.</p>
+
   <div class="content-card glass full-card">
     <small>FIND ME AROUND THE INTERNET</small>
     <h3>Let's stay connected.</h3>
+
     <div style="margin-top:17px">
       <a class="contact-link" href="https://www.instagram.com/rafid_up/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
       <a class="contact-link" href="https://wa.me/919544513786" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
       <a class="contact-link" href="mailto:muhmdrafidup@gmail.com">Email ↗</a>
       <a class="contact-link" href="https://www.behance.net/gallery/234529001/PORTFOLIO" target="_blank" rel="noopener noreferrer">Behance ↗</a>
     </div>
+
     <p style="margin-top:14px">Kerala, India</p>
     <p style="margin-top:8px"><a href="mailto:muhmdrafidup@gmail.com">muhmdrafidup@gmail.com</a></p>
   </div>
 </section>
+
+<!-- PAGE NAVIGATION -->
 
 <div class="page-navigation" id="pageNavigation" hidden>
   <button class="nav-btn" id="prevBtn">‹ Previous</button>
@@ -1354,7 +1621,10 @@ footer strong { color: var(--text); }
   <br><br>
   © <span id="year"></span> Rafid
 </footer>
+
 </main>
+
+<!-- MUSIC BUTTON -->
 
 <button class="music-button" id="musicButton" aria-label="Play music" title="Music">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1366,6 +1636,8 @@ footer strong { color: var(--text); }
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- LIGHTBOX -->
+
 <div class="lightbox" id="lightbox" data-noswipe aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photography viewer">
   <button class="lb-close" id="lbClose" aria-label="Close photo viewer">✕</button>
   <div class="lb-track" id="lbTrack"></div>
@@ -1374,146 +1646,208 @@ footer strong { color: var(--text); }
 
 <script>
 "use strict";
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
 const root = document.documentElement;
 const pageIds = ["about","memories","projects","interests","contact"];
+
 let currentPage = -1;
 let previousFocus = null;
 let toastTimer = null;
 
-/* Theme */
+/* THEME */
+
 function setTheme(theme) {
   const safeTheme = theme === "light" ? "light" : "dark";
+
   root.dataset.theme = safeTheme;
+
   try {
-    localStorage.setItem("mw-theme", safeTheme);
+    localStorage.setItem("mw-theme",safeTheme);
   } catch (error) {}
+
   const meta = $('meta[name="theme-color"]');
+
   if (meta) {
     meta.content = safeTheme === "light" ? "#f1e8d6" : "#15110d";
   }
-  $("#themeBtn").setAttribute("aria-pressed", String(safeTheme === "light"));
+
+  $("#themeBtn").setAttribute(
+    "aria-pressed",
+    String(safeTheme === "light")
+  );
+
   $("#themeIcon").innerHTML = safeTheme === "light"
     ? '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>'
     : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>';
 }
+
 setTheme(root.dataset.theme || "dark");
-$("#themeBtn").addEventListener("click", () => {
+
+$("#themeBtn").addEventListener("click",() => {
   setTheme(root.dataset.theme === "dark" ? "light" : "dark");
 });
 
-/* Header and toast */
+/* HEADER AND TOAST */
+
 const header = $("#header");
-window.addEventListener("scroll", () => {
-  header.classList.toggle("scrolled", window.scrollY > 20);
-}, { passive: true });
+
+window.addEventListener("scroll",() => {
+  header.classList.toggle("scrolled",window.scrollY > 20);
+},{ passive:true });
 
 function toast(message) {
   const element = $("#toast");
+
   element.textContent = message;
   element.classList.add("show");
+
   clearTimeout(toastTimer);
+
   toastTimer = setTimeout(() => {
     element.classList.remove("show");
-  }, 2400);
+  },2400);
 }
 
-/* Navigation */
+/* NAVIGATION */
+
 function pageIndexFromHash() {
-  const id = location.hash.replace(/^#/, "");
+  const id = location.hash.replace(/^#/,"");
   return pageIds.includes(id) ? pageIds.indexOf(id) : -1;
 }
+
 function pageHash(index) {
   return index < 0 ? "#home" : "#" + pageIds[index];
 }
+
 function renderPage(index) {
   $("#home").style.display = index === -1 ? "block" : "none";
-  pageIds.forEach((id, i) => {
-    $("#" + id).classList.toggle("active", i === index);
+
+  pageIds.forEach((id,i) => {
+    $("#" + id).classList.toggle("active",i === index);
   });
+
   $("#pageNavigation").hidden = index === -1;
   $("#footer").style.display = index === -1 ? "block" : "none";
-  $("#prevBtn").style.visibility = index < 0 ? "hidden" : "visible";
+
+  $("#prevBtn").style.visibility = index <= 0 ? "hidden" : "visible";
   $("#nextBtn").style.visibility = index >= pageIds.length - 1 ? "hidden" : "visible";
+
   currentPage = index;
 }
-function showPage(index, addHistory = true) {
-  index = Math.max(-1, Math.min(pageIds.length - 1, index));
+
+function showPage(index,addHistory = true) {
+  index = Math.max(-1,Math.min(pageIds.length - 1,index));
+
   if (index === currentPage) {
     if (addHistory && location.hash !== pageHash(index)) {
-      history.pushState({ page: index }, "", pageHash(index));
+      history.pushState({ page:index },"",pageHash(index));
     }
     return;
   }
+
   closeLightbox(false);
+
   const outgoing = currentPage === -1
     ? $("#home")
     : $("#" + pageIds[currentPage]);
+
   outgoing.classList.remove("leaving","entering");
+
   renderPage(index);
+
   if (addHistory && location.hash !== pageHash(index)) {
-    history.pushState({ page: index }, "", pageHash(index));
+    history.pushState({ page:index },"",pageHash(index));
   }
+
   window.scrollTo({
-    top: 0,
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    top:0,
+    behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "auto"
       : "smooth"
   });
+
   const incoming = index === -1
     ? $("#home")
     : $("#" + pageIds[index]);
+
   incoming.classList.remove("entering");
   void incoming.offsetWidth;
+
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     incoming.classList.add("entering");
-    window.setTimeout(() => incoming.classList.remove("entering"), 560);
+
+    window.setTimeout(() => {
+      incoming.classList.remove("entering");
+    },560);
   }
-  const heading = index === -1 ? $(".hero h1") : $("#" + pageIds[index] + " h2");
+
+  const heading = index === -1
+    ? $(".hero h1")
+    : $("#" + pageIds[index] + " h2");
+
   if (heading) {
     heading.setAttribute("tabindex","-1");
-    heading.focus({ preventScroll: true });
+    heading.focus({ preventScroll:true });
   }
 }
+
 $$("[data-page]").forEach(button => {
-  button.addEventListener("click", () => {
-    showPage(pageIds.indexOf(button.dataset.page));
+  button.addEventListener("click",() => {
+    const index = pageIds.indexOf(button.dataset.page);
+    if (index >= 0) showPage(index);
   });
 });
+
 $$("[data-home]").forEach(button => {
-  button.addEventListener("click", () => showPage(-1));
+  button.addEventListener("click",() => showPage(-1));
 });
-$(".brand").addEventListener("click", event => {
+
+$(".brand").addEventListener("click",event => {
   event.preventDefault();
   showPage(-1);
 });
-$("#prevBtn").addEventListener("click", () => showPage(currentPage - 1));
-$("#nextBtn").addEventListener("click", () => showPage(currentPage + 1));
-window.addEventListener("popstate", () => {
-  showPage(pageIndexFromHash(), false);
+
+$("#prevBtn").addEventListener("click",() => {
+  showPage(currentPage - 1);
 });
 
-/* Direct links and initial page */
+$("#nextBtn").addEventListener("click",() => {
+  showPage(currentPage + 1);
+});
+
+window.addEventListener("popstate",() => {
+  showPage(pageIndexFromHash(),false);
+});
+
+/* INITIAL PAGE */
+
 renderPage(pageIndexFromHash());
 
-/* Profile image fallback */
+/* PROFILE IMAGE FALLBACK */
+
 const profileImage = $("#profileImage");
+
 function checkProfileImage() {
   if (profileImage.complete && profileImage.naturalWidth === 0) {
     profileImage.hidden = true;
     $("#profileFallback").hidden = false;
   }
 }
-profileImage.addEventListener("error", checkProfileImage);
+
+profileImage.addEventListener("error",checkProfileImage);
 checkProfileImage();
 
-/* Memories and lightbox */
+/* GALLERY AND LIGHTBOX */
+
 const lb = $("#lightbox");
 const lbTrack = $("#lbTrack");
 const lbCount = $("#lbCount");
 const lbClose = $("#lbClose");
 const tiles = $$(".tile");
+
 let activePhotoIndex = 0;
 
 function visibleTiles() {
@@ -1521,81 +1855,111 @@ function visibleTiles() {
     !tile.hidden && tile.dataset.hidden !== "true"
   );
 }
+
 function loadNearbySlides(index) {
   const slides = [...lbTrack.children];
+
   [index - 1,index,index + 1].forEach(i => {
     if (i < 0 || i >= slides.length) return;
+
     const img = $("img",slides[i]);
-    if (img && img.dataset.src && !img.src) {
+
+    if (img && img.dataset.src && !img.getAttribute("src")) {
       img.src = img.dataset.src;
       delete img.dataset.src;
     }
   });
 }
+
 function updateLightboxCount() {
   const list = visibleTiles();
   const width = lbTrack.clientWidth || 1;
+
   activePhotoIndex = Math.max(
     0,
-    Math.min(list.length - 1, Math.round(lbTrack.scrollLeft / width))
+    Math.min(list.length - 1,Math.round(lbTrack.scrollLeft / width))
   );
+
   lbCount.textContent = list.length
     ? `${activePhotoIndex + 1} / ${list.length}`
     : "";
+
   loadNearbySlides(activePhotoIndex);
 }
+
 function openLightbox(index) {
   const list = visibleTiles();
+
   if (!list.length) return;
+
   previousFocus = document.activeElement;
   lbTrack.innerHTML = "";
+
   list.forEach((tile,i) => {
     const source = tile.querySelector("img");
+
     const slide = document.createElement("div");
     slide.className = "lb-slide";
+
     const photo = document.createElement("div");
     photo.className = "lb-photo";
+
     const img = document.createElement("img");
     img.alt = source.alt;
     img.decoding = "async";
+
+    const imageSource = source.currentSrc || source.src;
+
     if (Math.abs(i - index) <= 1) {
-      img.src = source.currentSrc || source.src;
+      img.src = imageSource;
     } else {
-      img.dataset.src = source.currentSrc || source.src;
+      img.dataset.src = imageSource;
     }
-    img.addEventListener("error", () => {
+
+    img.addEventListener("error",() => {
       photo.hidden = true;
     });
+
     const caption = document.createElement("div");
     caption.className = "lb-cap";
+
     const number = document.createElement("small");
     const title = document.createElement("strong");
     const description = document.createElement("span");
+
     number.textContent = tile.dataset.num || "";
     title.textContent = tile.dataset.title || source.alt;
     description.textContent = tile.dataset.caption || "";
+
     photo.append(img);
     caption.append(number,title,description);
     slide.append(photo,caption);
     lbTrack.append(slide);
   });
+
   lb.classList.add("open");
   lb.setAttribute("aria-hidden","false");
   document.body.classList.add("lb-open");
+
   requestAnimationFrame(() => {
     const safeIndex = Math.max(0,Math.min(index,list.length - 1));
+
     lbTrack.scrollLeft = safeIndex * lbTrack.clientWidth;
     activePhotoIndex = safeIndex;
+
     updateLightboxCount();
     lbClose.focus();
   });
 }
+
 function closeLightbox(restoreFocus = true) {
   if (!lb.classList.contains("open")) return;
+
   lb.classList.remove("open");
   lb.setAttribute("aria-hidden","true");
   document.body.classList.remove("lb-open");
   lbTrack.innerHTML = "";
+
   if (
     restoreFocus &&
     previousFocus &&
@@ -1604,30 +1968,39 @@ function closeLightbox(restoreFocus = true) {
   ) {
     previousFocus.focus();
   }
+
   previousFocus = null;
 }
+
 function moveLightbox(delta) {
   const count = lbTrack.children.length;
+
   if (!count) return;
+
   const next = Math.max(
     0,
-    Math.min(count - 1, activePhotoIndex + delta)
+    Math.min(count - 1,activePhotoIndex + delta)
   );
+
   lbTrack.scrollTo({
-    left: next * lbTrack.clientWidth,
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    left:next * lbTrack.clientWidth,
+    behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "auto"
       : "smooth"
   });
 }
+
 function trapLightboxFocus(event) {
   const focusable = $$(
     "button:not([disabled]),a[href],[tabindex]:not([tabindex='-1'])",
     lb
   );
+
   if (!focusable.length) return;
+
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
+
   if (event.shiftKey && document.activeElement === first) {
     event.preventDefault();
     last.focus();
@@ -1636,15 +2009,16 @@ function trapLightboxFocus(event) {
     first.focus();
   }
 }
-lbClose.addEventListener("click", () => closeLightbox());
 
-/* Close when tapping the empty lightbox background */
-lb.addEventListener("click", event => {
+lbClose.addEventListener("click",() => closeLightbox());
+
+lb.addEventListener("click",event => {
   if (event.target === lb) {
     closeLightbox();
   }
 });
-lbTrack.addEventListener("click", event => {
+
+lbTrack.addEventListener("click",event => {
   if (
     event.target === lbTrack ||
     event.target.classList.contains("lb-slide")
@@ -1652,33 +2026,41 @@ lbTrack.addEventListener("click", event => {
     closeLightbox();
   }
 });
-lbTrack.addEventListener("scroll", updateLightboxCount, { passive: true });
-window.addEventListener("resize", () => {
+
+lbTrack.addEventListener("scroll",updateLightboxCount,{ passive:true });
+
+window.addEventListener("resize",() => {
   if (lb.classList.contains("open")) {
     lbTrack.scrollLeft = activePhotoIndex * lbTrack.clientWidth;
     updateLightboxCount();
   }
 });
 
-/* Gallery image error handling, including already-failed images */
+/* GALLERY IMAGE ERROR HANDLING */
+
 tiles.forEach(tile => {
   const img = tile.querySelector("img");
+
   function hideBrokenTile() {
     tile.dataset.hidden = "true";
     tile.hidden = true;
   }
-  img.addEventListener("error", hideBrokenTile);
+
+  img.addEventListener("error",hideBrokenTile);
+
   if (img.complete && img.naturalWidth === 0) {
     hideBrokenTile();
   }
-  tile.addEventListener("click", () => {
+
+  tile.addEventListener("click",() => {
     const index = visibleTiles().indexOf(tile);
     if (index >= 0) openLightbox(index);
   });
 });
 
-/* Keyboard navigation */
-window.addEventListener("keydown", event => {
+/* KEYBOARD NAVIGATION */
+
+window.addEventListener("keydown",event => {
   if (lb.classList.contains("open")) {
     if (event.key === "Escape") {
       closeLightbox();
@@ -1692,8 +2074,10 @@ window.addEventListener("keydown", event => {
     } else if (event.key === "Tab") {
       trapLightboxFocus(event);
     }
+
     return;
   }
+
   if (currentPage !== -1) {
     if (event.key === "ArrowRight") showPage(currentPage + 1);
     if (event.key === "ArrowLeft") showPage(currentPage - 1);
@@ -1701,13 +2085,17 @@ window.addEventListener("keydown", event => {
   }
 });
 
-/* Music: loads only after the user taps */
+/* MUSIC PLAYER */
+
 const musicButton = $("#musicButton");
+
 const MUSIC_START = 18;
 const MUSIC_END = 114;
 const MUSIC_VOL = 0.30;
 const MUSIC_FADE_PCT = 0.05;
+
 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
 let audioContext = null;
 let audioBuffer = null;
 let audioSource = null;
@@ -1720,122 +2108,168 @@ let musicPaused = false;
 async function loadMusic() {
   if (audioBuffer) return audioBuffer;
   if (musicLoading) return musicLoading;
+
   if (!AudioContextClass) {
     throw new Error("Audio is not supported");
   }
+
   musicLoading = (async () => {
     audioContext = audioContext || new AudioContextClass();
+
     const response = await fetch("./music.mp3");
+
     if (!response.ok) {
       throw new Error("music.mp3 was not found");
     }
+
     const data = await response.arrayBuffer();
+
     audioBuffer = await audioContext.decodeAudioData(data);
+
     return audioBuffer;
   })();
+
   try {
     return await musicLoading;
   } finally {
     musicLoading = null;
   }
 }
+
 function stopMusic() {
   musicPlaying = false;
   musicPaused = false;
+
   musicButton.classList.remove("playing");
   musicButton.setAttribute("aria-label","Play music");
+
   if (audioSource) {
     audioSource.onended = null;
+
     try { audioSource.stop(); } catch (error) {}
     try { audioSource.disconnect(); } catch (error) {}
+
     audioSource = null;
   }
+
   if (audioGain) {
     try { audioGain.disconnect(); } catch (error) {}
     audioGain = null;
   }
 }
+
 function startMusic() {
   if (!audioBuffer || !audioContext) return;
+
   const end = Math.min(MUSIC_END,audioBuffer.duration);
   const length = end - MUSIC_START;
+
   if (length <= 0) {
     toast("Audio file is too short");
     return;
   }
+
   const now = audioContext.currentTime;
   const fade = Math.min(length * MUSIC_FADE_PCT,length / 2);
+
   audioGain = audioContext.createGain();
+
   audioGain.gain.setValueAtTime(0,now);
   audioGain.gain.linearRampToValueAtTime(MUSIC_VOL,now + fade);
   audioGain.gain.setValueAtTime(MUSIC_VOL,now + length - fade);
   audioGain.gain.linearRampToValueAtTime(0,now + length);
+
   audioSource = audioContext.createBufferSource();
   audioSource.buffer = audioBuffer;
+
   audioSource.connect(audioGain);
   audioGain.connect(audioContext.destination);
+
   audioSource.onended = () => {
     if (musicPlaying) stopMusic();
   };
+
   audioSource.start(now,MUSIC_START,length);
+
   musicPlaying = true;
   musicPaused = false;
+
   musicButton.classList.add("playing");
   musicButton.setAttribute("aria-label","Pause music");
 }
-musicButton.addEventListener("click", async () => {
+
+musicButton.addEventListener("click",async () => {
   if (musicPlaying && audioContext) {
     try {
       await audioContext.suspend();
+
       musicPaused = true;
       musicButton.classList.remove("playing");
       musicButton.setAttribute("aria-label","Resume music");
     } catch (error) {
       stopMusic();
     }
+
     return;
   }
+
   if (musicPaused && audioContext) {
     try {
       await audioContext.resume();
+
       musicPaused = false;
       musicButton.classList.add("playing");
       musicButton.setAttribute("aria-label","Pause music");
     } catch (error) {
       toast("Music could not resume");
     }
+
     return;
   }
+
   if (!AudioContextClass) {
     toast("Music is not supported in this browser");
     return;
   }
+
   if (musicStarting) return;
+
   musicStarting = true;
+
   try {
     audioContext = audioContext || new AudioContextClass();
+
     const resumePromise = audioContext.resume();
+
     if (!audioBuffer) {
       toast("Loading music…");
       await loadMusic();
     }
+
     await resumePromise;
     startMusic();
+
   } catch (error) {
     console.error(error);
     toast("Music could not load. Check music.mp3");
+
   } finally {
     musicStarting = false;
   }
 });
-document.addEventListener("visibilitychange", () => {
+
+/* Stop music when the visitor leaves the page */
+
+document.addEventListener("visibilitychange",() => {
   if (document.hidden && (musicPlaying || musicPaused)) {
     stopMusic();
   }
 });
 
-/* Footer year */
+/* FOOTER YEAR */
+
 $("#year").textContent = new Date().getFullYear();
+
 </script>
 </body>
 </html>
