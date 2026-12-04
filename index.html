@@ -1442,7 +1442,7 @@ function renderPage(index) {
   });
   $("#pageNavigation").hidden = index === -1;
   $("#footer").style.display = index === -1 ? "block" : "none";
-  $("#prevBtn").style.visibility = index <= 0 ? "hidden" : "visible";
+  $("#prevBtn").style.visibility = index < 0 ? "hidden" : "visible";
   $("#nextBtn").style.visibility = index >= pageIds.length - 1 ? "hidden" : "visible";
   currentPage = index;
 }
