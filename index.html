@@ -1709,24 +1709,46 @@ window.addEventListener("keydown", event => {
   }
 });
 
-/* Music: autoplay attempt + first interaction fallback */
+
+/* Music: autoplay + reliable interaction fallback */
+
 const musicButton = $("#musicButton");
+
 const MUSIC_START = 18;
 const MUSIC_END = 114;
 const MUSIC_VOL = 0.30;
 const MUSIC_FADE_PCT = 0.05;
 
-const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+const AudioContextClass =
+  window.AudioContext || window.webkitAudioContext;
 
 let audioContext = null;
 let audioBuffer = null;
 let audioSource = null;
 let audioGain = null;
 let musicLoading = null;
+let playbackTask = null;
+
 let musicPlaying = false;
-let musicStarting = false;
 let musicPaused = false;
+let gestureRequested = false;
 let autoPlayAttempted = false;
+
+const musicEvents = [
+  "pointerdown",
+  "touchstart",
+  "scroll",
+  "keydown"
+];
+
+function removeMusicFallbackListeners() {
+  musicEvents.forEach(eventName => {
+    window.removeEventListener(
+      eventName,
+      firstInteractionPlay
+    );
+  });
+}
 
 async function loadMusic() {
   if (audioBuffer) return audioBuffer;
@@ -1737,8 +1759,6 @@ async function loadMusic() {
   }
 
   musicLoading = (async () => {
-    audioContext = audioContext || new AudioContextClass();
-
     const response = await fetch("./music.mp3");
 
     if (!response.ok) {
@@ -1746,6 +1766,7 @@ async function loadMusic() {
     }
 
     const data = await response.arrayBuffer();
+
     audioBuffer = await audioContext.decodeAudioData(data);
 
     return audioBuffer;
@@ -1767,8 +1788,10 @@ function stopMusic() {
 
   if (audioSource) {
     audioSource.onended = null;
+
     try { audioSource.stop(); } catch (error) {}
     try { audioSource.disconnect(); } catch (error) {}
+
     audioSource = null;
   }
 
@@ -1795,12 +1818,24 @@ function startMusic() {
   audioGain = audioContext.createGain();
 
   audioGain.gain.setValueAtTime(0, now);
-  audioGain.gain.linearRampToValueAtTime(MUSIC_VOL, now + fade);
-  audioGain.gain.setValueAtTime(MUSIC_VOL, now + length - fade);
-  audioGain.gain.linearRampToValueAtTime(0, now + length);
+  audioGain.gain.linearRampToValueAtTime(
+    MUSIC_VOL,
+    now + fade
+  );
+
+  audioGain.gain.setValueAtTime(
+    MUSIC_VOL,
+    now + length - fade
+  );
+
+  audioGain.gain.linearRampToValueAtTime(
+    0,
+    now + length
+  );
 
   audioSource = audioContext.createBufferSource();
   audioSource.buffer = audioBuffer;
+
   audioSource.connect(audioGain);
   audioGain.connect(audioContext.destination);
 
@@ -1815,77 +1850,106 @@ function startMusic() {
 
   musicButton.classList.add("playing");
   musicButton.setAttribute("aria-label", "Pause music");
+
+  removeMusicFallbackListeners();
 }
 
-async function playMusic() {
-  if (musicPlaying || musicStarting) return;
+function playMusic(fromGesture = false, showError = false) {
+  if (fromGesture) {
+    gestureRequested = true;
 
-  if (musicPaused && audioContext) {
     try {
-      await audioContext.resume();
-      musicPaused = false;
-      musicPlaying = true;
-      musicButton.classList.add("playing");
-      musicButton.setAttribute("aria-label", "Pause music");
+      audioContext = audioContext || new AudioContextClass();
+
+      // Request audio permission immediately during user interaction.
+      audioContext.resume().catch(() => {});
+    } catch (error) {}
+  }
+
+  if (musicPlaying) return Promise.resolve();
+
+  if (playbackTask) return playbackTask;
+
+  if (!AudioContextClass) {
+    if (showError) toast("Audio is not supported");
+    return Promise.resolve();
+  }
+
+  playbackTask = (async () => {
+    try {
+      audioContext = audioContext || new AudioContextClass();
+
+      await loadMusic();
+
+      if (gestureRequested) {
+        await audioContext.resume();
+      } else {
+        await audioContext.resume().catch(() => {});
+      }
+
+      if (audioContext.state !== "running") {
+        return;
+      }
+
+      startMusic();
+
     } catch (error) {
-      toast("Music could not resume");
+      console.error("Music playback:", error);
+
+      if (showError) {
+        toast("Music could not load. Check music.mp3");
+      }
     }
+  })().finally(() => {
+    playbackTask = null;
+  });
+
+  return playbackTask;
+}
+
+/* First interaction fallback */
+function firstInteractionPlay(event) {
+  if (musicPlaying || musicPaused) return;
+
+  // Do not start here: the music button has its own click handler.
+  if (
+    event &&
+    event.target &&
+    musicButton.contains(event.target)
+  ) {
     return;
   }
 
-  if (!AudioContextClass) return;
-
-  musicStarting = true;
-
-  try {
-    audioContext = audioContext || new AudioContextClass();
-
-    const resumePromise = audioContext.resume();
-
-    await loadMusic();
-    await resumePromise;
-
-    startMusic();
-
-  } catch (error) {
-    console.error(error);
-    toast("Music could not load. Check music.mp3");
-  } finally {
-    musicStarting = false;
-  }
+  playMusic(true);
 }
 
-/* Try autoplay when website opens */
-async function attemptAutoPlay() {
+/* Attempt autoplay when website opens */
+function attemptAutoPlay() {
   if (autoPlayAttempted || musicPlaying) return;
 
   autoPlayAttempted = true;
 
-  await playMusic();
+  playMusic(false);
 }
 
-/* First visitor interaction fallback */
-function firstInteractionPlay() {
-  if (musicPlaying || musicPaused || musicStarting) return;
-
-  playMusic();
-}
-
-window.addEventListener("load", attemptAutoPlay, { once: true });
-
-[
-  "pointerdown",
-  "touchstart",
-  "scroll",
-  "keydown"
-].forEach(eventName => {
-  window.addEventListener(eventName, firstInteractionPlay, {
-    once: true,
-    passive: true
-  });
+/* Keep fallback active until music successfully starts */
+musicEvents.forEach(eventName => {
+  window.addEventListener(
+    eventName,
+    firstInteractionPlay,
+    { passive: true }
+  );
 });
 
-/* Music button: Play / Pause */
+if (document.readyState === "complete") {
+  attemptAutoPlay();
+} else {
+  window.addEventListener("load", attemptAutoPlay, {
+    once: true
+  });
+}
+
+/* Music button: Play / Pause / Resume */
 musicButton.addEventListener("click", async () => {
   if (musicPlaying && audioContext) {
     try {
@@ -1904,15 +1968,33 @@ musicButton.addEventListener("click", async () => {
     return;
   }
 
-  await playMusic();
+  if (musicPaused && audioContext) {
+    try {
+      await audioContext.resume();
+
+      musicPaused = false;
+      musicPlaying = true;
+
+      musicButton.classList.add("playing");
+      musicButton.setAttribute("aria-label", "Pause music");
+
+    } catch (error) {
+      toast("Music could not resume");
+    }
+
+    return;
+  }
+
+  await playMusic(true, true);
 });
 
-/* Stop music when the visitor leaves the page */
+/* Stop music when visitor leaves the page */
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && (musicPlaying || musicPaused)) {
     stopMusic();
   }
 });
+
 
 /* Footer year */
 $("#year").textContent = new Date().getFullYear();
