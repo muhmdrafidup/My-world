@@ -1709,292 +1709,138 @@ window.addEventListener("keydown", event => {
   }
 });
 
-
-/* Music: autoplay + reliable interaction fallback */
-
+/* Music: loads only after the user taps */
 const musicButton = $("#musicButton");
-
 const MUSIC_START = 18;
 const MUSIC_END = 114;
 const MUSIC_VOL = 0.30;
 const MUSIC_FADE_PCT = 0.05;
-
-const AudioContextClass =
-  window.AudioContext || window.webkitAudioContext;
-
+const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 let audioContext = null;
 let audioBuffer = null;
 let audioSource = null;
 let audioGain = null;
 let musicLoading = null;
-let playbackTask = null;
-
 let musicPlaying = false;
+let musicStarting = false;
 let musicPaused = false;
-let gestureRequested = false;
-let autoPlayAttempted = false;
-
-const musicEvents = [
-  "pointerdown",
-  "touchstart",
-  "scroll",
-  "keydown"
-];
-
-function removeMusicFallbackListeners() {
-  musicEvents.forEach(eventName => {
-    window.removeEventListener(
-      eventName,
-      firstInteractionPlay
-    );
-  });
-}
 
 async function loadMusic() {
   if (audioBuffer) return audioBuffer;
   if (musicLoading) return musicLoading;
-
   if (!AudioContextClass) {
     throw new Error("Audio is not supported");
   }
-
   musicLoading = (async () => {
+    audioContext = audioContext || new AudioContextClass();
     const response = await fetch("./music.mp3");
-
     if (!response.ok) {
       throw new Error("music.mp3 was not found");
     }
-
     const data = await response.arrayBuffer();
-
     audioBuffer = await audioContext.decodeAudioData(data);
-
     return audioBuffer;
   })();
-
   try {
     return await musicLoading;
   } finally {
     musicLoading = null;
   }
 }
-
 function stopMusic() {
   musicPlaying = false;
   musicPaused = false;
-
   musicButton.classList.remove("playing");
-  musicButton.setAttribute("aria-label", "Play music");
-
+  musicButton.setAttribute("aria-label","Play music");
   if (audioSource) {
     audioSource.onended = null;
-
     try { audioSource.stop(); } catch (error) {}
     try { audioSource.disconnect(); } catch (error) {}
-
     audioSource = null;
   }
-
   if (audioGain) {
     try { audioGain.disconnect(); } catch (error) {}
     audioGain = null;
   }
 }
-
 function startMusic() {
   if (!audioBuffer || !audioContext) return;
-
-  const end = Math.min(MUSIC_END, audioBuffer.duration);
+  const end = Math.min(MUSIC_END,audioBuffer.duration);
   const length = end - MUSIC_START;
-
   if (length <= 0) {
     toast("Audio file is too short");
     return;
   }
-
   const now = audioContext.currentTime;
-  const fade = Math.min(length * MUSIC_FADE_PCT, length / 2);
-
+  const fade = Math.min(length * MUSIC_FADE_PCT,length / 2);
   audioGain = audioContext.createGain();
-
-  audioGain.gain.setValueAtTime(0, now);
-  audioGain.gain.linearRampToValueAtTime(
-    MUSIC_VOL,
-    now + fade
-  );
-
-  audioGain.gain.setValueAtTime(
-    MUSIC_VOL,
-    now + length - fade
-  );
-
-  audioGain.gain.linearRampToValueAtTime(
-    0,
-    now + length
-  );
-
+  audioGain.gain.setValueAtTime(0,now);
+  audioGain.gain.linearRampToValueAtTime(MUSIC_VOL,now + fade);
+  audioGain.gain.setValueAtTime(MUSIC_VOL,now + length - fade);
+  audioGain.gain.linearRampToValueAtTime(0,now + length);
   audioSource = audioContext.createBufferSource();
   audioSource.buffer = audioBuffer;
-
   audioSource.connect(audioGain);
   audioGain.connect(audioContext.destination);
-
   audioSource.onended = () => {
     if (musicPlaying) stopMusic();
   };
-
-  audioSource.start(now, MUSIC_START, length);
-
+  audioSource.start(now,MUSIC_START,length);
   musicPlaying = true;
   musicPaused = false;
-
   musicButton.classList.add("playing");
-  musicButton.setAttribute("aria-label", "Pause music");
-
-  removeMusicFallbackListeners();
+  musicButton.setAttribute("aria-label","Pause music");
 }
-
-function playMusic(fromGesture = false, showError = false) {
-  if (fromGesture) {
-    gestureRequested = true;
-
-    try {
-      audioContext = audioContext || new AudioContextClass();
-
-      // Request audio permission immediately during user interaction.
-      audioContext.resume().catch(() => {});
-    } catch (error) {}
-  }
-
-  if (musicPlaying) return Promise.resolve();
-
-  if (playbackTask) return playbackTask;
-
-  if (!AudioContextClass) {
-    if (showError) toast("Audio is not supported");
-    return Promise.resolve();
-  }
-
-  playbackTask = (async () => {
-    try {
-      audioContext = audioContext || new AudioContextClass();
-
-      await loadMusic();
-
-      if (gestureRequested) {
-        await audioContext.resume();
-      } else {
-        await audioContext.resume().catch(() => {});
-      }
-
-      if (audioContext.state !== "running") {
-        return;
-      }
-
-      startMusic();
-
-    } catch (error) {
-      console.error("Music playback:", error);
-
-      if (showError) {
-        toast("Music could not load. Check music.mp3");
-      }
-    }
-  })().finally(() => {
-    playbackTask = null;
-  });
-
-  return playbackTask;
-}
-
-/* First interaction fallback */
-function firstInteractionPlay(event) {
-  if (musicPlaying || musicPaused) return;
-
-  // Do not start here: the music button has its own click handler.
-  if (
-    event &&
-    event.target &&
-    musicButton.contains(event.target)
-  ) {
-    return;
-  }
-
-  playMusic(true);
-}
-
-/* Attempt autoplay when website opens */
-function attemptAutoPlay() {
-  if (autoPlayAttempted || musicPlaying) return;
-
-  autoPlayAttempted = true;
-
-  playMusic(false);
-}
-
-/* Keep fallback active until music successfully starts */
-musicEvents.forEach(eventName => {
-  window.addEventListener(
-    eventName,
-    firstInteractionPlay,
-    { passive: true }
-  );
-});
-
-if (document.readyState === "complete") {
-  attemptAutoPlay();
-} else {
-  window.addEventListener("load", attemptAutoPlay, {
-    once: true
-  });
-}
-
-/* Music button: Play / Pause / Resume */
 musicButton.addEventListener("click", async () => {
   if (musicPlaying && audioContext) {
     try {
       await audioContext.suspend();
-
-      musicPlaying = false;
       musicPaused = true;
-
       musicButton.classList.remove("playing");
-      musicButton.setAttribute("aria-label", "Resume music");
-
+      musicButton.setAttribute("aria-label","Resume music");
     } catch (error) {
       stopMusic();
     }
-
     return;
   }
-
   if (musicPaused && audioContext) {
     try {
       await audioContext.resume();
-
       musicPaused = false;
-      musicPlaying = true;
-
       musicButton.classList.add("playing");
-      musicButton.setAttribute("aria-label", "Pause music");
-
+      musicButton.setAttribute("aria-label","Pause music");
     } catch (error) {
       toast("Music could not resume");
     }
-
     return;
   }
-
-  await playMusic(true, true);
+  if (!AudioContextClass) {
+    toast("Music is not supported in this browser");
+    return;
+  }
+  if (musicStarting) return;
+  musicStarting = true;
+  try {
+    audioContext = audioContext || new AudioContextClass();
+    const resumePromise = audioContext.resume();
+    if (!audioBuffer) {
+      toast("Loading music…");
+      await loadMusic();
+    }
+    await resumePromise;
+    startMusic();
+  } catch (error) {
+    console.error(error);
+    toast("Music could not load. Check music.mp3");
+  } finally {
+    musicStarting = false;
+  }
 });
-
-/* Stop music when visitor leaves the page */
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && (musicPlaying || musicPaused)) {
     stopMusic();
   }
 });
-
 
 /* Footer year */
 $("#year").textContent = new Date().getFullYear();
